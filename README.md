@@ -63,7 +63,11 @@ The investigation took 1 h 06 min 37 s elapsed, including 52 min 17 s with manua
 
 ## Verify or develop
 
-From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 23 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status. Its only other mode is `pair`.
+From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 29 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status.
+
+### Check the Joro battery over HyperSpeed
+
+With the cable detached and the keyboard awake on 2.4 GHz, double-click [Battery.cmd](Battery.cmd) or run `Joro.cmd battery` in a terminal. This one-shot query works through the generic receiver even when the keyboard is absent from Synapse. It does not enter pairing mode. The tested pair returned **100% (255/255), not charging**. Treat this as experimental until another charge level is confirmed. [How the reading works](PROTOCOL.md#battery-queries)
 
 The Joro appeared as **02DA** during live wireless discovery, **02CD** over USB and **02CE** over Bluetooth. The wireless ID identifies the keyboard model in the scan. It is not the USB receiver PID.
 

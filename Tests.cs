@@ -26,6 +26,21 @@ static class Tests
     static readonly byte[] start=Reply("00 02 9F 00 00 00 01 00 46 01");
     static readonly byte[] hit=Reply("00 02 9F 00 00 00 10 00 C6 01 01 02 DA 01");
     static readonly byte[] ack=Reply("00 02 9F 00 00 00 03 00 41 01 02 DA");
+    static void Battery(string name, string expected, params byte[][] frames)
+    {
+        var queue=new Queue<byte[]>(frames);
+        string message;
+        try {
+            message=Protocol.Battery(q=>{
+                var r=queue.Dequeue();
+                if (!q.Skip(2).Take(7).SequenceEqual(r.Skip(2).Take(7)) ||
+                    q.Skip(9).Take(80).Any(x=>x!=0) || q[89]!=Protocol.Checksum(q))
+                    throw new Exception("Unexpected battery query");
+                return r;
+            });
+        } catch (InvalidDataException e) { message=e.Message; }
+        Check(queue.Count==0 && message.Contains(expected),name);
+    }
     static void Run(string name, string expected, bool pair, bool consent, params byte[][] frames)
     {
         var q=new Queue<byte[]>(frames);
@@ -80,6 +95,15 @@ static class Tests
             Reply("00 02 9F 00 00 00 10 00 C6 01"),hit,ack,empty,active);
         Run("ack alone insufficient","unconfirmed",true,true,
             new[]{empty,empty,start,hit,ack}.Concat(Enumerable.Repeat(empty,10)).ToArray());
+        var full=Reply("00 02 9F 00 00 00 02 07 80 00 FF");
+        var unplugged=Reply("00 02 9F 00 00 00 02 07 84 00 00");
+        Battery("full","100% (raw 255/255), not charging",active,full,unplugged,active);
+        Battery("half","50% (raw 128/255), charging",active,
+            Reply("00 02 9F 00 00 00 02 07 80 00 80"),Reply("00 02 9F 00 00 00 02 07 84 00 01"),active);
+        Battery("empty slot","No active",empty);
+        Battery("lost connection","disconnected",active,full,unplugged,empty);
+        Battery("invalid flag","Unrecognized",active,full,Reply("00 02 9F 00 00 00 02 07 84 00 02"));
+        Battery("battery error","Invalid reply",active,Reply("00 04 9F 00 00 00 02 07 80"));
         Console.WriteLine(count+" checks passed. No USB access.");
     }
 }

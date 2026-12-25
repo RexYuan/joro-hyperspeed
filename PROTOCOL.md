@@ -24,13 +24,24 @@ Offsets are zero-based and include the Windows report ID. Values and payloads ar
 | 2 | Transaction 1F for slots, 9F for the secondary workflow |
 | 3–5 | Zero in requests, must match in replies |
 | 6 | Payload length |
-| 7 | Class 00 |
+| 7 | Class 00 for pairing and slots, 07 for battery queries |
 | 8 | Command |
 | 9–88 | Payload area, unused request bytes initialized to zero |
 | 89 | XOR of bytes 3 through 88 inclusive |
 | 90 | Zero in generated requests |
 
 The utility waits 80 ms between SetFeature and GetFeature. Even status queries send a request to the device. Status mode does not start discovery or enrollment. Validate length, report ID, status, echoed bytes 2–8 and checksum before interpreting a payload.
+
+## Battery queries
+
+With the secondary Joro active, transaction `9F` returned status `02` and valid checksums for both class `07` queries below. Transaction `1F` returned status `04` for both, so the public battery command uses only `9F` for these queries. It checks the active Joro slot before and after reading. No enrollment, setting or firmware commands are involved.
+
+| Query | Command | Request payload | Observed reply payload |
+|---|---|---|---|
+| Level | `80` | `00 00` | `00 FF` |
+| Charging | `84` | `00 00` | `00 00` |
+
+The [OpenRazer command definitions](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L968-L986) and [keyboard driver](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L702-L785) informed the queries. The second payload byte gives the inferred level (round 100 × value / 255) or charging flag (0 off, 1 on). Only the full-scale value and flag 0 have been observed on this pair. A single value cannot rule out a cached or fixed reading.
 
 ## Observed workflow
 

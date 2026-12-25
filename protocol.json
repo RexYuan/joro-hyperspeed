@@ -74,6 +74,14 @@
       "response_prefix_hex": "02 00 00 FD 01 02 DA 00"
     }
   ],
+  "battery_queries": {
+    "requires_active_secondary": "02DA",
+    "transaction_hex": "9F",
+    "class_hex": "07",
+    "request_payload_hex": "00 00",
+    "level": {"command_hex": "80", "observed_payload_hex": "00 FF"},
+    "charging": {"command_hex": "84", "observed_payload_hex": "00 00"}
+  },
   "request_padding": "zero",
   "expired_scan_example_hex": "02 01 02 DA 01",
   "other_receivers": "unverified",

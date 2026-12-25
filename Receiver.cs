@@ -75,6 +75,7 @@ sealed class Receiver : IDisposable
 static class Protocol
 {
     internal const byte Slots=0xbf, Start=0x46, Scan=0xc6, Enroll=0x41;
+    internal const byte Level=0x80, Charging=0x84;
     internal static byte Checksum(byte[] b)
     {
         byte sum=0;
@@ -89,6 +90,8 @@ static class Protocol
         b[8] = cmd;
         switch (cmd) {
             case Slots: b[6]=49; break;
+            case Level:
+            case Charging: b[6]=2; b[7]=7; break;
             case Start: b[6]=1; b[9]=1; break;
             case Scan: b[6]=16; break;
             case Enroll: b[6]=3; b[9]=1; b[10]=2; b[11]=0xda; break;
@@ -113,6 +116,21 @@ static class Protocol
     }
     static bool Active(byte[] s) { return Begins(s,2,0,0,0xfd,1,2,0xda,0); }
     static bool Empty(byte[] s) { return Begins(s,2,0,0,0xfd,0,255,255,0); }
+
+    internal static string Battery(Func<byte[],byte[]> exchange)
+    {
+        if (!Active(Ask(exchange,Slots)))
+            throw new InvalidDataException("No active Joro. Wake it on HyperSpeed and retry.");
+        var level=Ask(exchange,Level);
+        var charging=Ask(exchange,Charging);
+        if (level[0]!=0 || charging[0]!=0 || charging[1]>1)
+            throw new InvalidDataException("Unrecognized battery data.");
+        if (!Active(Ask(exchange,Slots)))
+            throw new InvalidDataException("Joro disconnected during query.");
+        int percent=(level[1]*100+127)/255;
+        return "Joro battery estimate: "+percent+"% (raw "+level[1]+"/255), "+
+               (charging[1]==1 ? "charging." : "not charging.");
+    }
 
     internal static string Run(Func<byte[],byte[]> exchange, bool pair, Func<bool> confirm,
                                Action<int> wait, Action<string> log)
@@ -161,13 +179,14 @@ static class Program
     static int Main(string[] args)
     {
         try {
-            if (args.Length>1 || (args.Length==1 && args[0]!="status" && args[0]!="pair"))
-                throw new ArgumentException("Use status or pair.");
+            if (args.Length>1 || (args.Length==1 && args[0]!="status" && args[0]!="pair" && args[0]!="battery"))
+                throw new ArgumentException("Use status, battery or pair.");
             using (var gate=new Mutex(false, @"Local\JoroHyperSpeed00FD")) {
                 if (!gate.WaitOne(0)) throw new IOException("Another copy is running.");
                 try {
                     using (var r=new Receiver())
-                        Console.WriteLine(Protocol.Run(r.Exchange,args.Length==1 && args[0]=="pair",
+                        Console.WriteLine(args.Length==1 && args[0]=="battery" ? Protocol.Battery(r.Exchange) :
+                                          Protocol.Run(r.Exchange,args.Length==1 && args[0]=="pair",
                                                       Confirm,Thread.Sleep,Console.WriteLine));
                 } finally { gate.ReleaseMutex(); }
             }
