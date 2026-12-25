@@ -57,7 +57,7 @@
     <StackPanel>
      <DockPanel>
       <TextBlock Name="Brightness" DockPanel.Dock="Right" FontSize="20" FontWeight="SemiBold" Foreground="#70E5BC" Text="--"/>
-      <TextBlock Text="Keyboard backlight" FontSize="19" FontWeight="SemiBold"/>
+      <TextBlock Text="Backlight setting" FontSize="19" FontWeight="SemiBold"/>
      </DockPanel>
      <TextBlock Name="Raw" Style="{StaticResource Small}" Margin="0,4,0,10" Text="Profile 1"/>
      <Grid Height="9">
@@ -82,7 +82,7 @@
        <TextBlock LineHeight="24" Text="Dim / brighten the keys. Use Fn if needed."/>
        <TextBlock LineHeight="24" Text="Off / static / breathing / spectrum"/>
        <TextBlock LineHeight="24" Text="Cycle onboard profiles, then refresh"/>
-       <TextBlock LineHeight="24" Text="Toggle power saving. Readings may stop."/>
+       <TextBlock LineHeight="24" Text="Toggle power saving, then refresh."/>
       </StackPanel>
      </Grid>
     </StackPanel>

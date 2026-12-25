@@ -268,3 +268,9 @@ The first dashboard trial failed on 05/84 and cleared every field. Ten follow-up
 ### Simplifying the dashboard
 
 The owner pointed out that the controls suggested the app could change settings. We renamed the app Joro Monitor, removed the target and tracking controls and made the profile 1 bar update automatically. Adjustments still happen on the keyboard.
+
+## Follow-up on 25 December 2026 — Fn + Esc
+
+The owner asked whether to test power saving. The original Monitor screenshot showed Unknown polling and 5% brightness with dark keys. Typing and receiver queries continued. Two reads confirmed a change in the extended polling field alone among the two polling fields. The legacy field and USB intervals missed the transition. We confirmed the return to normal, including zero brightness after F10. See the [before and after readings](MONITOR.md#power-saving-test).
+
+The first concurrent CLI check encountered the shared lock. After closing Monitor the live check passed. The new labels were tested offline with observed values. The new build was checked live in normal mode only.

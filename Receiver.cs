@@ -159,7 +159,13 @@ static class Protocol
     internal sealed class Snapshot
     {
         internal int BatteryPercent, IdleSeconds, Light, Profile;
-        internal bool Charging, OneK;
+        internal bool Charging, OneK, Reduced;
+        internal void DecodePolling(byte[] legacy, byte[] extended)
+        {
+            bool known = legacy!=null && extended!=null && legacy[0]==1 && extended[0]==0;
+            OneK = known && extended[1]==8;
+            Reduced = known && extended[1]==0x20;
+        }
         internal string Details;
     }
 
@@ -210,7 +216,7 @@ static class Protocol
         s.Charging=charging!=null && charging[0]==0 && charging[1]==1;
         var rate=OptionalRead(()=>ReadInfo(exchange,0,0x85,1,1));
         var rate2=OptionalRead(()=>ReadInfo(exchange,0,0xc0,1,2));
-        s.OneK=rate!=null && rate2!=null && rate[0]==1 && rate2[0]==0 && rate2[1]==8;
+        s.DecodePolling(rate,rate2);
         var idle=OptionalRead(()=>ReadInfo(exchange,7,0x83,2,2));
         if(idle!=null)s.IdleSeconds=idle[0]*256+idle[1];
         var light=OptionalRead(()=>ReadInfo(exchange,0x0f,0x84,3,3,1,5));
@@ -245,16 +251,16 @@ static class Protocol
         if (!Active(Ask(exchange,Slots)))
             throw new InvalidDataException("Joro disconnected during query.");
         int seconds=idle[0]*256+idle[1];
-        bool oneK=rate[0]==1 && rate2[0]==0 && rate2[1]==8;
+        snapshot.DecodePolling(rate,rate2);
         snapshot.IdleSeconds=seconds;
         snapshot.Light=light[2];
         snapshot.Profile=profile[0];
-        snapshot.OneK=oneK;
         snapshot.Details=string.Join(Environment.NewLine,new[]{
             "Joro 02DA on 1532:00FD (experimental readout)",
             battery,
             "Firmware response: "+fw[0]+"."+fw[1].ToString("D2")+" (major.minor)",
-            "Reported polling setting: "+(oneK?"1000 Hz":"unverified")+" (codes "+
+            "Reported polling setting: "+(snapshot.OneK?"1000 Hz":snapshot.Reduced?
+                "reduced, consistent with power saving":"unverified")+" (codes "+
                 BitConverter.ToString(rate)+" / "+BitConverter.ToString(rate2)+")",
             "Idle timer: "+seconds+" seconds"+(seconds%60==0?" ("+seconds/60+" min)":""),
             "Low battery threshold: raw "+threshold[0]+"/255",

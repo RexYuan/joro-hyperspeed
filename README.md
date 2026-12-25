@@ -8,7 +8,7 @@
 
 **Already paired?** Open [Joro Monitor](#joro-monitor) for a **read-only** Windows dashboard. [View the screenshot](monitor-preview.png) · [User guide](MONITOR.md) · [Agent guide](AGENTS.md#joro-monitor)
 
-**What polling rate does the Joro report?** Two HyperSpeed queries both indicated **1,000 Hz** without any manual polling adjustment. The receiver and wired Joro also requested a 1 ms USB interval. Actual radio cadence, switch scanning and physical keypress latency remain unmeasured. [Timing tests](REPORT.md#input-timing)
+**What polling rate does the Joro report?** In normal operation, two HyperSpeed queries both indicated **1,000 Hz** without any manual polling adjustment. With **Fn + Esc** power saving on, Monitor shows **Reduced** after refresh. The backlight setting can stay above zero while the keys are dark. [Power-saving test](MONITOR.md#power-saving-test). The receiver and wired Joro also requested a 1 ms USB interval. Actual radio cadence, switch scanning and physical keypress latency remain unmeasured. [Timing tests](REPORT.md#input-timing)
 
 **Check settings without switching to Bluetooth.** With the keyboard awake on HyperSpeed and its cable detached, run `Joro.cmd info` in Command Prompt or `.\Joro.cmd info` in PowerShell. The 15-minute idle timer and zero brightness matched what the owner set in Synapse over Bluetooth. The command also checks battery, firmware and polling. [Reading the results](INFO.md)
 
@@ -103,7 +103,7 @@ The investigation took 1 h 06 min 37 s elapsed, including 52 min 17 s with manua
 
 ## Verify or develop
 
-From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 51 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status.
+From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 52 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status.
 
 `Joro.cmd info` also reports [device mode and physical layout](INFO.md#device-mode-and-physical-layout). The tested Joro reported likely normal operation (`00`) and US English keys (`01`). The second layout byte (`00`) may indicate a black edition. These fields do not determine the Windows input language or Snap Tap status.
 

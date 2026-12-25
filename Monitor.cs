@@ -54,7 +54,7 @@ static class MonitorApp
     {
         snapshot=info;
         Text("Power",info==null || info.BatteryPercent<0?"--":info.BatteryPercent+"%"+(info.Charging?" +":""));
-        Text("Rate",info==null?"--":info.OneK?"1,000 Hz":"Unknown");
+        Text("Rate",info==null?"--":info.OneK?"1,000 Hz":info.Reduced?"Reduced":"Unknown");
         Text("Idle",info==null || info.IdleSeconds<0?"--":info.IdleSeconds%60==0?info.IdleSeconds/60+" min":info.IdleSeconds+" s");
         Get<TextBox>("Details").Text=info==null?"No current reading.":info.Details;
         Light(CanReadLight()?info.Light:-1);
@@ -133,6 +133,10 @@ static class MonitorApp
         }
         Light(0);
         if(Get<TextBlock>("Brightness").Text!="0%")throw new Exception("Brightness update failed");
+        sample.DecodePolling(new byte[]{1},new byte[]{0,0x20});Display(sample);
+        if(Get<TextBlock>("Rate").Text!="Reduced")throw new Exception("Power saving display failed");
+        sample.DecodePolling(null,new byte[]{0,0x20});Display(sample);
+        if(Get<TextBlock>("Rate").Text!="Unknown")throw new Exception("Missing rate display failed");
         sample.Profile=-1;sample.BatteryPercent=-1;Display(sample);
         if(!CanReadLight() || Get<TextBlock>("Power").Text!="--")throw new Exception("Partial dashboard failed");
         sample.Profile=2;Display(sample);

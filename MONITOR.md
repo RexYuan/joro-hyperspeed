@@ -18,9 +18,9 @@ For monitoring, leave `Joro.cmd` alone. Running it without arguments starts the 
 |---|---|
 | Receiver and Joro IDs | `1532:00FD` identifies the USB receiver. `02DA` identifies the wireless Joro in its second slot. |
 | Battery estimate | 100% represents a raw 255/255. The [battery test](BATTERY.md) has yet to verify a lower charge level. |
-| Polling setting | 1,000 Hz is the reported configuration. Actual radio cadence and keypress latency remain [unmeasured](REPORT.md#input-timing). |
+| Polling setting | 1,000 Hz in normal operation. Reduced matches the observed power-saving pattern. Click Refresh after toggling. Actual radio cadence and keypress latency remain [unmeasured](REPORT.md#input-timing). |
 | Sleep timer | 15 minutes is the keyboard's idle setting. The monitor has its own one-minute pause. |
-| Keyboard backlight | Profile 1 reports 76/255, rounded to 30%. The bar is a meter, with its own timestamp. Effects and idle dimming can affect the visible light. |
+| Backlight setting | Profile 1 reports 76/255, rounded to 30%. The bar is a meter, with its own timestamp. Effects and idle dimming can affect the visible light. |
 | Snapshot details | Expand this section for [firmware, mode, layout and raw values](INFO.md). These belong to the last full snapshot, so the brightness here may be older than the bar. |
 
 **On-keyboard controls** lists physical shortcuts. Use **F10** to dim and **F11** to brighten, with Fn if needed. F8 and F9 affect the screen. One step up from zero on the tested keyboard produced 12/255 (5%). A step down restored zero. See the [Joro manual](https://dl.razerzone.com/master-guides/RazerSynapse4/JORO-00000717-en.pdf#page=9) for profiles and lighting effects.
@@ -38,6 +38,21 @@ Brightness updates about once per second. Other fields refresh about once a minu
 | Another operation is running | Let the other Joro tool finish. Avoid running simultaneous copies. |
 
 Read-only monitoring uses active USB feature queries. It checks Windows idle time without recording keys, saves no brightness preferences and runs no tray process. The effect of regular reads on battery life is unmeasured. See [agent and developer notes](AGENTS.md#joro-monitor) for query validation and fallback behavior.
+
+## Power saving test
+
+On one Joro reporting firmware 1.03 over HyperSpeed, the owner pressed F11 once from zero, then Fn + Esc. Typing continued. The keys went dark while the profile 1 setting still read 12/255 (5%). Fn + Esc brought the light back. F10 restored zero. The timer stayed at 15 minutes and the battery estimate at 100%. This short test cannot establish battery life.
+
+| Stage | Legacy 00/85 | Extended 00/C0 | Profile 1 setting | Visible keys |
+| --- | --- | --- | --- | --- |
+| Baseline | 01 | 00 08 | 0% | Dark |
+| Saving on, two readings | 01 | 00 20 | 5% | Dark |
+| Saving off | 01 | 00 08 | 5% | Lit |
+| After F10 | 01 | 00 08 | 0% | Dark |
+
+[Razer describes reduced polling and disabled lighting](https://www.razer.com/gaming-keyboards/razer-joro). We could still read these fields through the receiver. The original dashboard showed Unknown during the test. The updated dashboard displays **Reduced** for this exact pair of replies. This is an inference from one keyboard. We have no independent rate measurement or dedicated power-saving flag.
+
+To repeat, note the starting brightness and mode. Start in normal mode with visible lighting, press Fn + Esc once, click Refresh and compare the setting with the keys. Press Fn + Esc again, restore the starting brightness and refresh. Monitor only reads the device.
 
 ## Verification and single-file build
 

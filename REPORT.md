@@ -34,7 +34,9 @@ With the Joro active in slot two and the first slot inactive, repeated HyperSpee
 
 ## Input timing
 
-Two polling getters returned `01` and `00 08` through transaction `9F`. Both decode to a 1,000 Hz setting under [OpenRazer's two polling encodings](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L998-L1053). This is a configuration readout. The USB and Windows observations below measure different parts of the input path.
+In normal operation, two polling getters returned `01` and `00 08` through transaction `9F`. Both decode to a 1,000 Hz setting under [OpenRazer's two polling encodings](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L998-L1053). This is a configuration readout. The USB and Windows observations below measure different parts of the input path.
+
+During the [Fn + Esc test](MONITOR.md#power-saving-test), only the extended polling response changed. All five USB intervals stayed at 1 ms. The USB descriptor alone cannot distinguish these modes.
 
 With the paired Joro active, the Windows hub reported full speed on `1532:00FD` and five interrupt IN endpoints (`0x81` through `0x85`). Each had a 64-byte maximum packet and `bInterval=1`. For example, endpoint 0x81 returned `07 05 81 03 40 00 01`. At full speed that specifies one USB frame, **1 ms (1,000 Hz)**, per polling opportunity. No Synapse setting was applied for this test. We did not uninstall Synapse or capture bus traffic. See [Microsoft's endpoint interval table](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_endpoint_descriptor).
 
@@ -106,7 +108,7 @@ On the active 2.4 GHz Joro we recorded profile 1 brightness at 0/255. The owner 
 
 ## Release readiness
 
-The portable C# implementation passed a live status check on the paired receiver and a missing-receiver check. The original 23 offline assertions grew to 51 with battery, information and backlight tracking checks. Tests use synthesized full frames based on observed prefixes. The separate wired diagnostic has its own [test coverage and limits](SYNAPSE.md#diagnostic-details). The working hardware pairing was preserved, so the distributed build has not performed a second fresh enrollment. Before a stable release, repeat from empty receivers on independent Windows hosts and record the hardware revisions, discovery outcome and reconnection tests. Do not publish serial numbers or raw input logs.
+The portable C# implementation passed a live status check on the paired receiver and a missing-receiver check. The original 23 offline assertions grew to 52 with battery, information, backlight tracking and power-saving checks. Tests use synthesized full frames based on observed prefixes. The separate wired diagnostic has its own [test coverage and limits](SYNAPSE.md#diagnostic-details). The working hardware pairing was preserved, so the distributed build has not performed a second fresh enrollment. Before a stable release, repeat from empty receivers on independent Windows hosts and record the hardware revisions, discovery outcome and reconnection tests. Do not publish serial numbers or raw input logs.
 
 ## References
 

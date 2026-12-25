@@ -186,6 +186,7 @@ static class Tests
         InfoTest("unmapped layout","Physical layout: unmapped (code FE)",13,"00 02 9F 00 00 00 02 00 86 FE 00");
         InfoTest("unmapped edition","Edition: unmapped (code FE, raw layout 01-FE)",13,"00 02 9F 00 00 00 02 00 86 01 FE");
         InfoTest("poll disagreement","unverified",6,"00 02 9F 00 00 00 02 00 C0 00 10");
+        InfoTest("power saving","reduced, consistent with power saving",6,"00 02 9F 00 00 00 02 00 C0 00 20");
         InfoTest("poll reply length","Invalid info",6,"00 02 9F 00 00 00 01 00 C0 00 08");
         InfoTest("wrong LED","Invalid info",10,"00 02 9F 00 00 00 03 0F 84 01 08 00");
         InfoTest("info checksum","Invalid info",7,null);
