@@ -10,7 +10,7 @@
 
 For monitoring, leave `Joro.cmd` alone. Running it without arguments starts the separate [pairing workflow](README.md#quick-start).
 
-The screenshot below shows the earlier layout on real hardware. The updated WPF app uses a dark Windows 11 layout and requests a matching native title bar. Windows controls window snapping, resizing and the system menu.
+This Windows 11 screenshot shows live readings from the paired Joro. The header shows the connection, active profile and power-saving state.
 
 ![Joro Monitor showing HyperSpeed connected, power saving off, Profile 1 / White and static lighting at 100%](monitor-preview.png)
 
@@ -27,7 +27,7 @@ The **HyperSpeed 2.4 GHz** header shows the connection status.
 
 ## Read the display
 
-| Field | Meaning on the keyboard pictured |
+| Field | How to read the screenshot |
 |---|---|
 | Receiver and Joro IDs | `1532:00FD` identifies the USB receiver. `02DA` identifies the wireless Joro in its second slot. |
 | Battery estimate | 100% represents a raw 255/255. The [battery test](BATTERY.md) has yet to verify a lower charge level. |
