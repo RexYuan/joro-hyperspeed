@@ -18,24 +18,22 @@ We paired a **Razer Joro (RZ03-0236)** directly with a **generic Razer HyperSpee
 
 ## 1. Identify the dongle
 
-The tested receiver was **unprovisioned**, meaning it was still running generic firmware. Its casing says **2.4 HyperSpeed** and **RAZER**. Windows may call it **Razer Unify Dongle**, even though “Unify” is nowhere on the casing.
+We used an **unprovisioned replacement dongle** with its original generic firmware. Look for **2.4 HyperSpeed** on the front and **RAZER** on the end.
+
+<p align="center">
+  <img src="assets/receiver-front.jpg" width="49%" alt="Front of the receiver marked 2.4 HyperSpeed">
+  <img src="assets/receiver-back.jpg" width="49%" alt="Regulatory markings on the back of the receiver"><br>
+  <img src="assets/receiver-end.jpg" width="49%" alt="RAZER embossed on the end of the receiver">
+  <img src="assets/generic-receiver.jpg" width="49%" alt="The 2.4 HyperSpeed label remains visible when the receiver is in a USB port">
+</p>
+
+Windows 11 listed this receiver as **Razer Unify Dongle** under **Settings → Bluetooth & devices → Devices → Input**. The casing doesn’t say “Unify”. Similar-looking receivers can have different firmware, so verify the USB ID before pairing.
 
 1. Plug the receiver into your Windows PC and open **Device Manager**.
 2. Expand **Universal Serial Bus controllers** and look for the receiver. If you're unsure which entry it is, watch which one disappears and returns when you unplug and reconnect the idle receiver. Never interrupt an update.
 3. Right-click the entry and choose **Properties → Details → Hardware Ids**. Look for `USB\VID_1532&PID_00FD`.
 
-**Continue only if the ID matches.** Similar-looking dongles can have different firmware. If yours has a different ID or came with a mouse, see [receiver compatibility](docs/COMPATIBILITY.md). Don't select a substitute model in Razer's utility. It may reprogram the receiver.
-
-| Front | Back | End |
-|:---:|:---:|:---:|
-| ![Front marked 2.4 HyperSpeed](assets/receiver-front.jpg) | ![Rear with regulatory markings](assets/receiver-back.jpg) | ![End embossed RAZER](assets/receiver-end.jpg) |
-
-<details>
-<summary>See the dongle plugged into a laptop</summary>
-
-<img src="assets/generic-receiver.jpg" width="360" alt="Receiver plugged into a laptop">
-
-</details>
+**Continue only if the ID matches.** If yours has a different ID or came with a mouse, see [receiver compatibility](docs/COMPATIBILITY.md). Don't select a substitute model in Razer's utility. It may reprogram the receiver.
 
 <a name="quick-start"></a>
 
