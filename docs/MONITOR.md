@@ -1,8 +1,8 @@
 # Joro Monitor for Windows
 
-[README](README.md) · [All guides](README.md#documentation) · [Open the dashboard](#open-the-dashboard) · [Troubleshooting](#updates-and-troubleshooting) · [Onboard profiles](#onboard-profiles) · [Build and test](#verification-and-single-file-build)
+[README](../README.md) · [All guides](../README.md#documentation) · [Open the dashboard](#open-the-dashboard) · [Troubleshooting](#updates-and-troubleshooting) · [Onboard profiles](#onboard-profiles) · [Build and test](#verification-and-single-file-build)
 
-> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](../LICENSE).
 
 **Joro Monitor is read-only.** It displays information from an already paired Joro over 2.4 GHz. It cannot adjust brightness, apply a profile, change power settings, pair or reset devices, or update firmware. It works independently of Synapse and does not add a Synapse tile.
 
@@ -12,13 +12,13 @@
 2. Plug in exactly one paired generic HyperSpeed receiver (`1532:00FD`). Disconnect the Joro data cable and wake the keyboard. Briefly tap **F1 + F3 together** to return from Bluetooth to HyperSpeed.
 3. Double-click **JoroMonitor.exe** in the folder you chose. Look for **JORO CONNECTED**.
 
-**Optional local build.** To build from source instead, extract the full [project ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip) and double-click **[Monitor.cmd](Monitor.cmd)**. It compiles a temporary executable locally and removes it on normal exit. No administrator access, cloud account, additional driver or background service is required.
+**Optional local build.** To build from source instead, extract the full [project ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip) and double-click **[tools/Monitor.cmd](../tools/Monitor.cmd)**. It compiles a temporary executable locally and removes it on normal exit. No administrator access, cloud account, additional driver or background service is required.
 
-For monitoring, leave `Joro.cmd` alone. Running it without arguments starts the separate [pairing workflow](README.md#quick-start).
+For monitoring, leave `Joro.cmd` alone. Running it without arguments starts the separate [pairing workflow](../README.md#quick-start).
 
 This Windows 11 screenshot shows live readings from the paired Joro. The header shows the connection, active profile and power-saving state. **Last updated** in the footer marks the latest successful dashboard refresh. Expand **Snapshot details** for the separate time of the last full or partial snapshot. Battery and other snapshot fields can be older than the live readings.
 
-![Joro Monitor showing HyperSpeed connected, power saving off, Profile 1 / White and spectrum cycling at 90% brightness](monitor-preview.png)
+![Joro Monitor showing HyperSpeed connected, power saving off, Profile 1 / White and spectrum cycling at 90% brightness](../assets/monitor-preview.png)
 
 ## Connection indicator
 
@@ -149,11 +149,11 @@ C7B66DDD5D67B15C7D3B84874C78F18A59BEC8B570A8669A5A70F4E705F4D752
 
 ## Verification and single-file build
 
-Run `Joro.cmd test` and `Monitor.cmd test` for offline protocol and dashboard checks. Run `Monitor.cmd check` with an awake Joro for a receiver snapshot and a separate live polling and brightness sample. The latter sends feature queries and does not change settings.
+Run `Joro.cmd test` and `tools\Monitor.cmd test` for offline protocol and dashboard checks. Run `tools\Monitor.cmd check` with an awake Joro for a receiver snapshot and a separate live polling and brightness sample. The latter sends feature queries and does not change settings.
 
-To build a portable Windows executable, run this from the extracted folder in Command Prompt. The executable embeds the interface and the [Windows taskbar icon](joro-hyperspeed.ico). Keep the ICO beside Monitor.cmd when building. The [SVG source](joro-hyperspeed.svg) shows the full receiver label. The icon uses the lettering from the [front photo](receiver-front.jpg) and shortens the USB plug to make a square silhouette. Windows icon sizes below 96 pixels use just the enlarged 2.4 mark.
+To build a portable Windows executable, run this from the extracted folder in Command Prompt. The executable embeds the interface and the [Windows taskbar icon](../assets/joro-hyperspeed.ico). Keep the original folder layout when building. The [SVG source](../assets/joro-hyperspeed.svg) shows the full receiver label. The icon uses the lettering from the [front photo](../assets/receiver-front.jpg) and shortens the USB plug to make a square silhouette. Windows icon sizes below 96 pixels use just the enlarged 2.4 mark.
 
 ```cmd
 set "NET=%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319"
-"%NET%\csc.exe" /nologo /target:winexe /main:MonitorApp /win32icon:joro-hyperspeed.ico /out:JoroMonitor.exe /lib:"%NET%\WPF" /r:WindowsBase.dll,PresentationCore.dll,PresentationFramework.dll,System.Xaml.dll /resource:Monitor.xaml,Monitor.xaml Receiver.cs Monitor.cs
+"%NET%\csc.exe" /nologo /target:winexe /main:MonitorApp /win32icon:assets\joro-hyperspeed.ico /out:JoroMonitor.exe /lib:"%NET%\WPF" /r:WindowsBase.dll,PresentationCore.dll,PresentationFramework.dll,System.Xaml.dll /resource:src\Monitor.xaml,Monitor.xaml src\Receiver.cs src\Monitor.cs
 ```

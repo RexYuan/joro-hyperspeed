@@ -7,7 +7,7 @@ set "OUT=%TEMP%\Joro-%RANDOM%-%RANDOM%"
 mkdir "%OUT%" || exit /b 1
 echo Joro HyperSpeed 0.1.0 - experimental research tool - provided as-is, unmaintained
 if /i "%~1"=="test" goto test
-"%CSC%" /nologo /warnaserror /out:"%OUT%\Joro.exe" Receiver.cs
+"%CSC%" /nologo /warnaserror /out:"%OUT%\Joro.exe" src\Receiver.cs
 if errorlevel 1 goto failed
 if /i "%~1"=="status" goto status
 if /i "%~1"=="battery" goto battery
@@ -30,7 +30,7 @@ goto cleanup
 set "RESULT=%ERRORLEVEL%"
 goto cleanup
 :test
-"%CSC%" /nologo /warnaserror /main:Tests /out:"%OUT%\Joro.exe" Receiver.cs Tests.cs
+"%CSC%" /nologo /warnaserror /main:Tests /out:"%OUT%\Joro.exe" src\Receiver.cs src\Tests.cs
 if errorlevel 1 goto failed
 "%OUT%\Joro.exe"
 set "RESULT=%ERRORLEVEL%"

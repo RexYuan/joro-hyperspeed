@@ -1,8 +1,8 @@
 # A dedicated 2.4 GHz receiver for the Razer Joro
 
-[README](README.md) · [All guides](README.md#documentation) · [Test setup and outcome](#test-setup-and-outcome) · [Input timing](#input-timing) · [Reproduction](#reproduction-and-evidence) · [Validation limits](#validation-limits)
+[README](../README.md) · [All guides](../README.md#documentation) · [Test setup and outcome](#test-setup-and-outcome) · [Input timing](#input-timing) · [Reproduction](#reproduction-and-evidence) · [Validation limits](#validation-limits)
 
-> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](../LICENSE).
 
 **Hardware report · 25 December 2026 · Published tools 0.1.0**
 
@@ -12,7 +12,7 @@ An **unprovisioned generic Razer HyperSpeed replacement dongle** accepted a Joro
 
 ### Starting state matters
 
-Windows reported the USB product description **Razer Unify Dongle**. The [front](receiver-front.jpg) reads “2.4 HyperSpeed”, the [back](receiver-back.jpg) carries certification IDs and the [end](receiver-end.jpg) reads “RAZER”. None says “Unify”. The replacement utility's generic profile matches its USB ID 1532:00FD. Before enrollment, the slot response began `02 00 00 FD 00 FF FF`. After enrollment it began `02 00 00 FD 01 02 DA`. The generic first entry stayed inactive while the second entry acquired the Joro. No model-specific firmware was loaded. An empty slot on a mouse-specific receiver is a different starting condition and was not tested. The printed label alone cannot establish firmware state.
+Windows reported the USB product description **Razer Unify Dongle**. The [front](../assets/receiver-front.jpg) reads “2.4 HyperSpeed”, the [back](../assets/receiver-back.jpg) carries certification IDs and the [end](../assets/receiver-end.jpg) reads “RAZER”. None says “Unify”. The replacement utility's generic profile matches its USB ID 1532:00FD. Before enrollment, the slot response began `02 00 00 FD 00 FF FF`. After enrollment it began `02 00 00 FD 01 02 DA`. The generic first entry stayed inactive while the second entry acquired the Joro. No model-specific firmware was loaded. An empty slot on a mouse-specific receiver is a different starting condition and was not tested. The printed label alone cannot establish firmware state.
 
 ## Test setup and outcome
 
@@ -61,9 +61,9 @@ With the receiver unplugged, the wired Joro (`1532:02CD`) also enumerated at ful
 
 ### Reproduce on Windows
 
-1. Run `Timing.cmd usb` from a terminal. [UsbInterval.cs](UsbInterval.cs) queries Windows hub descriptors for the receiver and wired Joro on ports 1–32 per hub. Speed code 1 means full speed. Bluetooth has no equivalent receiver endpoint in this test.
-2. Run [Timing.cmd](Timing.cmd) without arguments. Click inside the window. Roll and release ASDF and JKL continuously for 15 seconds. Avoid holding keys. Repeat separately over HyperSpeed, USB and an existing Bluetooth slot. Keep the window focused. Check that the displayed mode matches the intended connection.
-3. Use **Copy aggregate results** to copy the counts. [Timing.cs](Timing.cs) reads only foreground Raw Input headers and identifies the source by interface path. It times consecutive messages from the first matching device handle with the Windows performance counter. No key contents are collected. Disconnect any other keyboard sharing the tested receiver.
+1. Run `tools\Timing.cmd usb` from a terminal. [UsbInterval.cs](../src/UsbInterval.cs) queries Windows hub descriptors for the receiver and wired Joro on ports 1–32 per hub. Speed code 1 means full speed. Bluetooth has no equivalent receiver endpoint in this test.
+2. Run [tools/Timing.cmd](../tools/Timing.cmd) without arguments. Click inside the window. Roll and release ASDF and JKL continuously for 15 seconds. Avoid holding keys. Repeat separately over HyperSpeed, USB and an existing Bluetooth slot. Keep the window focused. Check that the displayed mode matches the intended connection.
+3. Use **Copy aggregate results** to copy the counts. [Timing.cs](../src/Timing.cs) reads only foreground Raw Input headers and identifies the source by interface path. It times consecutive messages from the first matching device handle with the Windows performance counter. No key contents are collected. Disconnect any other keyboard sharing the tested receiver.
 
 The six counts group gaps in milliseconds into [0, 0.5), [0.5, 1.5), [1.5, 2.5), [2.5, 4.5), [4.5, 10) and 10 or more. Finger movement, repeats, multiple changes in one report and Windows scheduling all influence the distribution. A short gap can come from queued events delivered together. Taking the reciprocal of the shortest gap would give a misleading polling rate.
 
@@ -92,7 +92,7 @@ The official replacement utility v1.00.16_r1 offered no Joro profile. Offline in
 
 ## Reproduction and evidence
 
-Follow the [quick start](README.md). The successful trial used interactive Windows PowerShell with a small C# HID transport. Times below are local to the experiment. Payloads are observed prefixes in hexadecimal. The complete USB traffic was not recorded.
+Follow the [quick start](../README.md). The successful trial used interactive Windows PowerShell with a small C# HID transport. Times below are local to the experiment. Payloads are observed prefixes in hexadecimal. The complete USB traffic was not recorded.
 
 | Time | Observation |
 |---|---|

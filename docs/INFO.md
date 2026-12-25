@@ -1,8 +1,8 @@
 # Reading Joro settings over HyperSpeed
 
-[README](README.md) · [All guides](README.md#documentation) · [Readings](#what-we-found-on-one-pair) · [Query reference](#query-reference) · [Lighting effect readout](#lighting-effect-readout)
+[README](../README.md) · [All guides](../README.md#documentation) · [Readings](#what-we-found-on-one-pair) · [Query reference](#query-reference) · [Lighting effect readout](#lighting-effect-readout)
 
-> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](../LICENSE).
 
 With one generic `1532:00FD` connected, wake the paired keyboard on 2.4 GHz and leave its cable detached. From the extracted directory run `Joro.cmd info` in Command Prompt or `.\Joro.cmd info` in PowerShell. This Windows command takes a single snapshot. It sends feature queries through the receiver without changing settings, firmware or pairing. For battery alone use [Joro.cmd battery](BATTERY.md).
 
@@ -36,7 +36,7 @@ The first readings matched the settings configured over Bluetooth. Later, the ow
 
 ## Query reference
 
-Use [Receiver.cs](Receiver.cs) and the [91-byte frame layout](PROTOCOL.md#feature-buffer-used-by-receivercs). All rows use transaction `9F`. Class, command and payload are hexadecimal. A successful reply has status `02`. These are observed payloads on this pair, not defaults.
+Use [Receiver.cs](../src/Receiver.cs) and the [91-byte frame layout](PROTOCOL.md#feature-buffer-used-by-receivercs). All rows use transaction `9F`. Class, command and payload are hexadecimal. A successful reply has status `02`. These are observed payloads on this pair, not defaults.
 
 | Field | Class / command | Request | Reply |
 |---|---|---|---|

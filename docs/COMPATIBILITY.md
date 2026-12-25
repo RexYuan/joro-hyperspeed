@@ -1,8 +1,8 @@
 # Receiver compatibility
 
-[README](README.md) · [All guides](README.md#documentation) · [Independent testing](#independent-testing)
+[README](../README.md) · [All guides](../README.md#documentation) · [Independent testing](#independent-testing)
 
-> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](../LICENSE).
 
 | USB receiver | Starting state | Verified outcome |
 |---|---|---|

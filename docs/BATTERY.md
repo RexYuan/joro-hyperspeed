@@ -1,14 +1,14 @@
 # Razer Joro battery over 2.4 GHz HyperSpeed
 
-[README](README.md) · [All guides](README.md#documentation) · [Read the battery once](#read-the-battery-once) · [Discharge test](#how-to-validate-a-changing-level) · [Building a tray indicator](#building-a-tray-indicator)
+[README](../README.md) · [All guides](../README.md#documentation) · [Read the battery once](#read-the-battery-once) · [Discharge test](#how-to-validate-a-changing-level) · [Building a tray indicator](#building-a-tray-indicator)
 
-> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](../LICENSE).
 
 **Tested on Windows with one Joro (RZ03-0236) paired directly to an unprovisioned generic Razer replacement receiver (`1532:00FD`).** No mouse was paired. The Joro was missing from Synapse 4 over HyperSpeed, but the receiver answered battery queries.
 
 ## Read the battery once
 
-Keep the Joro awake on HyperSpeed with its cable detached. Double-click [Battery.cmd](Battery.cmd) or run `Joro.cmd battery` from Command Prompt in the extracted folder. In PowerShell use `.\Joro.cmd battery`. Keep the files together. The launcher compiles [Receiver.cs](Receiver.cs) locally.
+Keep the Joro awake on HyperSpeed with its cable detached. Double-click [Battery.cmd](../Battery.cmd) or run `Joro.cmd battery` from Command Prompt in the extracted folder. In PowerShell use `.\Joro.cmd battery`. Keep the files together. The launcher compiles [Receiver.cs](../src/Receiver.cs) locally.
 
 ```text
 Joro battery estimate: 100% (raw 255/255), not charging.
@@ -80,8 +80,8 @@ This section describes a possible integration. The repository ships a one-shot r
 
 ### Choose an integration
 
-- **Manual check** — use `Joro.cmd battery`. The launcher prints a banner and recompiles on each call. [Battery.cmd](Battery.cmd) pauses for a keypress. Bare `Joro.cmd` starts the pairing workflow. Neither launcher is designed for unattended polling.
-- **Prototype** — build [Receiver.cs](Receiver.cs) once and invoke the compiled executable with the explicit argument `battery`. Exit code 0 indicates a validated sample. Treat any other exit code, timeout or unexpected output as unavailable. Console text is human-readable and may change.
+- **Manual check** — use `Joro.cmd battery`. The launcher prints a banner and recompiles on each call. [Battery.cmd](../Battery.cmd) pauses for a keypress. Bare `Joro.cmd` starts the pairing workflow. Neither launcher is designed for unattended polling.
+- **Prototype** — build [Receiver.cs](../src/Receiver.cs) once and invoke the compiled executable with the explicit argument `battery`. Exit code 0 indicates a validated sample. Treat any other exit code, timeout or unexpected output as unavailable. Console text is human-readable and may change.
 - **Maintainable integration** — extract the checked reads from `Protocol.Battery` into a typed result shared with the CLI. Keep raw level, charging flag and sample time separate from display formatting. Preserve the current CLI output and tests. Never call the pairing path as a fallback.
 
 ### Preserve the receiver checks
@@ -99,4 +99,4 @@ Start with manual refresh. If adding automatic refresh, make it optional and tes
 
 Pause when the receiver disappears or the host suspends. Revalidate on resume or reconnection. Back off after errors. Display **Unavailable** or a clearly dated last reading instead of treating an error as 0% or continuing to show stale data as live. Before enabling low-battery alerts, verify changing values and compare sleep behavior with monitoring on and off.
 
-Run `Joro.cmd test` for the offline suite. [Tests.cs](Tests.cs) covers full and simulated half charge, an empty slot, loss of connection during a sample, an invalid flag and a device error. For a tray app, add tests for stale data, suspension, busy mutex, unplug and reconnect, and duplicate notifications.
+Run `Joro.cmd test` for the offline suite. [Tests.cs](../src/Tests.cs) covers full and simulated half charge, an empty slot, loss of connection during a sample, an invalid flag and a device error. For a tray app, add tests for stale data, suspension, busy mutex, unplug and reconnect, and duplicate notifications.

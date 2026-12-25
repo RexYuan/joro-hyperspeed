@@ -1,6 +1,6 @@
 # Pair the Razer Joro with a 2.4 GHz HyperSpeed USB dongle
 
-<img src="joro-and-receiver.jpg" width="100%" alt="A 2.4 HyperSpeed USB dongle beside the Razer Joro name and RZ03-0236 model number on the underside of the keyboard">
+<img src="assets/joro-and-receiver.jpg" width="100%" alt="A 2.4 HyperSpeed USB dongle beside the Razer Joro name and RZ03-0236 model number on the underside of the keyboard">
 
 We paired a **Razer Joro (RZ03-0236)** directly with a **generic Razer HyperSpeed replacement dongle (`1532:00FD`)** on Windows. The keyboard already supported HyperSpeed. We used no mouse, Synapse or firmware flash for pairing.
 
@@ -10,7 +10,7 @@ We paired a **Razer Joro (RZ03-0236)** directly with a **generic Razer HyperSpee
 >
 > **Forks are welcome.** Feel free to build on this work and publish your own version under [The Unlicense](LICENSE). [Start here for forks and AI agents](#building-on-this-work).
 
-**What was tested.** An earlier tool paired one Joro with one unprovisioned receiver. The published build (0.1.0) passed offline tests and read the status of the paired receiver. **A fresh pairing with this build remains unverified.** [Test evidence](REPORT.md#validation-limits)
+**What was tested.** An earlier tool paired one Joro with one unprovisioned receiver. The published build (0.1.0) passed offline tests and read the status of the paired receiver. **A fresh pairing with this build remains unverified.** [Test evidence](docs/REPORT.md#validation-limits)
 
 [1. Identify the dongle](#1-identify-the-dongle) · [2. Pair the Joro](#2-pair-the-joro) · [3. Use Joro Monitor](#3-use-joro-monitor) · [Troubleshooting](#troubleshooting) · [Documentation](#documentation)
 
@@ -24,16 +24,16 @@ The tested receiver was **unprovisioned**, meaning it was still running generic 
 2. Expand **Universal Serial Bus controllers** and look for the receiver. If you're unsure which entry it is, watch which one disappears and returns when you unplug and reconnect the idle receiver. Never interrupt an update.
 3. Right-click the entry and choose **Properties → Details → Hardware Ids**. Look for `USB\VID_1532&PID_00FD`.
 
-**Continue only if the ID matches.** Similar-looking dongles can have different firmware. If yours has a different ID or came with a mouse, see [receiver compatibility](COMPATIBILITY.md). Don't select a substitute model in Razer's utility. It may reprogram the receiver.
+**Continue only if the ID matches.** Similar-looking dongles can have different firmware. If yours has a different ID or came with a mouse, see [receiver compatibility](docs/COMPATIBILITY.md). Don't select a substitute model in Razer's utility. It may reprogram the receiver.
 
 | Front | Back | End |
 |:---:|:---:|:---:|
-| ![Front marked 2.4 HyperSpeed](receiver-front.jpg) | ![Rear with regulatory markings](receiver-back.jpg) | ![End embossed RAZER](receiver-end.jpg) |
+| ![Front marked 2.4 HyperSpeed](assets/receiver-front.jpg) | ![Rear with regulatory markings](assets/receiver-back.jpg) | ![End embossed RAZER](assets/receiver-end.jpg) |
 
 <details>
 <summary>See the dongle plugged into a laptop</summary>
 
-<img src="generic-receiver.jpg" width="360" alt="Receiver plugged into a laptop">
+<img src="assets/generic-receiver.jpg" width="360" alt="Receiver plugged into a laptop">
 
 </details>
 
@@ -41,7 +41,7 @@ The tested receiver was **unprovisioned**, meaning it was still running generic 
 
 ## 2. Pair the Joro
 
-You’ll need **64-bit Windows with the .NET Framework 4.8 compiler**, a spare receiver you own and a second input method such as the laptop keyboard or Windows On-Screen Keyboard. If this Joro was paired before and stopped typing, try [connection recovery](RECOVERY.md) first.
+You’ll need **64-bit Windows with the .NET Framework 4.8 compiler**, a spare receiver you own and a second input method such as the laptop keyboard or Windows On-Screen Keyboard. If this Joro was paired before and stopped typing, try [connection recovery](docs/RECOVERY.md) first.
 
 > **Before pairing**
 >
@@ -49,7 +49,7 @@ You’ll need **64-bit Windows with the .NET Framework 4.8 compiler**, a spare r
 
 1. **[Download the project ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip)** and choose **Extract All**. Open the extracted folder and keep its files together. Use `Joro.cmd` for pairing and `JoroMonitor.exe` for monitoring.
 2. **Prepare the hardware.** Connect only one generic receiver. Close Monitor and other pairing utilities. Unplug the Joro's USB cable, set the keyboard to wireless and place it close to the receiver.
-3. **Double-click `Joro.cmd`** in the extracted folder. It compiles the [source](Receiver.cs) locally and checks the receiver. No administrator rights are required. If it says **Joro active**, skip to step 6. For any error, stop and check [troubleshooting](#troubleshooting).
+3. **Double-click `Joro.cmd`** in the extracted folder. It compiles the [source](src/Receiver.cs) locally and checks the receiver. No administrator rights are required. If it says **Joro active**, skip to step 6. For any error, stop and check [troubleshooting](#troubleshooting).
 4. **Confirm the empty slot.** When prompted, type `PAIR` using your other keyboard and press Enter. Press Enter alone to cancel.
 5. **When the scan starts, hold F1 + F3 together on the Joro for three seconds.** Repeat only if another scan prompts you.
 6. **Verify typing.** Once the tool reports **Joro active**, leave the cable detached. If safe, temporarily turn off PC Bluetooth and type in a blank document. Restore Bluetooth afterward. You can close the tool.
@@ -60,36 +60,36 @@ You’ll need **64-bit Windows with the .NET Framework 4.8 compiler**, a spare r
 
 ## 3. Use Joro Monitor
 
-<img align="right" width="48" height="48" src="joro-hyperspeed.svg" alt="Joro Monitor receiver">
+<img align="right" width="48" height="48" src="assets/joro-hyperspeed.svg" alt="Joro Monitor receiver">
 
 **Joro Monitor is optional and read-only.** It requires 64-bit Windows with .NET Framework 4.8. It shows connection status, battery estimate, polling setting, sleep interval, profile and lighting. The keyboard works with Monitor closed.
 
 1. Find **JoroMonitor.exe** in the extracted folder. If you only need Monitor, [download JoroMonitor.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroMonitor.exe) to **Downloads**. If GitHub opens a file page, click **Download raw file**.
 2. Connect the paired receiver, detach the keyboard cable and wake the Joro. If it’s on Bluetooth, briefly tap **F1 + F3** together.
-3. The portable app is unsigned. You can [check its SHA-256](MONITOR.md#check-the-file-hash) before opening it.
-4. **Double-click JoroMonitor.exe** and look for **JORO CONNECTED**. To build from source instead, run `Monitor.cmd` in the extracted folder.
+3. The portable app is unsigned. You can [check its SHA-256](docs/MONITOR.md#check-the-file-hash) before opening it.
+4. **Double-click JoroMonitor.exe** and look for **JORO CONNECTED**. To build from source instead, run `tools\Monitor.cmd` in the extracted folder.
 
-<img src="monitor-preview.png" width="720" alt="Joro Monitor on Windows 11 showing a connected Joro, Profile 1 White, 100% battery estimate, 1,000 Hz polling, 15-minute sleep interval and spectrum cycling at 90% brightness">
+<img src="assets/monitor-preview.png" width="720" alt="Joro Monitor on Windows 11 showing a connected Joro, Profile 1 White, 100% battery estimate, 1,000 Hz polling, 15-minute sleep interval and spectrum cycling at 90% brightness">
 
-**Last updated** tracks live readings. Expand **Snapshot details** to check when the full snapshot was taken, or click **Refresh** to request a new snapshot. Automatic checks pause when minimized or after a minute of inactivity. [Monitor guide](MONITOR.md)
+**Last updated** tracks live readings. Expand **Snapshot details** to check when the full snapshot was taken, or click **Refresh** to request a new snapshot. Automatic checks pause when minimized or after a minute of inactivity. [Monitor guide](docs/MONITOR.md)
 
 ## Troubleshooting
 
 | What you see | What to do |
 |---|---|
-| Could not start or compiler unavailable | Extract the entire ZIP. Check that `Receiver.cs` and `Joro.cmd` are in the same folder and the .NET Framework compiler is available. |
+| Could not start or compiler unavailable | Extract the entire ZIP. Check that the `src` folder sits beside `Joro.cmd` and the .NET Framework compiler is available. |
 | No receiver or multiple receivers | Check the [hardware ID](#1-identify-the-dongle) and connect exactly one matching receiver. |
-| Slot occupied or unfamiliar | Wake the Joro, tap **F1 + F3** and follow [connection recovery](RECOVERY.md). An inactive pairing can still be stored. |
+| Slot occupied or unfamiliar | Wake the Joro, tap **F1 + F3** and follow [connection recovery](docs/RECOVERY.md). An inactive pairing can still be stored. |
 | No live Joro found | Check that the keyboard supports HyperSpeed. Move it closer and hold **F1 + F3** during the scan. |
-| Enrollment unconfirmed or unexpected reply | Close other utilities. Run `Joro.cmd status` in Command Prompt from the extracted folder. [Interpret the result](RECOVERY.md#typing-stopped) before retrying. |
-| Monitor shows JORO DISCONNECTED | Check that the keyboard is awake, the cable is detached and HyperSpeed typing works. [Connection indicators](MONITOR.md#connection-indicator) |
-| Joro absent from Synapse 4 | This happened on our generic receiver even while typing worked. Use Bluetooth or wired USB to access Synapse. [Discovery findings](SYNAPSE.md) |
+| Enrollment unconfirmed or unexpected reply | Close other utilities. Run `Joro.cmd status` in Command Prompt from the extracted folder. [Interpret the result](docs/RECOVERY.md#typing-stopped) before retrying. |
+| Monitor shows JORO DISCONNECTED | Check that the keyboard is awake, the cable is detached and HyperSpeed typing works. [Connection indicators](docs/MONITOR.md#connection-indicator) |
+| Joro absent from Synapse 4 | This happened on our generic receiver even while typing worked. Use Bluetooth or wired USB to access Synapse. [Discovery findings](docs/SYNAPSE.md) |
 
 ## Settings and limitations
 
-- **Profiles and function keys.** Hold **Fn** to see the profile color across the keyboard. Press **Fn + Right Alt** to cycle profiles. The regular F1–F12 preference set in Synapse over Bluetooth carried over to HyperSpeed. [Settings that carried over](FAQ.md#do-settings-from-bluetooth-carry-over-to-hyperspeed)
-- **Polling and power saving.** The keyboard reported **1,000 Hz** in normal mode. **Fn + Esc** toggled power saving, which Monitor showed as **Reduced**. The backlight went dark while the saved brightness stayed above zero. We did not measure radio cadence or keypress latency. [Timing tests](REPORT.md#input-timing)
-- **Sleep and dimming.** The sleep interval carried over from Bluetooth and appeared shared across profiles. A reported interval alone cannot confirm sleep is enabled. In the [one-minute dimming test](MONITOR.md#dimming-and-sleep-are-separate), Bluetooth dimmed while HyperSpeed stayed bright after 75 seconds.[^dimming]
+- **Profiles and function keys.** Hold **Fn** to see the profile color across the keyboard. Press **Fn + Right Alt** to cycle profiles. The regular F1–F12 preference set in Synapse over Bluetooth carried over to HyperSpeed. [Settings that carried over](docs/FAQ.md#do-settings-from-bluetooth-carry-over-to-hyperspeed)
+- **Polling and power saving.** The keyboard reported **1,000 Hz** in normal mode. **Fn + Esc** toggled power saving, which Monitor showed as **Reduced**. The backlight went dark while the saved brightness stayed above zero. We did not measure radio cadence or keypress latency. [Timing tests](docs/REPORT.md#input-timing)
+- **Sleep and dimming.** The sleep interval carried over from Bluetooth and appeared shared across profiles. A reported interval alone cannot confirm sleep is enabled. In the [one-minute dimming test](docs/MONITOR.md#dimming-and-sleep-are-separate), Bluetooth dimmed while HyperSpeed stayed bright after 75 seconds.[^dimming]
 
 <a name="check-the-joro-battery-over-hyperspeed"></a>
 
@@ -103,31 +103,31 @@ Open Command Prompt in the extracted folder. In PowerShell, prefix each command 
 | `Joro.cmd battery` | Read the battery estimate and charging flag once. You can also double-click [Battery.cmd](Battery.cmd). |
 | `Joro.cmd info` | Read firmware, device mode, physical layout, polling and power settings. |
 | `Joro.cmd test` | Run 74 offline checks without accessing USB devices. |
-| `Monitor.cmd test` | Run the dashboard's offline checks. |
+| `tools\Monitor.cmd test` | Run the dashboard's offline checks. |
 
 **Battery readings are experimental.** The tested receiver reported 100% (255/255). The investigation did not establish whether the estimate tracks discharge.
 
 ## Building on this work
 
-Fork the repository on GitHub and clone your fork. On 64-bit Windows, open Command Prompt in the folder containing `Receiver.cs`. Run both offline checks before making changes and again afterward. No dongle is needed.
+Fork the repository on GitHub and clone your fork. Start with [docs/AGENTS.md](docs/AGENTS.md) for agent instructions. The [source and tests](src/) are separate from the [build and diagnostic scripts](tools/) and [images and icons](assets/). On 64-bit Windows, open Command Prompt in the folder containing `Joro.cmd`. Run both offline checks before making changes and again afterward. No dongle is needed.
 
 ```cmd
 Joro.cmd test
-Monitor.cmd test
+tools\Monitor.cmd test
 ```
 
 Keep the `test` argument. Running `Joro.cmd` alone starts the pairing workflow.
 
 | Your goal | Where to start |
 |---|---|
-| Understand or change pairing | Follow [the observed sequence](PROTOCOL.md#observed-workflow) through `Protocol.Run` in [Receiver.cs](Receiver.cs). Add a simulated reply sequence in [Tests.cs](Tests.cs) first. |
-| Investigate another receiver | Start with [receiver identification](AGENTS.md#2-identify-the-target-without-sending-device-specific-commands). Compare the device with the [tested receiver](COMPATIBILITY.md). A PID change alone cannot establish compatible slot layouts or commands. |
-| Customize Joro Monitor | Edit [Monitor.xaml](Monitor.xaml) for layout and [Monitor.cs](Monitor.cs) for refresh behavior. Use the [build instructions](MONITOR.md#verification-and-single-file-build) to produce your own EXE. |
-| Build a battery or tray app | Read [the tray guide](BATTERY.md#building-a-tray-indicator) and follow `Protocol.Battery` in [Receiver.cs](Receiver.cs). Only the full-charge reading was verified. |
+| Understand or change pairing | Follow [the observed sequence](docs/PROTOCOL.md#observed-workflow) through `Protocol.Run` in [Receiver.cs](src/Receiver.cs). Add a simulated reply sequence in [Tests.cs](src/Tests.cs) first. |
+| Investigate another receiver | Start with [receiver identification](docs/AGENTS.md#2-identify-the-target-without-sending-device-specific-commands). Compare the device with the [tested receiver](docs/COMPATIBILITY.md). A PID change alone cannot establish compatible slot layouts or commands. |
+| Customize Joro Monitor | Edit [Monitor.xaml](src/Monitor.xaml) for layout and [Monitor.cs](src/Monitor.cs) for refresh behavior. Use the [build instructions](docs/MONITOR.md#verification-and-single-file-build) to produce your own EXE. |
+| Build a battery or tray app | Read [the tray guide](docs/BATTERY.md#building-a-tray-indicator) and follow `Protocol.Battery` in [Receiver.cs](src/Receiver.cs). Only the full-charge reading was verified. |
 
 **Working with an AI agent?** Open your fork as its workspace and give it a specific goal. You can start with this prompt.
 
-> Read [AGENTS.md](AGENTS.md#starting-a-fork) and [EXPERIMENTS.md](EXPERIMENTS.md). My goal is [describe the change]. Identify the relevant code and tests, run the offline checks and explain what still needs hardware validation. Ask me before communicating with a device. Keep all changes in my fork.
+> Read [docs/AGENTS.md](docs/AGENTS.md#starting-a-fork) and [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md). My goal is [describe the change]. Identify the relevant code and tests, run the offline checks and explain what still needs hardware validation. Ask me before communicating with a device. Keep all changes in my fork.
 
 ## Documentation
 
@@ -135,23 +135,23 @@ Keep the `test` argument. Running `Joro.cmd` alone starts the pairing workflow.
 
 | Guide | What you'll find |
 |---|---|
-| [FAQ](FAQ.md) | Common pairing questions, switching modes and Synapse settings. |
-| [Compatibility](COMPATIBILITY.md) | Tested receiver IDs, starting conditions and limits of the evidence. |
-| [Recovery](RECOVERY.md) | Restore typing while preserving an existing pairing. |
-| [Monitor](MONITOR.md) | Dashboard fields, shortcuts, troubleshooting, file verification and build instructions. |
-| [Battery](BATTERY.md) | Battery readings, discharge tests and notes for tray app developers. |
-| [Device information](INFO.md) | How to interpret `Joro.cmd info`, including firmware, layout and mode codes. |
+| [FAQ](docs/FAQ.md) | Common pairing questions, switching modes and Synapse settings. |
+| [Compatibility](docs/COMPATIBILITY.md) | Tested receiver IDs, starting conditions and limits of the evidence. |
+| [Recovery](docs/RECOVERY.md) | Restore typing while preserving an existing pairing. |
+| [Monitor](docs/MONITOR.md) | Dashboard fields, shortcuts, troubleshooting, file verification and build instructions. |
+| [Battery](docs/BATTERY.md) | Battery readings, discharge tests and notes for tray app developers. |
+| [Device information](docs/INFO.md) | How to interpret `Joro.cmd info`, including firmware, layout and mode codes. |
 
 ### Research and development
 
 | Guide | What you’ll find |
 |---|---|
-| [Synapse](SYNAPSE.md) | Why the generic receiver failed discovery and how wired and Bluetooth modes compared. |
-| [Hardware report](REPORT.md) | The pairing method, hardware validation and limits of the timing tests. |
-| [Experiment index](EXPERIMENTS.md) | A short list of what worked, what failed and what remains open. |
-| [Investigation journal](JOURNAL.md) | The chronological investigation, decisions, manual tests and cost estimates. |
-| [HID protocol](PROTOCOL.md) | Receiver commands, replies and [machine-readable examples](protocol.json). |
-| [Agent guide](AGENTS.md) | How to start a fork, test changes offline and investigate other receivers while preserving pairings and firmware. |
+| [Synapse](docs/SYNAPSE.md) | Why the generic receiver failed discovery and how wired and Bluetooth modes compared. |
+| [Hardware report](docs/REPORT.md) | The pairing method, hardware validation and limits of the timing tests. |
+| [Experiment index](docs/EXPERIMENTS.md) | A short list of what worked, what failed and what remains open. |
+| [Investigation journal](docs/JOURNAL.md) | The chronological investigation, decisions, manual tests and cost estimates. |
+| [HID protocol](docs/PROTOCOL.md) | Receiver commands, replies and [machine-readable examples](docs/protocol.json). |
+| [Agent guide](docs/AGENTS.md) | How to start a fork, test changes offline and investigate other receivers while preserving pairings and firmware. |
 
 <a name="investigation"></a>
 
@@ -159,9 +159,9 @@ Keep the `test` argument. Running `Joro.cmd` alone starts the pairing workflow.
 
 On the tested receiver, the Joro occupied the second slot while the first stayed inactive. Typing survived receiver reconnection and keyboard power cycling. Wired and Bluetooth typing still worked. The owner also confirmed typing on a Mac with the paired receiver. The tools run on Windows.
 
-The Joro appeared as `02DA` over HyperSpeed, `02CD` over USB and `02CE` over Bluetooth. The generic receiver stayed at `1532:00FD`. Other models may use different slot layouts and commands. Follow the [agent guide](AGENTS.md) before adapting the [source](Receiver.cs) or [tests](Tests.cs).
+The Joro appeared as `02DA` over HyperSpeed, `02CD` over USB and `02CE` over Bluetooth. The generic receiver stayed at `1532:00FD`. Other models may use different slot layouts and commands. Follow the [agent guide](docs/AGENTS.md) before adapting the [source](src/Receiver.cs) or [tests](src/Tests.cs).
 
-**Estimated effective AI time to validate pairing was 14 min 20 s** using GPT-6.3 Astra (medium) in Codex. Of 1 h 06 min 37 s elapsed, the [time and cost ledger](JOURNAL.md#11-time-and-cost-ledger) excludes 52 min 17 s awaiting manual tests, including overlapping work. Estimated token cost through the 09:20 completion message was **US$6.91** at standard API rates. Actual billing may differ. The tools run offline without AI.
+**Estimated effective AI time to validate pairing was 14 min 20 s** using GPT-6.3 Astra (medium) in Codex. Of 1 h 06 min 37 s elapsed, the [time and cost ledger](docs/JOURNAL.md#11-time-and-cost-ledger) excludes 52 min 17 s awaiting manual tests, including overlapping work. Estimated token cost through the 09:20 completion message was **US$6.91** at standard API rates. Actual billing may differ. The tools run offline without AI.
 
 Independent research. No affiliation with Razer. No vendor firmware or vendor applications are included. [The Unlicense](LICENSE)
 

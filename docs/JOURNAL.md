@@ -1,8 +1,8 @@
 # How a Joro paired to a generic HyperSpeed dongle without a mouse
 
-[README](README.md) · [All guides](README.md#documentation) · [First pairing](#8-the-minute-that-settled-the-question) · [Validation](#9-proving-the-keyboard-was-actually-working) · [Time and cost](#11-time-and-cost-ledger) · [Monitor](#18-building-a-standalone-dashboard) · [Profiles](#profile-cycling-on-hyperspeed)
+[README](../README.md) · [All guides](../README.md#documentation) · [First pairing](#8-the-minute-that-settled-the-question) · [Validation](#9-proving-the-keyboard-was-actually-working) · [Time and cost](#11-time-and-cost-ledger) · [Monitor](#18-building-a-standalone-dashboard) · [Profiles](#profile-cycling-on-hyperspeed)
 
-> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](../LICENSE).
 
 **Estimated effective AI time through hardware validation: 14 min 20 s.** The investigation ran for 1 h 06 min 37 s from the first hardware question to the owner's last confirmation. Eight manual-test windows accounted for 52 min 17 s of that span. The subtraction is a project timing estimate, not a measure of inference time.
 
@@ -10,7 +10,7 @@
 
 The owner wanted to use a keyboard they already owned with a replacement dongle they already owned. At first, everything pointed toward needing a compatible mouse. The decisive observation was a seven-byte change in a receiver report. The first entry stayed generic and inactive. The second changed from empty to an active keyboard. The owner then proved it by typing with the cable detached and PC Bluetooth turned off.
 
-This journal reconstructs the work from the owner's requests, timestamped session events, local research notes, utility inspection, recorded HID response prefixes, and physical tests. It paraphrases the conversation except for short quotations. Times are Taipei time (UTC+8). For the working procedure, start with the [README](README.md). For the compact protocol description, see the [hardware report](REPORT.md).
+This journal reconstructs the work from the owner's requests, timestamped session events, local research notes, utility inspection, recorded HID response prefixes, and physical tests. It paraphrases the conversation except for short quotations. Times are Taipei time (UTC+8). For the working procedure, start with the [README](../README.md). For the compact protocol description, see the [hardware report](REPORT.md).
 
 ## 1. The original question · 08:13:37
 
@@ -30,7 +30,7 @@ Four explanations survived that first description. The standalone utility might 
 
 The first Windows inventory attempt, Get-PnpDevice, failed with access denied. Windows PnPUtil still exposed connected devices, interface IDs, compatible IDs and bus descriptions. Historical device records were kept separate from live enumeration.
 
-The first USB inventory included a DeathAdder V3, a 1532:029F keyboard and a 1532:00FD receiver. The tempting mistake was to treat the USB keyboard as the Joro. Its bus description said **Razer Blade**. The Joro was visible through Bluetooth LE, with PID 02CE and HID service 1812. Windows displayed **Razer Unify Dongle** as the USB product description. The [physical markings](README.md#which-dongle) do not include the word “Unify”.
+The first USB inventory included a DeathAdder V3, a 1532:029F keyboard and a 1532:00FD receiver. The tempting mistake was to treat the USB keyboard as the Joro. Its bus description said **Razer Blade**. The Joro was visible through Bluetooth LE, with PID 02CE and HID service 1812. Windows displayed **Razer Unify Dongle** as the USB product description. The [physical markings](../README.md#which-dongle) do not include the word “Unify”.
 
 At 08:16:03 the owner was asked to connect the Joro by a data cable while leaving the receiver in place. The new USB parent appeared as **1532:02CD**. The existing Blade keyboard remained. This before-and-after check prevented later commands from being aimed at the built-in keyboard.
 
@@ -192,7 +192,7 @@ For distribution we implemented the verified sequence in C# with a Windows comma
 
 The initial portable check found zero receivers and stopped. After the Mac test the owner plugged the receiver back in. The launcher recognized the active Joro and made no pairing change. Twenty-three offline assertions exercised request bytes, path selection, cancellation, unexpected responses, stale discovery, simulated enrollment and failure to verify. These are synthetic full frames based on observed prefixes. They are not independent captures.
 
-The owner selected a public GitHub repository and explicitly chose **The Unlicense**. We prepared a clean distribution without firmware, vendor executables, local identifiers or raw session logs. The [first public commit](https://github.com/RexYuan/joro-hyperspeed/commit/6713346842ca918e2b4c45d92cfccf9eab4ded36) contained six files. After the owner emphasized the unprovisioned starting state and approved publication of their photo, a [second commit](https://github.com/RexYuan/joro-hyperspeed/commit/dff731201fc9d40e90782e90fed15b64f63722eb) added the [receiver photograph](generic-receiver.jpg) and clarified the documentation. A printed 2.4 HyperSpeed label is insufficient to identify this firmware state.
+The owner selected a public GitHub repository and explicitly chose **The Unlicense**. We prepared a clean distribution without firmware, vendor executables, local identifiers or raw session logs. The [first public commit](https://github.com/RexYuan/joro-hyperspeed/commit/6713346842ca918e2b4c45d92cfccf9eab4ded36) contained six files. After the owner emphasized the unprovisioned starting state and approved publication of their photo, a [second commit](https://github.com/RexYuan/joro-hyperspeed/commit/dff731201fc9d40e90782e90fed15b64f63722eb) added the [receiver photograph](../assets/generic-receiver.jpg) and clarified the documentation. A printed 2.4 HyperSpeed label is insufficient to identify this firmware state.
 
 ## 11. Time and cost ledger
 
@@ -350,7 +350,7 @@ At 22:24:45 the receiver reported 01 twice. The owner selected blue and confirme
 
 ### Automatic profile badge and documentation review
 
-The dashboard originally showed the profile only in the full snapshot. The new badge shows the active number and color. A validated 05/84 read runs every other live sample, bracketed by active-slot checks. Failed replies clear the badge to unknown without repeated requests in the same sample. Other valid readings remain available. Unknown numeric codes and slots 2–5 hide profile 1 lighting. The screenshot at that stage showed 76/255 (30%). The current [owner screenshot](monitor-preview.png) shows the later dashboard with profile, connection and lighting indicators.
+The dashboard originally showed the profile only in the full snapshot. The new badge shows the active number and color. A validated 05/84 read runs every other live sample, bracketed by active-slot checks. Failed replies clear the badge to unknown without repeated requests in the same sample. Other valid readings remain available. Unknown numeric codes and slots 2–5 hide profile 1 lighting. The screenshot at that stage showed 76/255 (30%). The current [owner screenshot](../assets/monitor-preview.png) shows the later dashboard with profile, connection and lighting indicators.
 
 The offline suite passed 69 protocol checks plus dashboard tests including color transitions, wraparound, invalid replies and stale data. The first live check found the remembered keyboard inactive. The earlier hardware traces validate the codes independently of the new UI. The documentation review updated the user and agent guides, the report and the machine-readable protocol examples.
 

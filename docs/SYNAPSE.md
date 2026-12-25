@@ -1,8 +1,8 @@
 # Does driver mode explain the missing Joro in Synapse 4?
 
-[README](README.md) · [All guides](README.md#documentation) · [Controlled comparison](#controlled-comparison) · [Where discovery fails](#where-discovery-fails) · [Software-only options](#software-only-options)
+[README](../README.md) · [All guides](../README.md#documentation) · [Controlled comparison](#controlled-comparison) · [Where discovery fails](#where-discovery-fails) · [Software-only options](#software-only-options)
 
-> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](../LICENSE).
 
 **The wired Joro entered driver mode after Synapse launched. The generic HyperSpeed connection stayed in normal mode.** The wired keyboard started at `00` and still appeared when Synapse opened. This makes `03` a useful sign of software management on this setup. We have no evidence that forcing it would make the receiver appear.
 
@@ -45,14 +45,14 @@ Two log groups contained nine and three matches respectively for each of three `
 
 Use a fallback input device. Skip this test if an update or pairing is underway or if exiting Synapse would disrupt other work. Record readings only after the dashboard settles. No forced mode, driver installation, pairing reset or firmware operation is necessary.
 
-1. With the receiver unplugged, connect the Joro by USB in wired mode. Run `WiredMode.cmd test` for the offline checks. Then run `WiredMode.cmd read` in Command Prompt. Record the result and dashboard visibility.
+1. With the receiver unplugged, connect the Joro by USB in wired mode. Run `tools\WiredMode.cmd test` for the offline checks. Then run `tools\WiredMode.cmd read` in Command Prompt. Record the result and dashboard visibility.
 2. Exit Synapse normally through its tray menu. Repeat the read. Reopen Synapse with the same cable attached and repeat after startup.
 3. Exit Synapse again. Detach the cable, reconnect the paired receiver and wake the Joro on HyperSpeed. Run `Joro.cmd info` before and after reopening Synapse. Verify typing separately.
 4. If a reply fails validation, let the app settle and retry manually. An error is never a mode value. Leave the keyboard on the desired transport.
 
 ### Diagnostic details
 
-The wired experiment used a temporary Windows HID reader. [WiredMode.cs](WiredMode.cs) packages the same fixed request separately from [Receiver.cs](Receiver.cs) and requires a one-byte successful reply. The packaged version passed synthetic tests and refused a live connected generic receiver. It has not received a separate positive wired hardware test. The pairing utility still refuses a wired Joro.
+The wired experiment used a temporary Windows HID reader. [WiredMode.cs](../src/WiredMode.cs) packages the same fixed request separately from [Receiver.cs](../src/Receiver.cs) and requires a one-byte successful reply. The packaged version passed synthetic tests and refused a live connected generic receiver. It has not received a separate positive wired hardware test. The pairing utility still refuses a wired Joro.
 
 | Path | HID collection | Transaction | Validated response prefix including report ID |
 |---|---|---|---|

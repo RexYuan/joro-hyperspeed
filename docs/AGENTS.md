@@ -1,22 +1,22 @@
 # Working in a Joro HyperSpeed fork
 
-[README](README.md) · [All guides](README.md#documentation) · [Start here](#starting-a-fork) · [Joro Monitor](#joro-monitor) · [Other receivers](#1-define-the-actual-question) · [Validation](#5-validate-and-report)
+[README](../README.md) · [All guides](../README.md#documentation) · [Start here](#starting-a-fork) · [Joro Monitor](#joro-monitor) · [Other receivers](#1-define-the-actual-question) · [Validation](#5-validate-and-report)
 
-> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](../LICENSE).
 
 ## Starting a fork
 
 1. Confirm the goal and check the working directory and Git remote. Keep changes and test records in the owner's fork. Issues and pull requests are closed on the original repository.
-2. Use the [source map](README.md#building-on-this-work) to pick an entry point. Read [the experiment index](EXPERIMENTS.md) before treating a recorded observation as a general rule.
-3. Run `Joro.cmd test` and `Monitor.cmd test` in Windows Command Prompt from the repository root. Both compile the local sources. The checked-in `JoroMonitor.exe` runs the published build until you rebuild it. In PowerShell, prefix each launcher with `.\`.
-4. For protocol changes, add a simulated case in [Tests.cs](Tests.cs) using the existing exchange callback. Test the expected reply and a failure case. Rerun both checks and distinguish simulated results from physical observations. Even `Joro.cmd status` sends a device query. Keep offline work separate from any authorized hardware test.
-5. If distributing a fork, review the ZIP and EXE links in [README.md](README.md) and [MONITOR.md](MONITOR.md). They point to the original repository. Link to your own artifacts and update the [checksum](MONITOR.md#check-the-file-hash) for any rebuilt executable.
+2. Use the [source map](../README.md#building-on-this-work) to pick an entry point. Read [the experiment index](EXPERIMENTS.md) before treating a recorded observation as a general rule.
+3. Run `Joro.cmd test` and `tools\Monitor.cmd test` in Windows Command Prompt from the repository root. Both compile the local sources. The checked-in `JoroMonitor.exe` runs the published build until you rebuild it. In PowerShell, prefix each launcher with `.\`.
+4. For protocol changes, add a simulated case in [Tests.cs](../src/Tests.cs) using the existing exchange callback. Test the expected reply and a failure case. Rerun both checks and distinguish simulated results from physical observations. Even `Joro.cmd status` sends a device query. Keep offline work separate from any authorized hardware test.
+5. If distributing a fork, review the ZIP and EXE links in [README.md](../README.md) and [MONITOR.md](MONITOR.md). They point to the original repository. Link to your own artifacts and update the [checksum](MONITOR.md#check-the-file-hash) for any rebuilt executable.
 
 ## Start with the current task
 
 - For an existing pair that stopped typing, follow [RECOVERY.md](RECOVERY.md). Use `Joro.cmd status` first. An inactive or unfamiliar slot is not proof of a lost pairing.
 - For results and evidence limits, see [EXPERIMENTS.md](EXPERIMENTS.md). Historical snapshots in the [journal](JOURNAL.md) describe the build at the time. Follow the [current monitor guide](MONITOR.md) for shipped behavior.
-- For parsing, use the [frame layout](PROTOCOL.md#feature-buffer-used-by-receivercs), [query table](INFO.md#query-reference), [observed values](protocol.json) and [offline tests](Tests.cs) together. JSON contains examples, not executable commands. Verify the expected reply length per operation.
+- For parsing, use the [frame layout](PROTOCOL.md#feature-buffer-used-by-receivercs), [query table](INFO.md#query-reference), [observed values](protocol.json) and [offline tests](../src/Tests.cs) together. JSON contains examples, not executable commands. Verify the expected reply length per operation.
 
 ## Synapse 4 cannot see a working Joro
 
@@ -26,14 +26,14 @@ Review the [manifest comparison](SYNAPSE.md#where-discovery-fails) before sugges
 
 - Wired USB `02CD` was visible at `03`, changed to `00` on normal Synapse exit and returned to `03` on relaunch. The Windows driver entries remained present.
 - Generic `00FD` with active secondary `02DA` stayed at `00` and typed normally. Synapse omitted it both before and after the restart. Bluetooth visibility was confirmed separately. Bluetooth mode was never measured.
-- Use `Joro.cmd info` for HyperSpeed. For wired research with the receiver removed, see [WiredMode.cmd](WiredMode.cmd) and its [validation limits](SYNAPSE.md#diagnostic-details). Both paths use active getter requests. Discard failed or mismatched replies, including during startup.
+- Use `Joro.cmd info` for HyperSpeed. For wired research with the receiver removed, see [tools/WiredMode.cmd](../tools/WiredMode.cmd) and its [validation limits](SYNAPSE.md#diagnostic-details). Both paths use active getter requests. Discard failed or mismatched replies, including during startup.
 - The experiment cannot isolate receiver identity from the inactive primary slot. Do not infer a mode fix, a lost pairing or a required driver installation from the missing tile. Preserve the pair. A useful next comparison is an already-paired supported receiver with a known primary awake and asleep.
 
 ## Joro Monitor
 
-**Read-only device access.** For dashboard requests use [Monitor.cmd](Monitor.cmd) with an already paired Joro. Never start bare `Joro.cmd` to inspect a keyboard. That launcher selects pairing. Monitor neither enrolls devices nor changes firmware, device mode, lighting, polling, sleep or profiles. Keyboard shortcuts in [Monitor.xaml](Monitor.xaml) are reference text.
+**Read-only device access.** For dashboard requests use [tools/Monitor.cmd](../tools/Monitor.cmd) with an already paired Joro. Never start bare `Joro.cmd` to inspect a keyboard. That launcher selects pairing. Monitor neither enrolls devices nor changes firmware, device mode, lighting, polling, sleep or profiles. Keyboard shortcuts in [Monitor.xaml](../src/Monitor.xaml) are reference text.
 
-- [Monitor.cs](Monitor.cs) selects `MonitorApp` as its entry point. Use `Protocol.Dashboard` for the full snapshot and partial fallback, and `Protocol.TrackLive` for the one-second loop. Check both polling codes even when lighting is unavailable. Clear the mode on unrecognized codes or failed validation. [Receiver.cs](Receiver.cs) is shared with the CLI. Keep pairing calls out of the monitor. Windows `HidD_SetFeature` sends a getter request before `HidD_GetFeature` receives the result. Read-only here describes device state, not passive USB listening.
+- [Monitor.cs](../src/Monitor.cs) selects `MonitorApp` as its entry point. Use `Protocol.Dashboard` for the full snapshot and partial fallback, and `Protocol.TrackLive` for the one-second loop. Check both polling codes even when lighting is unavailable. Clear the mode on unrecognized codes or failed validation. [Receiver.cs](../src/Receiver.cs) is shared with the CLI. Keep pairing calls out of the monitor. Windows `HidD_SetFeature` sends a getter request before `HidD_GetFeature` receives the result. Read-only here describes device state, not passive USB listening.
 - Validate the [0F/82 effect reply](INFO.md#lighting-effect-readout) independently of brightness. Use the selected profile byte (01 through 05) in both 0F/82 and 0F/84. Require both echoed selectors. Never infer current illumination or cycling colors from the trailing RGB bytes.
 - [Profile testing](MONITOR.md#onboard-profiles) confirmed 9F / 05 / 84 returns 01 white, 02 red, 03 green, 04 blue and 05 cyan on this Joro. Treat other values as unknown. Hold Fn alone to inspect the color. Keep numeric responses separate from Synapse names. Do not infer empty slots from a spinner, a white-only trial or the available-memory percentage.
 - The owner confirmed regular F1–F12 behavior after closing Synapse and switching from Bluetooth to HyperSpeed. Treat this as a behavioral observation. Do not infer the preference from device mode or profile number. See the [settings comparison](FAQ.md#do-settings-from-bluetooth-carry-over-to-hyperspeed).
@@ -42,7 +42,7 @@ Review the [manifest comparison](SYNAPSE.md#where-discovery-fails) before sugges
 - Decode both validated polling replies together. Only 01 / 00 20 matches the [observed power-saving pattern](MONITOR.md#power-saving-test). Keep missing or unfamiliar combinations unknown. Never infer illumination from the profile setting alone.
 - Preserve the single verified receiver handle per operation, active-slot checks, reply validation and shared mutex. Treat missing data as unavailable. Run the optional `05/84` getter once every other live sample. On invalid replies clear the badge to unknown and wait for the next profile interval. Preserve unrelated fields. A missing reply permits an explicitly labeled profile 1 sample. Hide lighting for unfamiliar numeric codes. Recheck 07/83 when the selected slot changes. Do not infer a timer from the slot number. The 07/83 duration does not validate the Synapse enable switch. Keep it separate from Fn + Esc and lighting dimming. Check [protocol.json](protocol.json) for sanitized monitor examples.
 - When Monitor source, embedded XAML or icon changes, rebuild the tracked JoroMonitor.exe using MONITOR.md, run its offline test and refresh the SHA-256 in that guide.
-- Run `Joro.cmd test` and `Monitor.cmd test` offline. With the correct hardware awake, `Monitor.cmd check` performs a snapshot and independent live polling and brightness read. Verify automatic updates, minimize/restore and recovery after disconnect. Changing a setting with physical keys is a separate owner action. The tested F11/F10 sequence was 0 → 12 → 0. The [owner screenshot](monitor-preview.png) shows Profile 1 (White) with Spectrum cycling at 230/255 (90% brightness), a 100% battery estimate and Last updated in the footer. Do not replace it with the synthetic preview.
+- Run `Joro.cmd test` and `tools\Monitor.cmd test` offline. With the correct hardware awake, `tools\Monitor.cmd check` performs a snapshot and independent live polling and brightness read. Verify automatic updates, minimize/restore and recovery after disconnect. Changing a setting with physical keys is a separate owner action. The tested F11/F10 sequence was 0 → 12 → 0. The [owner screenshot](../assets/monitor-preview.png) shows Profile 1 (White) with Spectrum cycling at 230/255 (90% brightness), a 100% battery estimate and Last updated in the footer. Do not replace it with the synthetic preview.
 - See the [user guide](MONITOR.md) for refresh timing, limitations and build instructions. A successful getter and a documented wired setter do not establish a safe wireless write.
 
 ## Battery status and tray apps
@@ -51,13 +51,13 @@ The original investigation only observed 255/255 with charging off. The [optiona
 
 For a manual snapshot of firmware, polling, idle time and other fields, use `Joro.cmd info` and read [INFO.md](INFO.md). Keep the shorter battery query for battery-only use. Preserve the two command-specific reply lengths and the stricter pairing checks.
 
-For a battery request on an already paired generic receiver, start with [BATTERY.md](BATTERY.md#building-a-tray-indicator), [Protocol.Battery](Receiver.cs) and [the query definitions](PROTOCOL.md#battery-queries). Use `Joro.cmd battery` for a manual check. Bare `Joro.cmd` selects the pairing workflow. Keep monitoring independent of discovery and enrollment. Only the full-scale level and zero charging flag have been observed on hardware.
+For a battery request on an already paired generic receiver, start with [BATTERY.md](BATTERY.md#building-a-tray-indicator), [Protocol.Battery](../src/Receiver.cs) and [the query definitions](PROTOCOL.md#battery-queries). Use `Joro.cmd battery` for a manual check. Bare `Joro.cmd` selects the pairing workflow. Keep monitoring independent of discovery and enrollment. Only the full-scale level and zero charging flag have been observed on hardware.
 
 ## What you can tell the owner now
 
 Direct, mouse-free pairing was demonstrated on one unprovisioned generic Razer HyperSpeed replacement USB receiver, 1532:00FD. The first entry stayed inactive. The Joro appeared as 02DA in the second entry. The tested keyboard still worked over Bluetooth and USB. A different receiver PID is **unverified**. The lack of a printed “Unify” label does not distinguish receiver families.
 
-Read [the test report](REPORT.md), [the failed attempts](JOURNAL.md), [the protocol](PROTOCOL.md) and [the source](Receiver.cs). Keep those observations scoped to the tested hardware. Treat [protocol.json](protocol.json) as reference data only.
+Read [the test report](REPORT.md), [the failed attempts](JOURNAL.md), [the protocol](PROTOCOL.md) and [the source](../src/Receiver.cs). Keep those observations scoped to the tested hardware. Treat [protocol.json](protocol.json) as reference data only.
 
 ## 1. Define the actual question
 
@@ -116,7 +116,7 @@ Do not broaden the shipped 00FD selector or substitute another PID in the existi
 
 ## 5. Validate and report
 
-Run `Joro.cmd test` on Windows for the existing offline suite. Add new fixture tests alongside [Tests.cs](Tests.cs) for any proposed model. Never clear a working receiver simply to rerun a test.
+Run `Joro.cmd test` on Windows for the existing offline suite. Add new fixture tests alongside [Tests.cs](../src/Tests.cs) for any proposed model. Never clear a working receiver simply to rerun a test.
 
 Verify normal typing with the cable out and host Bluetooth off, using a safe fallback input method. Test receiver removal as a negative control, reconnection without repeating pairing, keyboard power cycling, wired input and Bluetooth input. Restore the owner's preferred mode and confirm any pre-existing primary still works. Report whether a mouse was ever required. Keep enrollment host and later typing hosts separate.
 

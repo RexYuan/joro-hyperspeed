@@ -1,8 +1,8 @@
 # Razer Joro 2.4 GHz pairing FAQ
 
-[README](README.md) · [All guides](README.md#documentation) · [Dongles](#which-dongle-should-i-look-for) · [Settings](#do-settings-from-bluetooth-carry-over-to-hyperspeed) · [Maintenance and forks](#is-this-maintained) · [Test limits](#is-this-production-ready)
+[README](../README.md) · [All guides](../README.md#documentation) · [Dongles](#which-dongle-should-i-look-for) · [Settings](#do-settings-from-bluetooth-carry-over-to-hyperspeed) · [Maintenance and forks](#is-this-maintained) · [Test limits](#is-this-production-ready)
 
-> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](../LICENSE).
 
 ## Can I pair a Razer Joro directly to a HyperSpeed dongle without a mouse?
 
@@ -10,7 +10,7 @@ Yes. One Razer Joro (RZ03-0236) paired directly to an unprovisioned generic Raze
 
 ## Which dongle should I look for?
 
-The tested device reported **Razer Unify Dongle** to Windows. Its casing says **2.4 HyperSpeed** and **RAZER**. There is no printed “Unify” marking. See the [front, back and end photos](README.md#which-dongle).
+The tested device reported **Razer Unify Dongle** to Windows. Its casing says **2.4 HyperSpeed** and **RAZER**. There is no printed “Unify” marking. See the [front, back and end photos](../README.md#which-dongle).
 
 In Windows Device Manager, look under **Properties → Details → Hardware Ids** for `VID_1532&PID_00FD`. To identify the right entry, watch which device disappears when you unplug the idle receiver and returns when reconnected. Never interrupt a firmware update. A listing or photograph alone cannot establish compatibility. This project has no verified shopping SKU.
 
@@ -39,7 +39,7 @@ Some settings carried over on the tested Joro and generic receiver.
 
 ## Can I see the Joro battery without Synapse on 2.4 GHz?
 
-Yes, on the tested generic `1532:00FD`. Run `Joro.cmd battery` for a single estimate or double-click [Battery.cmd](Battery.cmd). The receiver returned 255/255 and a zero charging flag. We still need a lower reading to verify that the level updates. [Battery guide](BATTERY.md)
+Yes, on the tested generic `1532:00FD`. Run `Joro.cmd battery` for a single estimate or double-click [Battery.cmd](../Battery.cmd). The receiver returned 255/255 and a zero charging flag. We still need a lower reading to verify that the level updates. [Battery guide](BATTERY.md)
 
 ## Why is Joro missing from the USB HyperSpeed Dongle Utility? Why is Synapse pairing greyed out?
 
@@ -47,7 +47,7 @@ The inspected replacement utility v1.00.16_r1 had 31 model-specific profiles and
 
 ## How do I enable HyperSpeed or switch back from Bluetooth?
 
-For first pairing, leave the cable out, put the Joro in wireless mode and start the [Windows utility](README.md#quick-start). Type PAIR using another input method. When the scan begins, hold **F1 + F3 together for three seconds**. Once paired, a brief press of both keys switched the tested Joro back to HyperSpeed. Tap a single existing slot key to use Bluetooth. Avoid long-pressing a Bluetooth slot you want to keep.
+For first pairing, leave the cable out, put the Joro in wireless mode and start the [Windows utility](../README.md#quick-start). Type PAIR using another input method. When the scan begins, hold **F1 + F3 together for three seconds**. Once paired, a brief press of both keys switched the tested Joro back to HyperSpeed. Tap a single existing slot key to use Bluetooth. Avoid long-pressing a Bluetooth slot you want to keep.
 
 ## Do I need Synapse, a firmware update or a paid AI account?
 
@@ -67,7 +67,7 @@ Keep an alternate input method available. Detach the cable and temporarily disab
 
 ## Is this maintained?
 
-No. This is a one-time publication of the investigation and tools. The author does not maintain this repository, provide support or accept contributions. Issues and pull requests are closed. Forks are welcome. You can build on the code and distribute your own version under [The Unlicense](LICENSE).
+No. This is a one-time publication of the investigation and tools. The author does not maintain this repository, provide support or accept contributions. Issues and pull requests are closed. Forks are welcome. You can build on the code and distribute your own version under [The Unlicense](../LICENSE).
 
 ## Is this production-ready?
 

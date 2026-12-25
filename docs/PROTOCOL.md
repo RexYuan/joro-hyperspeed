@@ -1,10 +1,10 @@
 # Razer Joro pairing protocol for 1532:00FD
 
-[README](README.md) · [All guides](README.md#documentation) · [Identities and evidence](#identities-and-evidence) · [Observed workflow](#observed-workflow) · [Reproduce the evidence](#reproduce-the-evidence)
+[README](../README.md) · [All guides](../README.md#documentation) · [Identities and evidence](#identities-and-evidence) · [Observed workflow](#observed-workflow) · [Reproduce the evidence](#reproduce-the-evidence)
 
-> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](../LICENSE).
 
-This document describes the tested generic HyperSpeed receiver. It is an interoperability record, not an official specification. For regular use follow the [quick start](README.md#quick-start). For other PIDs start with [AGENTS.md](AGENTS.md).
+This document describes the tested generic HyperSpeed receiver. It is an interoperability record, not an official specification. For regular use follow the [quick start](../README.md#quick-start). For other PIDs start with [AGENTS.md](AGENTS.md).
 
 ## Identities and evidence
 
@@ -74,7 +74,7 @@ The four scan rounds, 32 polls per round, 300 ms poll delay and ten verification
 ## Reproduce the evidence
 
 - [protocol.json](protocol.json) records the IDs, request definitions and observed prefixes for offline comparisons. The runtime does not load commands from this file.
-- [Receiver.cs](Receiver.cs) implements the transport and matching rules. [Tests.cs](Tests.cs) synthesizes complete frames from observed prefixes. Run `Joro.cmd test` without attaching hardware.
+- [Receiver.cs](../src/Receiver.cs) implements the transport and matching rules. [Tests.cs](../src/Tests.cs) synthesizes complete frames from observed prefixes. Run `Joro.cmd test` without attaching hardware.
 - [REPORT.md](REPORT.md) and [JOURNAL.md](JOURNAL.md) document the test boundaries. No raw keyboard input or full packet capture is distributed.
 
 ## Prior work
