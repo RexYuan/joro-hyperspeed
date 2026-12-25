@@ -61,6 +61,24 @@ Both use the [91-byte feature buffer](PROTOCOL.md#feature-buffer-used-by-receive
 
 The owner chose to preserve the generic pairing and avoid additional drivers. We found no supported registration command for a generic receiver in the inspected app command list. [Razer's multi-device instructions](https://mysupport.razer.com/app/answers/detail/a_id/6188/) start from a recognized device profile. We did not edit the Synapse database, substitute another product's manifest, change the receiver identity or install a virtual controller.
 
+### Would a mouse receiver identity work?
+
+We compared copies of the live generic USB descriptor with 22 mouse profiles in the official replacement utility v1.00.16_r1. The device descriptor was 18 bytes long. Replacing just its product ID in memory produced an exact device descriptor match for 14 profiles. This comparison does not include the strings referenced by descriptor indexes, the configuration, the actual HID reports or radio behavior. No modified bytes went to Windows, Synapse or the receiver.
+
+The generic USB configuration was 134 bytes long. Its five HID report descriptor lengths in interface number order were 97, 314, 61, 348 and 325 bytes. We searched the profile images for plausible report descriptor lengths followed by type 0x22 and a pointer to a report ending in End Collection. None yielded exactly that set. These are static hints from firmware images. A missing entry may reflect the extraction method or runtime assembly.
+
+| Profile | Device descriptor matches after PID change | Lengths found in image order |
+|---|---|---|
+| DeathAdder V2 X HyperSpeed `009C` | Yes | 94, 61, 314, 348, 325 |
+| Naga V2 HyperSpeed `00B4` | Yes | 97, 61, 314 |
+| Basilisk V3 X HyperSpeed `00B9` | Yes | 97, 61, 314 |
+| Naga V2 Pro `00A8` | No | 100, 61, 314 |
+| Basilisk Mobile `00D4` | No | 100, 61, 314, 327, 327 |
+
+Windows [derives hardware identifiers from the USB descriptor](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/standard-usb-identifiers). A friendly-name edit leaves the USB PID unchanged. The separate receiver slot query also reported primary bytes `00 00 FD` and a stored Joro `00 02 DA` during the comparison. Editing a copied USB descriptor leaves that reply untouched. Editing the copied primary ID as well still leaves its active flag at zero. We have no evidence that Synapse checks every field or that it would accept a simulated primary. The inactive Joro sample is distinct from the earlier active `01 02 DA` reading.
+
+We found no supported way to present an alternate PID to the running Synapse installation within the driver-free, firmware-preserving scope. The offline comparison did not exercise Synapse recognition. Do not forward another product's commands to the real hardware.
+
 For a future Synapse release, check whether the detector now reports a usable manifest for `00FD`. If so, verify whether the Joro appears and opens its settings while USB is detached, Bluetooth is off and typing works over HyperSpeed. A tile alone is insufficient if the settings page cannot reach the keyboard.
 
 Another useful comparison would be an existing owner report from a supported receiver with a known primary pairing. Compare Windows identity, visibility and mode with that primary awake and asleep. Such a test would still differ from a never-provisioned receiver. Preserve the working generic pairing.

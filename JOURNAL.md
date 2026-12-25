@@ -252,3 +252,7 @@ The owner exited and reopened Synapse with the Joro wired, then repeated the sta
 The next goal was to manage the Joro inside Synapse while it typed over 2.4 GHz. Direct access to per-user logs remained restricted. The owner ran local diagnostics that exported only predefined terms, device IDs and counts. The first summary contained both supported and unsupported terms for the receiver. Substring matching could count the word supported inside unsupported. The second pass separated the words and preserved their order around each ID.
 
 An initial manifest miss also appeared for the wired and Bluetooth Joro. The decisive difference was the [final detector classification](SYNAPSE.md#where-discovery-fails). The receiver lacked usable manifest data and appeared as unknown. Wired and Bluetooth had database entries and appeared as available. No stock registration command was identified in the inspected application command list. The owner chose to retain the working generic firmware and pairing. No receiver provisioning, app edits or driver installation followed from this finding.
+
+## 17. Comparing mouse receiver identities
+
+The owner proposed making the generic dongle look like a supported mouse receiver. A [comparison of 22 profiles](SYNAPSE.md#would-a-mouse-receiver-identity-work) found several partial matches. Only offline copies changed. We could not present those copies to the installed Synapse detector under the agreed constraints. No new driver was installed. A normal mouse profile with no primary peripheral remains unverified.
