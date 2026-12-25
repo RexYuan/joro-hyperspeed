@@ -2,7 +2,11 @@
 
 **Hardware report · 25 December 2026 · Community preview 0.1.0**
 
-A generic Razer replacement receiver accepted a Joro in its second device slot with the first slot inactive. The pair retained its connection across power cycles without mouse provisioning. Both devices kept their original firmware. This demonstrates the method on one physical pair. Broader hardware compatibility and production reliability remain open.
+An **unprovisioned generic Razer HyperSpeed replacement dongle** accepted a Joro in its second device slot with the first slot inactive. The pair retained its connection across power cycles without mouse provisioning. Both devices kept their original firmware. This demonstrates the method on one physical pair. Broader hardware compatibility and production reliability remain open.
+
+### Starting state matters
+
+The [photographed receiver](generic-receiver.jpg) identified as Razer Unify Dongle. The replacement utility's generic profile matches its USB ID 1532:00FD. Before enrollment, the slot response began `02 00 00 FD 00 FF FF`. After enrollment it began `02 00 00 FD 01 02 DA`. The generic first entry stayed inactive while the second entry acquired the Joro. No model-specific firmware was loaded. An empty slot on a mouse-specific receiver is a different starting condition and was not tested. The printed label alone cannot establish firmware state.
 
 ## Test setup and outcome
 

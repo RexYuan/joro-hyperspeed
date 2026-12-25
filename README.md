@@ -1,8 +1,16 @@
 # Joro HyperSpeed
 
-Pair a **Razer Joro (RZ03-0236)** directly to an empty **Razer Unify Dongle (USB 1532:00FD)** on Windows. No Razer mouse, firmware flashing, Synapse installation or background service required.
+Pair a **Razer Joro (RZ03-0236)** directly to an **unprovisioned generic Razer HyperSpeed replacement dongle** on Windows. No Razer mouse, firmware flashing, Synapse installation or background service required.
 
 **Community preview · 0.1.0** · One keyboard and receiver pair tested. The owner also confirmed typing on a Mac after pairing on Windows. The tool itself runs on Windows only.
+
+## Which dongle?
+
+<img src="generic-receiver.jpg" width="480" alt="Tested generic USB replacement dongle marked 2.4 HyperSpeed, plugged into a laptop">
+
+The receiver pictured above still had its generic firmware when we paired the Joro. It had never been assigned a mouse or keyboard profile during setup. **Skipping mouse pairing on a receiver already provisioned for a particular model does not restore this generic state.**
+
+The printed **2.4 HyperSpeed** label alone cannot confirm compatibility. Look for **Razer Unify Dongle** with USB ID **1532:00FD**. Run `Joro.cmd status` from Command Prompt to check for an empty slot before first pairing. The receiver keeps the same USB ID after pairing, so an active Joro is also a valid result.
 
 ## Quick start
 
