@@ -1,6 +1,6 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-226 -21 1152 1152" width="512" height="512" role="img" aria-labelledby="title">
+﻿<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-10 -10 720 720" width="512" height="512" role="img" aria-labelledby="title">
   <title id="title">2.4 HyperSpeed USB receiver, front view</title>
-  <!-- Front photograph rectified to a 700 by 1110 face. The seam is 405 units from the top. -->
+  <!-- Square 700 by 700 silhouette with a shortened plug. Silver extends under the cap to prevent a hairline seam. -->
   <defs>
     <linearGradient id="grey" x2="0" y2="1">
       <stop stop-color="#54565a"/><stop offset="1" stop-color="#38393c"/>
@@ -11,14 +11,14 @@
     <path id="p" fill-rule="evenodd" d="M0 1H14L15 5Q22 0 32 0C48 0 53 11 53 32S46 64 26 64L16 63V88H0ZM16 18V49L25 50Q37 50 37 32T27 14Q21 14 16 18Z"/>
     <path id="e" fill-rule="evenodd" d="M51 38H16Q16 51 30 51L50 50V62Q39 65 27 65C6 65 0 55 0 33Q0 0 27 0Q53 0 53 29ZM16 26H37Q37 13 27 13Q16 13 16 26Z"/>
   </defs>
-  <path fill="url(#silver)" d="M4 405H696V1103Q696 1110 689 1110H11Q4 1110 4 1103Z"/>
+  <path fill="url(#silver)" d="M0 400H700V684Q700 700 684 700H16Q0 700 0 684Z"/>
   <g fill="#818388">
-    <rect x="155" y="477" width="90" height="48" rx="13"/>
-    <rect x="455" y="477" width="90" height="48" rx="13"/>
+    <rect x="155" y="448" width="90" height="36" rx="9"/>
+    <rect x="455" y="448" width="90" height="36" rx="9"/>
   </g>
   <g fill="#424448">
-    <rect x="103" y="748" width="144" height="122" rx="8"/>
-    <rect x="453" y="748" width="144" height="122" rx="8"/>
+    <rect x="103" y="540" width="144" height="104" rx="8"/>
+    <rect x="453" y="540" width="144" height="104" rx="8"/>
   </g>
   <path fill="url(#grey)" d="M0 405V16Q0 0 16 0H684Q700 0 700 16V405Z"/>
   <g id="numerals" fill="#fff">
