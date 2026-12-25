@@ -67,7 +67,7 @@ With one paired `1532:00FD` receiver connected, unplug the keyboard cable and wa
 
 *Screenshot from the tested Joro. The backlight reading of 76/255 rounds to 30%. The values shown belong to this keyboard.*
 
-The [connection indicator](MONITOR.md#connection-indicator), power-saving badge, polling setting, [lighting effect](MONITOR.md#lighting-effects) and brightness update automatically about once a second while monitoring is active. The active profile badge updates about every two seconds and shows both number and color. The screenshot predates these badges. The other readings refresh every minute. **Refresh** requests a new snapshot. Minimize the app to pause automatic reads. On the tested PC, readings recovered automatically after receiver reconnection and keyboard wake. [Idle trials and limits](MONITOR.md#recovery-and-idle-behavior). [How to interpret the readings and troubleshoot](MONITOR.md)
+The [connection indicator](MONITOR.md#connection-indicator), power-saving badge, polling setting, [lighting effect](MONITOR.md#lighting-effects) and brightness update automatically about once a second while monitoring is active. The active profile badge updates about every two seconds and shows both number and color. The screenshot predates these badges. Lighting follows the selected profile. Monitor rereads the sleep timer on a profile change and at each minute refresh. On our setup [sleep behaved as a shared setting](MONITOR.md#profile-lighting-and-sleep). Red and green reported different lighting and the same timer. **Refresh** requests a new snapshot. Minimize the app to pause automatic reads. On the tested PC, readings recovered automatically after receiver reconnection and keyboard wake. [Idle trials and limits](MONITOR.md#recovery-and-idle-behavior). [How to interpret the readings and troubleshoot](MONITOR.md)
 
 ## Check the Joro battery over HyperSpeed
 
@@ -109,7 +109,7 @@ The investigation took 1 h 06 min 37 s elapsed, including 52 min 17 s with manua
 
 ## Verify or develop
 
-From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 69 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status.
+From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 74 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status.
 
 `Joro.cmd info` also reports [device mode and physical layout](INFO.md#device-mode-and-physical-layout). The tested Joro reported likely normal operation (`00`) and US English keys (`01`). The second layout byte (`00`) may indicate a black edition. These fields do not determine the Windows input language or Snap Tap status.
 

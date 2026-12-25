@@ -118,6 +118,8 @@
       "profile_names_available": false
     },
     "profile_1_effect": {
+      "selector_note": "Replace 01 with active slot 01 through 05 for effect and brightness (0F/84). Require matching echoed selectors.",
+      "short_cycling_example_hex": "04 05 03 00 00 00",
       "class_hex": "0F", "command_hex": "82", "request_hex": "01 05 00",
       "example_reply_hex": "01 05 03 00 00 01 00 FF 00",
       "effect_by_argument_2_hex": {"00":"Off","01":"Static","02":"Breathing","03":"Spectrum cycling"}

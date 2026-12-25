@@ -159,6 +159,8 @@ static class Protocol
         selector.CopyTo(q,9);
         q[89]=Checksum(q);
         var r=exchange((byte[])q.Clone());
+        if(cls==0x0f && cmd==0x82 && r!=null && r.Length==91 && r[6]==6 && r[11]==3 && r[14]==0)
+            responseLength=6;
         q[6]=responseLength;
         if (r==null || r.Length!=91 || r[0]!=0 || r[1]!=2 || r[89]!=Checksum(r) ||
             !r.Skip(2).Take(7+selector.Length).SequenceEqual(q.Skip(2).Take(7+selector.Length)))
@@ -169,6 +171,7 @@ static class Protocol
     internal sealed class Snapshot
     {
         internal int BatteryPercent, IdleSeconds, Light, Profile;
+        internal bool ShowLighting { get { return Profile==-1 || (Profile>=1 && Profile<=5); } }
         internal bool Charging, OneK, Reduced;
         internal void DecodePolling(byte[] legacy, byte[] extended)
         {
@@ -179,10 +182,10 @@ static class Protocol
         internal string Details, Effect;
     }
 
-    static string ReadEffect(Func<byte[],byte[]> exchange)
+    static string ReadEffect(Func<byte[],byte[]> exchange,byte profile)
     {
         byte[] data;
-        try { data=ReadInfo(exchange,0x0f,0x82,3,9,1,5); }
+        try { data=ReadInfo(exchange,0x0f,0x82,3,9,profile,5); }
         catch(InvalidDataException) { return "Unavailable"; }
         switch(data[2]){
             case 0:return "Off";
@@ -231,30 +234,43 @@ static class Protocol
         }
     }
 
-    internal static Snapshot TrackLive(Func<byte[],byte[]> exchange, int profile, bool checkProfile)
+    internal static Snapshot TrackLive(Func<byte[],byte[]> exchange, int profile, bool checkProfile, int idleSeconds=-1)
     {
         RequireActive(exchange);
-        var live=new Snapshot { Light=-1, Profile=profile };
+        var live=new Snapshot { Light=-1, Profile=profile, IdleSeconds=idleSeconds };
         if(checkProfile){
             // A single optional read. Retry on the next profile interval.
             try { live.Profile=ReadInfo(exchange,5,0x84,1,1)[0]; }
             catch(InvalidDataException){ live.Profile=-1; }
+            if(live.Profile>=1 && live.Profile<=5 && (live.Profile!=profile || idleSeconds<0)){
+                // Read the device timer again. No profile selector is known for 07/83.
+                try {
+                    var idle=ReadInfo(exchange,7,0x83,2,2);
+                    live.IdleSeconds=idle[0]*256+idle[1];
+                } catch(InvalidDataException){ live.IdleSeconds=-1; }
+            }
         }
         live.DecodePolling(OptionalRead(()=>ReadInfo(exchange,0,0x85,1,1)),
                            OptionalRead(()=>ReadInfo(exchange,0,0xc0,1,2)));
-        if(live.Profile==1 || live.Profile==-1){
-            var light=OptionalRead(()=>ReadInfo(exchange,0x0f,0x84,3,3,1,5));
-            if(light!=null)live.Light=light[2];
-            live.Effect=ReadEffect(exchange);
+        if(live.ShowLighting){
+            ReadLighting(exchange,live);
         }
         RequireActive(exchange);
         return live;
     }
 
+    static void ReadLighting(Func<byte[],byte[]> exchange,Snapshot s)
+    {
+        byte selector=(byte)(s.Profile==-1?1:s.Profile);
+        var light=OptionalRead(()=>ReadInfo(exchange,0x0f,0x84,3,3,selector,5));
+        if(light!=null)s.Light=light[2];
+        s.Effect=ReadEffect(exchange,selector);
+    }
+
     internal static int TrackLight(Func<byte[],byte[]> exchange)
     {
         RequireActive(exchange);
-        // The backlight getter explicitly selects profile 1. Keep the optional
+        // This standalone check uses profile 1. Keep the optional
         // profile-detection request out of the tracking loop.
         var light=RetryRead(()=>ReadInfo(exchange,0x0f,0x84,3,3,1,5));
         RequireActive(exchange);
@@ -277,11 +293,9 @@ static class Protocol
         s.DecodePolling(rate,rate2);
         var idle=OptionalRead(()=>ReadInfo(exchange,7,0x83,2,2));
         if(idle!=null)s.IdleSeconds=idle[0]*256+idle[1];
-        var light=OptionalRead(()=>ReadInfo(exchange,0x0f,0x84,3,3,1,5));
-        if(light!=null)s.Light=light[2];
         var profile=OptionalRead(()=>ReadInfo(exchange,5,0x84,1,1));
         if(profile!=null)s.Profile=profile[0];
-        if(s.Profile==1 || s.Profile==-1)s.Effect=ReadEffect(exchange);
+        if(s.ShowLighting)ReadLighting(exchange,s);
         RequireActive(exchange);
         s.Details="Partial snapshot. Some queries failed validation. Only verified fields are displayed. "+
             "Refresh to retry all details. Active profile: "+(s.Profile<0?"unknown":s.Profile.ToString());
@@ -303,11 +317,12 @@ static class Protocol
         var idle=ReadInfo(exchange,7,0x83,2,2);
         var threshold=ReadInfo(exchange,7,0x81,1,1);
         var profile=ReadInfo(exchange,5,0x84,1,1);
-        var light=ReadInfo(exchange,0x0f,0x84,3,3,1,5);
+        if(profile[0]<1 || profile[0]>5)throw new InvalidDataException("Unrecognized profile.");
+        var light=ReadInfo(exchange,0x0f,0x84,3,3,profile[0],5);
         var game=ReadInfo(exchange,3,0x80,3,3,1,8);
         var mode=ReadInfo(exchange,0,0x84,2,1);
         var layout=ReadInfo(exchange,0,0x86,2,2);
-        snapshot.Effect=ReadEffect(exchange);
+        snapshot.Effect=ReadEffect(exchange,profile[0]);
         if (!Active(Ask(exchange,Slots)))
             throw new InvalidDataException("Joro disconnected during query.");
         int seconds=idle[0]*256+idle[1];
@@ -325,8 +340,8 @@ static class Protocol
             "Idle timer: "+seconds+" seconds"+(seconds%60==0?" ("+seconds/60+" min)":""),
             "Low battery threshold: raw "+threshold[0]+"/255",
             "Profile query: "+BitConverter.ToString(profile)+" ("+ProfileColor(profile[0])+")",
-            "Profile 1 backlight: "+light[2]+"/255",
-            "Profile 1 lighting effect: "+snapshot.Effect,
+            "Backlight setting: "+light[2]+"/255",
+            "Lighting effect: "+snapshot.Effect,
             "Profile 1 game LED flag: "+game[2],
             "Device mode: "+(mode[0]==0?"likely normal":mode[0]==3?"likely driver":"unknown")+
                 " (code "+BitConverter.ToString(mode)+")",

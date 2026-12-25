@@ -38,14 +38,14 @@ The header above the title shows the last validated 2.4 GHz connection. The orig
 
 ## Updates and troubleshooting
 
-The power-saving badge, polling setting, lighting effect and brightness update about once per second. The profile badge updates about every two seconds. Other fields refresh about once a minute. **Refresh** requests a full snapshot immediately. Automatic reads pause while minimized or after one minute without PC input. Restore the window or resume activity to continue. Close the window to stop monitoring.
+The power-saving badge, polling setting, lighting effect and brightness update about once per second. The profile badge updates about every two seconds. The sleep timer refreshes when the active profile changes. A full snapshot runs about once a minute. **Refresh** requests a full snapshot immediately. Automatic reads pause while minimized or after one minute without PC input. Restore the window or resume activity to continue. Close the window to stop monitoring.
 
 | Symptom | What to check |
 |---|---|
 | No active Joro | Check that typing works with the cable detached on HyperSpeed. Wake the keyboard. Failed reads clear the display and retry after five seconds while active. |
 | Missing or duplicate receiver | Connect only one generic `1532:00FD`. Mouse-specific receivers are unverified. |
 | Partial snapshot or dashes | An optional query failed validation. Other verified fields remain available. Wait for the connection to settle and press **Refresh**. |
-| Brightness unavailable | A different detected profile hides the profile 1 reading. After switching, allow about two seconds for the profile badge to change. If detection fails, the bar still reads profile 1 explicitly. |
+| Brightness unavailable | Allow about two seconds after switching. If no profile reply arrives, Monitor explicitly labels the profile 1 fallback. An invalid numeric profile hides lighting. |
 | Receiver busy | Let the other Joro tool finish. Avoid running simultaneous copies. |
 
 Read-only monitoring uses active USB feature queries. It checks Windows idle time without recording keys, saves no brightness preferences and runs no tray process. The effect of regular reads on battery life is unmeasured. See [agent and developer notes](AGENTS.md#joro-monitor) for query validation and fallback behavior.
@@ -72,13 +72,19 @@ Hold **Fn** alone to see the current profile color without changing profiles. On
 
 One tap of Fn + right Alt from cyan returned to white (05 → 01). The first trial cycled through only white, red and green. The number of visible colors alone does not establish the contents of every slot.
 
-Look below Refresh for a colored dot and a label such as **Profile 4 / Blue**. This badge tracks the active slot automatically. **Profile unknown** means a missing or unfamiliar response. A dash means there is no current reading. The original screenshot predates the badge. The live lighting fields are specific to profile 1. The receiver query does not return Synapse profile names.
+Look below Refresh for a colored dot and a label such as **Profile 4 / Blue**. This badge tracks the active slot automatically. **Profile unknown** means a missing or unfamiliar response. A dash means there is no current reading. The original screenshot predates the badge. Lighting follows the selected profile. The receiver query does not return Synapse profile names.
 
 On Bluetooth, Synapse displayed different profile names even while the On-Board Memory panel showed four loading indicators. The wired USB panel allowed the owner to open a profile dropdown. If the panel stalls, try a USB data cable. On HyperSpeed, the owner observed profile switching without a Synapse notification.
 
+## Profile lighting and sleep
+
+Green reported Static at 179/255 (70%) after a physical brightness change. White and red still reported Off at 255/255. The receiver accepted separate brightness and effect queries for all five profiles.
+
+The sleep tile reports the timer returned over HyperSpeed. On this unit, red and green both returned 15 minutes after Bluetooth configuration and both returned 5 minutes after a wired session, even though the owner had selected different times in Synapse. The query has no verified profile selector. In a follow-up, the owner set 1 minute once in wired Synapse. Switching profiles in Synapse kept that value. On HyperSpeed, Monitor then read 60 seconds on both red and green, while the lighting readings differed (red Off at 40%, green Static at 5%). Treat sleep as a shared setting on this setup. Internal storage and other firmware versions remain unverified.
+
 ## Lighting effects
 
-Monitor and `Joro.cmd info` read the configured profile 1 effect directly from the receiver with Synapse closed. The live label updates beside the brightness percentage. The original screenshot predates this label. The keyboard shortcuts change the effect. Monitor stays read-only.
+Monitor and `Joro.cmd info` read the configured effect for the selected profile directly from the receiver with Synapse closed. The live label updates beside the brightness percentage. The original screenshot predates this label. The keyboard shortcuts change the effect. Monitor stays read-only.
 
 | Shortcut | Effect | Reply byte |
 | --- | --- | --- |
@@ -91,7 +97,7 @@ Monitor and `Joro.cmd info` read the configured profile 1 effect directly from t
 
 ## Dimming and sleep are separate
 
-The sleep timer comes from the receiver. The brightness meter shows the configured profile 1 level. Neither reading tells us the dim timer, whether dimming is disabled, or how bright the keys look right now. Monitor has no verified receiver query for dim timing. It does not read Synapse settings or require Synapse to run.
+The sleep timer comes from the receiver. The brightness meter shows the configured brightness level. Neither reading tells us the dim timer, whether dimming is disabled, or how bright the keys look right now. Monitor has no verified receiver query for dim timing. It does not read Synapse settings or require Synapse to run.
 
 **Our generic HyperSpeed setup ignored the one-minute dim setting.** With sleep at 15 minutes, dimming at 1 minute, power saving off and the keys initially bright, the owner observed the following after about 75 seconds of inactivity.
 

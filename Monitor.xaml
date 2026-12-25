@@ -73,7 +73,7 @@
       <TextBlock Name="Effect" DockPanel.Dock="Right" FontSize="15" Foreground="#B1C4C6" Margin="0,0,16,0" VerticalAlignment="Center" Text=""/>
       <TextBlock Text="Backlight setting" FontSize="19" FontWeight="SemiBold"/>
      </DockPanel>
-     <TextBlock Name="Raw" Style="{StaticResource Small}" Margin="0,4,0,10" Text="Profile 1"/>
+     <TextBlock Name="Raw" Style="{StaticResource Small}" Margin="0,4,0,10" Text="Brightness unavailable"/>
      <Grid Height="9">
       <Border Background="#3A494F" CornerRadius="4"/>
       <Border Name="Fill" Background="#70E5BC" CornerRadius="4" RenderTransformOrigin="0,0.5">

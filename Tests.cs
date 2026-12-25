@@ -135,7 +135,15 @@ static class Tests
         catch(InactiveJoroException e) { result=e.Message; }
         Check(index==frames.Length && result.StartsWith(expected),name);
     }
-    static void Main()
+    static int Main()
+    {
+        try { RunTests(); return 0; }
+        catch(Exception e) {
+            Console.Error.WriteLine("Offline test failed after "+count+" checks. "+e);
+            return 1;
+        }
+    }
+    static void RunTests()
     {
         string path=@"\\?\hid#vid_1532&pid_00fd&mi_00#example";
         Check(Receiver.SelectPath(new[]{path})==path,"case-insensitive path");
@@ -196,6 +204,7 @@ static class Tests
         InfoTest("static effect","effect: Static",-1,null);
         InfoTest("off effect","effect: Off",14,"00 02 9F 00 00 00 09 0F 82 01 05 00 00 00 01 00 FF 00");
         InfoTest("breathing effect","effect: Breathing",14,"00 02 9F 00 00 00 09 0F 82 01 05 02 00 00 01 00 FF 00");
+        InfoTest("reject truncated static","effect: Unavailable",14,"00 02 9F 00 00 00 06 0F 82 01 05 01 00 00 00");
         InfoTest("wrong effect selector","effect: Unavailable",14,"00 02 9F 00 00 00 09 0F 82 01 08 01 00 00 01 00 FF 00");
         InfoTest("effect checksum","effect: Unavailable",14,null);
         InfoTest("unknown effect","effect: Unknown",14,"00 02 9F 00 00 00 09 0F 82 01 05 EF 00 00 01 00 FF 00");
@@ -206,26 +215,42 @@ static class Tests
         var normal=Reply("00 02 9F 00 00 00 02 00 C0 00 08");
         var cycle=Reply("00 02 9F 00 00 00 09 0F 82 01 05 03 00 00 01 00 FF 00");
         var frames=new Queue<byte[]>(new[]{active,legacy,saving,lit,cycle,active,
-            active,legacy,normal,active,active,legacy,lit,lit,lit,lit,cycle,active});
+            active,legacy,normal,Reply("00 02 9F 00 00 00 03 0F 84 02 05 0C"),Reply("00 02 9F 00 00 00 09 0F 82 02 05 00 00 00 01 00 FF 00"),active,active,legacy,lit,lit,lit,lit,cycle,active});
         Func<byte[],byte[]> next=q=>frames.Dequeue();
         var live=Protocol.TrackLive(next,1,false);
         Check(live.Reduced && live.Light==12,"live power saving and light");
         Check(live.Effect=="Spectrum cycling","live cycling effect");
         live=Protocol.TrackLive(next,2,false);
-        Check(live.OneK && !live.Reduced && live.Light==-1,"live restore without profile 1");
+        Check(live.OneK && !live.Reduced && live.Light==12,"live restore on red");
         live=Protocol.TrackLive(next,1,false);
         Check(!live.OneK && !live.Reduced && live.Light==12 && frames.Count==0,"invalid polling clears mode only");
         string[] colors={"Unknown","White","Red","Green","Blue","Cyan"};
         for(int n=1;n<=5;n++){
             frames.Enqueue(active);
             frames.Enqueue(Reply("00 02 9F 00 00 00 01 05 84 0"+n));
+            if(n!=5)frames.Enqueue(Reply("00 02 9F 00 00 00 02 07 83 03 84"));
             frames.Enqueue(legacy);frames.Enqueue(normal);
-            if(n==1){frames.Enqueue(lit);frames.Enqueue(cycle);}
+            frames.Enqueue(Reply("00 02 9F 00 00 00 03 0F 84 0"+n+" 05 0C"));
+            frames.Enqueue(Reply(n>=4?"00 02 9F 00 00 00 06 0F 82 0"+n+" 05 03 00 00 00":"00 02 9F 00 00 00 09 0F 82 0"+n+" 05 03 00 00 01 00 FF 00"));
             frames.Enqueue(active);
-            live=Protocol.TrackLive(next,5,true);
+            live=Protocol.TrackLive(next,5,true,900);
             Check(live.Profile==n && Protocol.ProfileColor(n)==colors[n] && live.OneK &&
-                live.Light==(n==1?12:-1) && frames.Count==0,"profile "+colors[n]);
+                live.Light==12 && live.Effect=="Spectrum cycling" && frames.Count==0,"profile "+colors[n]);
         }
+        var green=Reply("00 02 9F 00 00 00 01 05 84 03");
+        var greenLight=Reply("00 02 9F 00 00 00 03 0F 84 03 05 B3");
+        var greenStatic=Reply("00 02 9F 00 00 00 09 0F 82 03 05 01 00 00 01 00 FF 00");
+        var minute=Reply("00 02 9F 00 00 00 02 07 83 00 3C");
+        frames=new Queue<byte[]>(new[]{active,green,minute,legacy,normal,greenLight,greenStatic,active});
+        live=Protocol.TrackLive(next,2,true,900);
+        Check(live.Light==179 && live.Effect=="Static","green lighting selectors");
+        Check(live.Profile==3 && live.IdleSeconds==60,"timer refreshed on profile change");
+        frames=new Queue<byte[]>(new[]{active,green,Reply("00 04 9F 00 00 00 02 07 83 00 00"),legacy,normal,greenLight,greenStatic,active});
+        live=Protocol.TrackLive(next,2,true,900);
+        Check(live.Profile==3 && live.OneK && live.IdleSeconds==-1,"failed timer clears old value");
+        frames=new Queue<byte[]>(new[]{active,green,minute,legacy,normal,greenLight,greenStatic,active});
+        live=Protocol.TrackLive(next,3,true,live.IdleSeconds);
+        Check(live.IdleSeconds==60,"retry unavailable timer");
         frames=new Queue<byte[]>(new[]{active,Reply("00 04 9F 00 00 00 01 05 84 00"),legacy,normal,lit,cycle,active});
         live=Protocol.TrackLive(next,4,true);
         Check(live.Profile==-1 && live.OneK && live.Light==12 && frames.Count==0,"profile failure isolated");

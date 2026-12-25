@@ -48,17 +48,21 @@ static class MonitorApp
     static void Light(int value)
     {
         Text("Brightness",value<0?"--":Percent(value));
-        Text("Raw",value<0?"Profile 1 unavailable":"Profile 1    /    "+value+" of 255    /    "+DateTime.Now.ToString("T"));
+        Text("Raw",value<0?"Brightness unavailable":(snapshot!=null && snapshot.Profile==-1?"Profile 1 fallback    /    ":"")+value+" of 255    /    "+DateTime.Now.ToString("T"));
         Get<Border>("Fill").RenderTransform=new ScaleTransform(Math.Max(0,value)/255.0,1);
     }
     static bool CanReadLight()
     {
-        return snapshot!=null && (snapshot.Profile==1 || snapshot.Profile==-1);
+        return snapshot!=null && snapshot.ShowLighting;
     }
     static void Live(Protocol.Snapshot info)
     {
         int number=info==null?-1:info.Profile;
-        if(snapshot!=null)snapshot.Profile=number;
+        if(snapshot!=null){
+            snapshot.Profile=number;
+            snapshot.IdleSeconds=info==null?-1:info.IdleSeconds;
+        }
+        Text("Idle",info==null || info.IdleSeconds<0?"--":info.IdleSeconds%60==0?info.IdleSeconds/60+" min":info.IdleSeconds+" s");
         string color=Protocol.ProfileColor(number);
         Text("ProfileLabel",info==null?"Profile --":color=="Unknown"?"Profile unknown":"Profile "+number+" / "+color);
         Get<System.Windows.Shapes.Ellipse>("ProfileDot").Fill=number==1?Brushes.White:
@@ -71,13 +75,12 @@ static class MonitorApp
         Get<TextBlock>("Saving").Foreground=on?Brushes.Gold:off?Brushes.Aquamarine:Brushes.LightGray;
         Light(CanReadLight()?info.Light:-1);
         Text("Effect",CanReadLight() && info.Effect!=null?"Effect: "+info.Effect:"");
-        if(info!=null && !CanReadLight())Text("Raw","Brightness and effect are only verified for profile 1.");
+        if(info!=null && !CanReadLight())Text("Raw","Lighting unavailable for this profile code.");
     }
     static void Display(Protocol.Snapshot info)
     {
         snapshot=info;
         Text("Power",info==null || info.BatteryPercent<0?"--":info.BatteryPercent+"%"+(info.Charging?" +":""));
-        Text("Idle",info==null || info.IdleSeconds<0?"--":info.IdleSeconds%60==0?info.IdleSeconds/60+" min":info.IdleSeconds+" s");
         Get<TextBox>("Details").Text=info==null?"No current reading.":info.Details;
         Live(info);
     }
@@ -119,9 +122,10 @@ static class MonitorApp
                     DateTime.Now.ToString("T")+"    /    1532:00FD    /    Joro 02DA");
             } else {
                 int previous=snapshot.Profile;
+                int idle=snapshot.IdleSeconds;
                 bool readProfile=profileDue;
                 profileDue=!profileDue;
-                var live=await Task.Run(()=>Query<Protocol.Snapshot>(q=>Protocol.TrackLive(q,previous,readProfile)));
+                var live=await Task.Run(()=>Query<Protocol.Snapshot>(q=>Protocol.TrackLive(q,previous,readProfile,idle)));
                 if(!closed)Live(live);
             }
             if(!closed)Link("JORO CONNECTED",Brushes.Aquamarine);
@@ -181,11 +185,12 @@ static class MonitorApp
         sample.Profile=-1;sample.BatteryPercent=-1;Display(sample);
         if(!CanReadLight() || Get<TextBlock>("Power").Text!="--")throw new Exception("Partial dashboard failed");
         sample.Profile=2;Display(sample);
-        if(CanReadLight() || Get<TextBlock>("Brightness").Text!="--")throw new Exception("Profile guard");
+        if(!CanReadLight() || Get<TextBlock>("Brightness").Text!="5%")throw new Exception("Red brightness failed");
         foreach(int n in new[]{2,3,4,5,1}){
-            live.Profile=n;Live(live);
+            live.Profile=n;live.IdleSeconds=n==3?60:900;Live(live);
+            if(Get<TextBlock>("Idle").Text!=(n==3?"1 min":"15 min"))throw new Exception("Timer transition failed");
             if(Get<TextBlock>("ProfileLabel").Text!="Profile "+n+" / "+Protocol.ProfileColor(n)
-                || CanReadLight()!=(n==1))throw new Exception("Profile change failed");
+                || !CanReadLight() || Get<TextBlock>("Brightness").Text!="5%")throw new Exception("Profile change failed");
         }
         live.Profile=99;Live(live);
         if(Get<TextBlock>("ProfileLabel").Text!="Profile unknown" || CanReadLight())throw new Exception("Unknown profile");

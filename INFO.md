@@ -42,7 +42,7 @@ Use [Receiver.cs](Receiver.cs) and the [91-byte frame layout](PROTOCOL.md#featur
 | Idle seconds, big endian | 07 / 83 | 00 00 | 03 84 |
 | Low battery threshold | 07 / 81 | 00 | 16 |
 | Profile | 05 / 84 | 00 | One byte, 01 through 05 observed |
-| Profile 1 effect | 0F / 82 | 01 05 00 | 01 05 01 00 00 01 00 FF 00 (static) |
+| Effect (profile 1 example) | 0F / 82 | 01 05 00 | 01 05 01 00 00 01 00 FF 00 (static) |
 | Backlight | 0F / 84 | 01 05 00 | 01 05 00 |
 | Game LED | 03 / 80 | 01 08 00 | 01 08 00 |
 | Device mode | 00 / 84 | 00 00 | 00 |
@@ -60,6 +60,6 @@ The command first requires [a successful battery read](PROTOCOL.md#battery-queri
 
 ## Lighting effect readout
 
-On this Joro, send a getter via transaction 9F, class 0F, command 82 with three argument bytes 01 05 00. Expect nine returned bytes and matching selectors 01 05. Decode argument index 2 using the [observed effect table](MONITOR.md#lighting-effects). Validate the active Joro slot before and after, checksum, transaction, status, class, command, reply length and selectors. Preserve unknown codes. A failed effect response must not invalidate an otherwise valid brightness read.
+On this Joro, send a getter via transaction 9F, class 0F, command 82 with three argument bytes PP 05 00. PP is the validated profile 01 through 05. Require matching selectors PP 05. The normal observed reply has nine bytes. Blue and cyan also returned six bytes for cycling (PP 05 03 00 00 00). Brightness uses 0F/84 with the same arguments and a three-byte reply PP 05 level. Decode argument index 2 using the [observed effect table](MONITOR.md#lighting-effects). Validate the active Joro slot before and after, checksum, transaction, status, class, command, reply length and selectors. Preserve unknown codes. A failed effect response must not invalidate an otherwise valid brightness read.
 
 The [uchroma protocol reference](https://hyperb1iss.github.io/uchroma/reference/razer-protocol-reference.html) identified the candidate matrix getter. Hardware observations established this request length and mapping. Standard 03/82, 03/81 and 03/80 with selectors 01 05 returned status 05. Extended 0F/80 returned the same five bytes for all four modes. Only 0F/82 is used for effect detection. No setter was used.
