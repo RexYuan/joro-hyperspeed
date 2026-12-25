@@ -14,9 +14,21 @@ With one generic `1532:00FD` connected, wake the paired keyboard on 2.4 GHz and 
 | Battery | 255/255, charging flag 0 | Only this level has been verified on hardware. |
 | Profile query | 01 | Consistent with profile 1. The reference implementation uses this command on other models. |
 | Game LED flag | 0 | Indicator query only. No conclusion about Snap Tap, key filtering or remaps. |
-| Mode and layout | 00 and 01-00 | Raw identifiers. We have no model-specific mapping for these values. |
+| Device mode | 00 | Likely normal operation. This field does not identify the wireless transport or Gaming Mode. |
+| Physical keyboard layout | 01 | US English (en_US), confirmed against the owner's key legends and Enter key. |
+| Edition | 00 | Possibly black. The case is black, but a default zero would look the same on this sample. |
 
 The owner confirmed the two Bluetooth settings after the HyperSpeed reads. This is one matching configuration. To test whether changes propagate, an owner could record a baseline, change one value through Synapse on Bluetooth, return to HyperSpeed, compare and restore it. We did not change any setting for this investigation.
+
+## Device mode and physical layout
+
+**Device mode** describes how the keyboard operates with host software. [OpenRazer's mode getter](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L35-L48) associates the first byte `00` with normal operation and `03` with driver mode. Its examples have two bytes. Our Joro repeatedly declared just one valid byte, `00`. We treat that match as an inference and ignore any bytes past the declared length. Driver mode was tested only with a synthetic reply. Nothing here establishes whether Synapse is running, whether Snap Tap is enabled, or why Synapse omits the device.
+
+**Layout** uses the first byte of `01 00`. The [OpenRazer keyboard driver](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L485-L503) reads that byte and its [layout table](https://github.com/openrazer/openrazer/wiki/Keyboard-layouts) maps `01` to US English. The owner confirmed English-only US legends and a wide horizontal Enter key. Windows can use a different input language without changing those physical keys.
+
+**Edition** is a tentative interpretation of the second byte. [Uncoil's protocol notes](https://uncoil.justinthevoid.com/docs/protocol/) associate `00` with black on related Razer hardware. The owner confirmed a black Joro. A different finish with the same layout would help distinguish a color field from a constant. The utility preserves both raw bytes and leaves other layouts and editions unmapped.
+
+**Route check.** We read mode and layout through `9F`, repeated the same requests through `1F`, then repeated `9F` in reverse order. Both `9F` passes returned status `02` and identical payloads with valid checksums. Both `1F` requests returned status `04`. The zero-filled error responses carry no usable mode or layout information. No mode switches or configuration writes were performed.
 
 ## Query reference
 

@@ -176,8 +176,12 @@ static class Protocol
             "Profile query: "+BitConverter.ToString(profile)+" (tentative)",
             "Profile 1 backlight: "+light[2]+"/255",
             "Profile 1 game LED flag: "+game[2],
-            "Device mode code: "+BitConverter.ToString(mode),
-            "Layout code: "+BitConverter.ToString(layout)
+            "Device mode: "+(mode[0]==0?"likely normal":mode[0]==3?"likely driver":"unknown")+
+                " (code "+BitConverter.ToString(mode)+")",
+            "Physical layout: "+(layout[0]==1?"US English (en_US)":"unmapped")+
+                " (code "+layout[0].ToString("X2")+")",
+            "Edition: "+(layout[1]==0?"possibly black":"unmapped")+
+                " (code "+layout[1].ToString("X2")+", raw layout "+BitConverter.ToString(layout)+")"
         });
     }
 

@@ -141,6 +141,14 @@ static class Tests
         Battery("invalid flag","Unrecognized",active,full,Reply("00 02 9F 00 00 00 02 07 84 00 02"));
         Battery("battery error","Invalid reply",active,Reply("00 04 9F 00 00 00 02 07 80"));
         InfoTest("info snapshot","1000 Hz",-1,null);
+        InfoTest("normal mode","likely normal (code 00)",-1,null);
+        InfoTest("driver mode inference","likely driver (code 03)",12,"00 02 9F 00 00 00 01 00 84 03");
+        InfoTest("unknown mode","unknown (code 7F)",12,"00 02 9F 00 00 00 01 00 84 7F");
+        InfoTest("mode reply length","Invalid info",12,"00 02 9F 00 00 00 02 00 84 00 00");
+        InfoTest("US layout","US English (en_US) (code 01)",-1,null);
+        InfoTest("edition inference","possibly black (code 00, raw layout 01-00)",-1,null);
+        InfoTest("unmapped layout","Physical layout: unmapped (code FE)",13,"00 02 9F 00 00 00 02 00 86 FE 00");
+        InfoTest("unmapped edition","Edition: unmapped (code FE, raw layout 01-FE)",13,"00 02 9F 00 00 00 02 00 86 01 FE");
         InfoTest("poll disagreement","unverified",6,"00 02 9F 00 00 00 02 00 C0 00 10");
         InfoTest("poll reply length","Invalid info",6,"00 02 9F 00 00 00 01 00 C0 00 08");
         InfoTest("wrong LED","Invalid info",10,"00 02 9F 00 00 00 03 0F 84 01 08 00");

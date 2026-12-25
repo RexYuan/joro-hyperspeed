@@ -238,3 +238,7 @@ The most valuable next experiment is a fresh enrollment using the published buil
 ## 13. Follow-up after pairing validation
 
 The owner asked what else could be read while the Joro was absent from Synapse. With the Joro stored but inactive, the receiver showed slot bytes `00 02 DA` and returned status `04` for both battery queries. After waking, the slot returned to `01 02 DA` and [battery queries](BATTERY.md) succeeded. The [info investigation](INFO.md) then recovered a firmware response, two matching polling settings, an idle timer and lighting fields. The owner independently confirmed that 15 minutes and zero brightness were exactly the settings selected over Bluetooth. No settings were changed to obtain those results. These follow-ups are outside the original time and cost ledger.
+
+## 14. Interpreting mode and layout
+
+The owner asked about the remaining `00` and `01 00` codes. The [route comparison](INFO.md#device-mode-and-physical-layout) reproduced both values with the Joro active. The owner confirmed a black case and US English keys. The layout mapping agrees with OpenRazer. Normal operation is likely from the one-byte mode reply. The color interpretation remains tentative because we had only one finish to test.
