@@ -2,6 +2,8 @@
 
 [README](README.md) · [All guides](README.md#documentation) · [Start here](#start-with-the-current-task) · [Joro Monitor](#joro-monitor) · [Other receivers](#1-define-the-actual-question) · [Validation](#5-validate-and-report)
 
+The original repository is an unmaintained record of a completed investigation. Work in your own copy or fork. Keep results there. The original author does not accept issues or pull requests.
+
 Use this guide when someone asks whether a Razer Joro (RZ03-0236) can pair with a mouse-specific, previously provisioned or otherwise non-00FD dongle. It also applies to changes to the pairing utility. Keep the owner's existing devices usable.
 
 ## Start with the current task
@@ -39,7 +41,7 @@ Review the [manifest comparison](SYNAPSE.md#where-discovery-fails) before sugges
 
 ## Battery status and tray apps
 
-The [Bluetooth-first discharge comparison](BATTERY.md#current-bluetooth-first-comparison) is pending. Keep Bluetooth active until the owner records a fresh lower percentage. Do not initiate pairing, change settings or assume the 90% target was reached. After the owner switches back, use `Joro.cmd battery` and record timestamps, source, raw level and charging flag. Preserve failures as missing readings. Monitor and the CLI use the same receiver data. Never promote a simulated fixture, an old Windows value or the proposed test target to a hardware result.
+The original investigation only observed 255/255 with charging off. The [optional discharge comparison](BATTERY.md#optional-bluetooth-comparison) is available for independent testing. Preserve failed queries as missing readings. Monitor and the CLI share a data source. Never treat a simulated fixture, an old Windows value or the proposed 90% checkpoint as a new hardware result.
 
 For a manual snapshot of firmware, polling, idle time and other fields, use `Joro.cmd info` and read [INFO.md](INFO.md). Keep the shorter battery query for battery-only use. Preserve the two command-specific reply lengths and the stricter pairing checks.
 
@@ -114,4 +116,4 @@ Verify normal typing with the cable out and host Bluetooth off, using a safe fal
 
 Test Synapse visibility separately from keyboard input. On the original 00FD, the owner saw the Joro absent in Synapse 4 on 2.4 GHz, visible on Bluetooth and absent on returning to 2.4 GHz. Repeat that sequence on the same host if possible. Record the app version, whether typing still works and whether settings were actually tested. Do not infer a lost pairing or a specific software gate from a missing device tile.
 
-Submit a [compatibility report](COMPATIBILITY.md) with exact tested conditions, failures and confidence level. Add a README support claim only for physically verified outcomes. Preserve prior evidence, limitations and owner privacy. Never publish local paths, raw device serials, USB instance IDs, private logs or vendor firmware.
+In your own fork, record [compatibility results](COMPATIBILITY.md) with exact tested conditions, failures and confidence level. Add a README support claim only for physically verified outcomes. Preserve prior evidence, limitations and owner privacy. Never publish local paths, raw device serials, USB instance IDs, private logs or vendor firmware.

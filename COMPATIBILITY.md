@@ -1,6 +1,6 @@
 # Receiver compatibility and test report
 
-[README](README.md) · [All guides](README.md#documentation) · [Report a test](#copyable-test-template)
+[README](README.md) · [All guides](README.md#documentation) · [Test template for forks](#copyable-test-template)
 
 | USB receiver | Starting state | Verified outcome |
 |---|---|---|
@@ -9,7 +9,7 @@
 
 **Synapse 4 on the tested 00FD:** The owner saw the Joro disappear on 2.4 GHz, appear on Bluetooth and disappear again on 2.4 GHz. Record input and app visibility separately.
 
-Use the [research guide](AGENTS.md) to investigate another receiver. Copy the template below into a [GitHub issue](https://github.com/RexYuan/joro-hyperspeed/issues/new). Negative results are welcome. Use “unknown” for anything you could not verify.
+If you investigate another receiver in your own fork, see the [research guide](AGENTS.md). The template below is for your own records. Mark anything you could not verify as `unknown`.
 
 ## Copyable test template
 

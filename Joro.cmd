@@ -5,7 +5,7 @@ set "CSC=%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 if not exist "%CSC%" goto missing
 set "OUT=%TEMP%\Joro-%RANDOM%-%RANDOM%"
 mkdir "%OUT%" || exit /b 1
-echo Joro HyperSpeed 0.1.0 - community preview
+echo Joro HyperSpeed 0.1.0 - experimental research tool - provided as-is, unmaintained
 if /i "%~1"=="test" goto test
 "%CSC%" /nologo /warnaserror /out:"%OUT%\Joro.exe" Receiver.cs
 if errorlevel 1 goto failed

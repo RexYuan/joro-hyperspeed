@@ -1,6 +1,6 @@
 # Razer Joro 2.4 GHz pairing FAQ
 
-[README](README.md) · [All guides](README.md#documentation) · [Dongles](#which-dongle-should-i-look-for) · [Settings](#do-settings-from-bluetooth-carry-over-to-hyperspeed) · [Release status](#is-this-production-ready)
+[README](README.md) · [All guides](README.md#documentation) · [Dongles](#which-dongle-should-i-look-for) · [Settings](#do-settings-from-bluetooth-carry-over-to-hyperspeed) · [Maintenance and forks](#is-this-maintained) · [Test limits](#is-this-production-ready)
 
 ## Can I pair a Razer Joro directly to a HyperSpeed dongle without a mouse?
 
@@ -63,6 +63,10 @@ An inactive keyboard can still have a stored pairing. Wake the keyboard, tap F1 
 
 Keep an alternate input method available. Detach the cable and temporarily disable host Bluetooth if safe. Type harmless text in a local editor. Remove the idle receiver and verify that Joro input stops. Reconnect it and confirm typing resumes without pairing again. Repeat after a keyboard power cycle and restore the host's original Bluetooth setting. The removal negative control is recommended for replication.
 
+## Is this maintained?
+
+No. This is a one-time publication of the investigation and tools. The author provides no ongoing support or updates. Issues and pull requests are closed. You can fork the repository, build on the code and distribute your own version under [The Unlicense](LICENSE).
+
 ## Is this production-ready?
 
-This is a community preview. An earlier tool completed the one verified pairing. The published build passed offline checks and read the paired receiver’s status. A fresh pairing with the published build remains unverified. [Share a sanitized result](COMPATIBILITY.md).
+The tools are experimental and provided as-is. An earlier tool completed the one verified pairing. The published build passed offline checks and read the paired receiver’s status. A fresh pairing with the published build remains unverified. [What was tested](REPORT.md#validation-limits).

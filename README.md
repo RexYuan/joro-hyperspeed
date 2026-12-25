@@ -2,9 +2,13 @@
 
 <img src="joro-and-receiver.jpg" width="100%" alt="A 2.4 HyperSpeed USB dongle beside the Razer Joro name and RZ03-0236 model number on the underside of the keyboard">
 
-This Windows tool pairs a HyperSpeed-capable **Razer Joro (RZ03-0236)** directly with a **generic Razer HyperSpeed replacement dongle (`1532:00FD`)**. The dongle can be dedicated to the keyboard. You don’t need a compatible Razer mouse, Synapse or a firmware flash.
+We paired a **Razer Joro (RZ03-0236)** directly with a **generic Razer HyperSpeed replacement dongle (`1532:00FD`)** on Windows. The keyboard already supported HyperSpeed. We used no mouse, Synapse or firmware flash for pairing.
 
-**Community preview 0.1.0.** An earlier tool paired one Joro with one unprovisioned receiver. The published tool passed offline tests and read the paired receiver’s status. **A fresh pairing with this build remains unverified.** [Test evidence](REPORT.md#release-readiness) · [Report your results](COMPATIBILITY.md#copyable-test-template)
+> **One-time release · No ongoing maintenance**
+>
+> I'm sharing my findings and tools as-is. I won't be providing support or updates. Issues and pull requests are closed. **Feel free to fork this repository, modify the tools and publish your own version** under [The Unlicense](LICENSE).
+
+**What was tested.** An earlier tool paired one Joro with one unprovisioned receiver. The published build (0.1.0) passed offline tests and read the status of the paired receiver. **A fresh pairing with this build remains unverified.** [Test evidence](REPORT.md#validation-limits)
 
 [1. Identify the dongle](#1-identify-the-dongle) · [2. Pair the Joro](#2-pair-the-joro) · [3. Use Joro Monitor](#3-use-joro-monitor) · [Troubleshooting](#troubleshooting) · [Documentation](#documentation)
 
@@ -99,7 +103,7 @@ Open Command Prompt in the extracted folder. In PowerShell, prefix each command 
 | `Joro.cmd test` | Run 74 offline checks without accessing USB devices. |
 | `Monitor.cmd test` | Run the dashboard's offline checks. |
 
-**Battery readings are experimental.** The tested receiver reported 100% (255/255). We haven't yet verified how the estimate changes as the battery drains.
+**Battery readings are experimental.** The tested receiver reported 100% (255/255). The investigation did not establish whether the estimate tracks discharge.
 
 ## Documentation
 
@@ -135,6 +139,6 @@ The Joro appeared as `02DA` over HyperSpeed, `02CD` over USB and `02CE` over Blu
 
 **Estimated effective AI time to validate pairing was 14 min 20 s** using GPT-6.3 Astra (medium) in Codex. Of 1 h 06 min 37 s elapsed, the [time and cost ledger](JOURNAL.md#11-time-and-cost-ledger) excludes 52 min 17 s awaiting manual tests, including overlapping work. Estimated token cost through the 09:20 completion message was **US$6.91** at standard API rates. Actual billing may differ. The tools run offline without AI.
 
-Independent community project. No affiliation with Razer. No vendor firmware or vendor applications are included. [The Unlicense](LICENSE)
+Independent research. No affiliation with Razer. No vendor firmware or vendor applications are included. [The Unlicense](LICENSE)
 
 [^dimming]: The owner later confirmed that the backlight dimmed on HyperSpeed. The time to dim was not measured.

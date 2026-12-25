@@ -1,6 +1,6 @@
 # Joro HyperSpeed experiment index
 
-[README](README.md) · [All guides](README.md#documentation) · [Pairing and persistence](#pairing-and-persistence) · [Follow-up checks](#follow-up-checks) · [Offline tests](#recheck-a-release-without-hardware)
+[README](README.md) · [All guides](README.md#documentation) · [Pairing and persistence](#pairing-and-persistence) · [Follow-up checks](#follow-up-checks) · [Offline tests](#offline-checks)
 
 This is a results index for one Joro and one generic replacement receiver on Windows. The [chronological journal](JOURNAL.md) records the original request, failed attempts, manual checks and [time and cost cutoff](JOURNAL.md#11-time-and-cost-ledger). Use the [quick start](README.md#quick-start) to reproduce pairing. Historical experiments include operations omitted from the release.
 
@@ -24,9 +24,9 @@ This is a results index for one Joro and one generic replacement receiver on Win
 | Is the radio running at 1,000 Hz? | Two normal-mode setting reads indicated 1,000 Hz. Power saving changed only the extended code. USB intervals and Windows event gaps do not measure RF cadence or physical latency. | [Timing results](REPORT.md#input-timing) |
 | Does sleep work with Monitor open? | With the PC idle, the normal-mode slot became inactive and recovered on wake. Power saving left it active at the comparison check. Monitor pauses when idle. Continuous polling and current draw remain untested. | [Idle trials](BATTERY.md#two-short-idle-trials) |
 | Does disabling automatic sleep work? | The interval still read 60 seconds. One inactive sample and an interrupted repeat do not settle the question. | [Switch test](MONITOR.md#automatic-sleep-switch) |
-| Does the gauge track discharge? | Only 255/255 with charging off was seen on hardware. The Bluetooth-first comparison is pending. | [Battery plan](BATTERY.md#current-bluetooth-first-comparison) |
+| Does the gauge track discharge? | Only 255/255 with charging off was seen on hardware. Lower readings were not tested. | [Optional test](BATTERY.md#optional-bluetooth-comparison) |
 
-## Recheck a release without hardware
+## Offline checks
 
 From the extracted folder in Windows Command Prompt, run each command separately.
 

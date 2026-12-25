@@ -80,8 +80,8 @@
       "observed_charging_flags_decimal": [0],
       "below_full_verified": false,
       "charging_transition_verified": false,
-      "bluetooth_comparison": "pending",
-      "plan": "BATTERY.md#current-bluetooth-first-comparison"
+      "bluetooth_comparison": "not_tested",
+      "plan": "BATTERY.md#optional-bluetooth-comparison"
     },
     "requires_active_secondary": "02DA",
     "transaction_hex": "9F",

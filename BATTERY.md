@@ -44,9 +44,9 @@ For a runtime comparison, first establish that the raw level changes below full.
 
 ## How to validate a changing level
 
-### Current Bluetooth-first comparison
+### Optional Bluetooth comparison
 
-**Pending.** The only hardware baseline so far is 255/255 with charging off. The owner plans to use Bluetooth with the cable out and lighting on. If already on Bluetooth, stay there until you have a fresh reading. There is no need to interrupt the discharge for another full-scale sample.
+The investigation ended with a single observed level of 255/255 and charging off. If you want to check lower levels independently, use the following procedure with the cable detached.
 
 1. Use the keyboard on battery. For this trial the suggested settings are static lighting at 100%, dimming off, automatic sleep off and Fn + Esc power saving off. Record the actual settings and any idle periods. The [sleep interval](MONITOR.md#automatic-sleep-switch) alone cannot tell you whether the switch is enabled.
 2. Around 90% or lower, record the time, displayed percentage and source (Windows or Synapse) while typing works on Bluetooth. This target gives some separation from full charge. Any confirmed lower reading is useful. Mark uncertain freshness instead of assuming a cached value is current.

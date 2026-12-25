@@ -1,8 +1,8 @@
 # A dedicated 2.4 GHz receiver for the Razer Joro
 
-[README](README.md) · [All guides](README.md#documentation) · [Test setup and outcome](#test-setup-and-outcome) · [Input timing](#input-timing) · [Reproduction](#reproduction-and-evidence) · [Release readiness](#release-readiness)
+[README](README.md) · [All guides](README.md#documentation) · [Test setup and outcome](#test-setup-and-outcome) · [Input timing](#input-timing) · [Reproduction](#reproduction-and-evidence) · [Validation limits](#validation-limits)
 
-**Hardware report · 25 December 2026 · Community preview 0.1.0**
+**Hardware report · 25 December 2026 · Published tools 0.1.0**
 
 **14 min 20 s estimated effective AI time** through hardware validation using GPT-6.3 Astra (medium) in Codex. Estimated API-equivalent token cost was US$6.91 through the 09:20 hardware completion message. Actual billing is unknown. Elapsed time was 1 h 06 min 37 s. The estimate excludes 52 min 17 s of outstanding manual-test requests, some overlapping other work. It does not measure model runtime. See the [full investigation journal](JOURNAL.md) and [timing ledger](JOURNAL.md#11-time-and-cost-ledger).
 
@@ -121,9 +121,9 @@ The tool checks response status, transaction, header, command and XOR checksum. 
 
 On the active 2.4 GHz Joro we recorded profile 1 brightness at 0/255. The owner tapped the keyboard backlight up key and reported that the keys lit. Two reads returned 12/255. After the owner tapped backlight down, the keys went dark and the receiver reported 0/255. The [standalone app](MONITOR.md) read the restored snapshot and a separate zero brightness sample. This validates the getter for these two levels. The utility sent no wireless brightness setter.
 
-## Release readiness
+## Validation limits
 
-The portable C# implementation passed a live status check on the paired receiver and a missing-receiver check. The original 23 offline assertions grew to 74 with profile tracking, battery, information, lighting and power-saving checks. Tests use synthesized full frames based on observed prefixes. The separate wired diagnostic has its own [test coverage and limits](SYNAPSE.md#diagnostic-details). The working hardware pairing was preserved, so the distributed build has not performed a second fresh enrollment. Before a stable release, repeat from empty receivers on independent Windows hosts and record the hardware revisions, discovery outcome and reconnection tests. Do not publish serial numbers or raw input logs.
+The portable C# implementation passed a live status check on the paired receiver and a missing-receiver check. The original 23 offline assertions grew to 74 with profile tracking, battery, information, lighting and power-saving checks. Tests use synthesized full frames based on observed prefixes. The separate wired diagnostic has its own [test coverage and limits](SYNAPSE.md#diagnostic-details). The working hardware pairing was preserved, so the distributed build has not performed a second fresh enrollment. For independent replication, use spare empty receivers and record the Windows host, hardware revisions, discovery outcome and reconnection tests in your own notes. Do not publish serial numbers or raw input logs.
 
 ## References
 
