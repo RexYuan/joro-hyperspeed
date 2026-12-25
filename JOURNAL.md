@@ -1,0 +1,230 @@
+# How a Joro paired to a generic HyperSpeed dongle without a mouse
+
+**Estimated effective AI time through hardware validation: 14 min 20 s.** The investigation ran for 1 h 06 min 37 s from the first hardware question to the owner's last confirmation. Eight manual-test windows accounted for 52 min 17 s of that span. The subtraction is a project timing estimate, not a measure of inference time.
+
+**25 December 2026 · Codex with GPT-6.3 Astra, medium reasoning effort · US$6.91 estimated through the 09:20 hardware completion message.** This is a standard API equivalent calculated from recorded token counts. Running the utility requires no AI service.
+
+The owner wanted to use a keyboard they already owned with a replacement dongle they already owned. At first, everything pointed toward needing a compatible mouse. The decisive observation was a seven-byte change in a receiver report. The first entry stayed generic and inactive. The second changed from empty to an active keyboard. The owner then proved it by typing with the cable detached and PC Bluetooth turned off.
+
+This journal reconstructs the work from the owner's requests, timestamped session events, local research notes, utility inspection, recorded HID response prefixes, and physical tests. It paraphrases the conversation except for short quotations. Times are Taipei time (UTC+8). For the working procedure, start with the [README](README.md). For the compact protocol description, see the [hardware report](REPORT.md).
+
+## 1. The original question · 08:13:37
+
+The owner asked whether a Razer Joro RZ03-0236 could be paired directly to a generic USB HyperSpeed replacement receiver without requiring a compatible mouse. They reported three things that seemed hard to reconcile.
+
+- The keyboard had gained 2.4 GHz support through firmware.
+- The USB HyperSpeed Dongle Utility offered a list of keyboards that did not include the Joro.
+- Synapse 4 showed HyperSpeed Multi-Device Pairing for the Joro, but the pairing control was disabled.
+
+The goal was a dedicated receiver. Borrowing a mouse for setup would still leave a dependency. Buying one would defeat the point of the project.
+
+The initial request was explicitly read-only. Identify USB devices, descriptors and firmware where possible. Inspect installed software and OpenRazer research. Separate restrictions in the two Windows applications from possible limitations in the receiver or keyboard. Write down facts and hypotheses, propose a software route, then stop. No device changes, undocumented commands, resets, firmware work or software installation. Physical changes were the owner's job.
+
+Four explanations survived that first description. The standalone utility might be missing a product entry. Synapse might require a recognized primary product. The receiver might have no pairing code until provisioned. The keyboard might itself reject an unprovisioned receiver. Seeing a disabled button could not distinguish them.
+
+## 2. Finding the keyboard we actually meant · 08:13–08:18
+
+The first Windows inventory attempt, Get-PnpDevice, failed with access denied. Windows PnPUtil still exposed connected devices, interface IDs, compatible IDs and bus descriptions. Historical device records were kept separate from live enumeration.
+
+The first USB inventory included a DeathAdder V3, a 1532:029F keyboard and a 1532:00FD receiver. The tempting mistake was to treat the USB keyboard as the Joro. Its bus description said **Razer Blade**. The Joro was visible through Bluetooth LE, with PID 02CE and HID service 1812. Windows displayed **Razer Unify Dongle** as the USB product description. The [physical markings](README.md#which-dongle) do not include the word “Unify”.
+
+At 08:16:03 the owner was asked to connect the Joro by a data cable while leaving the receiver in place. The new USB parent appeared as **1532:02CD**. The existing Blade keyboard remained. This before-and-after check prevented later commands from being aimed at the built-in keyboard.
+
+| Device | Windows observations | What we could infer |
+|---|---|---|
+| Joro over USB | REV 0200, four HID interfaces. MI_00 keyboard, MI_01 keyboard and extra controls, MI_02 mouse, MI_03 consumer control | A composite device can expose functions beyond its product category. |
+| Generic receiver | REV 0100, five HID interfaces. MI_00 mouse, MI_01 mixed input, MI_02 keyboard, MI_03 and MI_04 additional collections | The host already had keyboard input paths. Whether the radio could enroll a keyboard was still unknown. |
+| Joro over Bluetooth | PID 02CE, distinct from wired 02CD | We needed evidence before using either ID for a third transport. |
+
+[OpenRazer issue 2540](https://github.com/openrazer/openrazer/issues/2540) independently described the same wired ID and four interfaces. Its endpoint dump came from somebody else's unit. Exact installed firmware builds stayed unknown. USB revision values and the version printed on an available updater do not establish the installed build.
+
+## 3. What the applications told us · 08:18–08:22
+
+The first write-up was saved at 08:18:28. The owner then asked us to continue until a solution or serious bottleneck, recording the process without seeking permission at every phase. The original device restrictions still applied.
+
+The downloaded Razer package was v1.00.16_r1. While it was open, a separate extracted .NET application, RazerUSBWirelessDongleUtility.exe version 1.0.16.0, was present. Reflection-only inspection let us read metadata and method bodies without invoking the utility's device methods. Resolving framework references exposed the window classes that had been missing from the first pass.
+
+A search for product names found nine keyboard profiles and no Joro. The stronger result came from resolving the actual initializer for Generic_Dongle_VidPid. It constructed **1532:00FD**, exactly the receiver on the desk. The utility recognized the hardware type. It lacked a matching Joro workflow.
+
+The installed RazerAppEngine directory was version 4.0.896. We found HID and USB modules and searched the application archive. Some apparent ID matches were fragments of file hashes. Access to the per-user Razer directory was denied. We did not establish which Synapse condition disabled the button. The later success of direct pairing does not explain that UI decision.
+
+### Why picking another model was risky
+
+The local instruction trace, saved at 08:21:48, contained 740 lines of selected .NET instructions and headers. Following calls gave a better answer than searching for words such as “flash.”
+
+| Code path in the inspected utility | Finding |
+|---|---|
+| PlugInGenericDongleView → CloseRazerAppWorker_RunWorkerCompleted | The generic branch opens model selection. The other branch can map a known PID to a pairing view. |
+| SelectDevView.UserControl_Click, offset 25 | Clicking a product constructs UpdateFWView and loads a product-specific resource. |
+| UpdateFWView.Window_Loaded, offset 504 | Loading the window calls CheckGenericDongleStatusAndEnterBL. |
+| Generic branch, offset 65, then EnterBL, offset 78 | A successful device open can lead to EnterDevMode. |
+| Update workers | Processing can lead to erase, programming, verification and bootloader exit. |
+| PairingView.ConfigureUI, offset 84 | The pairing screen expects the selected profile's receiver identity. |
+
+The nine keyboard receiver IDs were 025C, 0271, 0290, 0296, 02BA, 02C9, 02D2, 02D5 and 02C2. None of the 22 mouse entries used 00FD either. Bypassing the model menu would still leave an identity mismatch. We did not click a substitute model. This was a finding about the vendor workflow. It did not prove that the generic receiver needed new firmware to handle every pairing operation.
+
+## 4. The evidence that kept the direct route open
+
+[Razer's Joro FAQ](https://www.razer.com/gaming-keyboards/razer-joro) describes a compatible dongle and Synapse. The [pairing guide](https://mysupport.razer.com/app/answers/detail/a_id/6188/) discusses replacement provisioning and adding devices to multi-device receivers. A [community account](https://www.reddit.com/r/razer/comments/1mdguq5/razer_joro_24ghz_hyperspeed_dongle_wireless/) described getting the Joro working after pairing a supported mouse. That was useful evidence of a working configuration, but it left open whether the mouse was essential.
+
+[OpenRazer issue 1892](https://github.com/openrazer/openrazer/issues/1892) had something more useful than a compatibility list. In published excerpts, a Naga V2 Pro receiver already had 00A8. When a DeathStalker joined, the second ID changed from FFFF to 0296. Those two IDs also occurred in the utility's own profile table. We could compare the shape of that response with our receiver without pretending the products were identical.
+
+The [protocol wiki](https://github.com/openrazer/openrazer/wiki/Reverse-Engineering-USB-Protocol) describes comparing USB observations as one condition changes. The browser research tool could not retrieve the compressed capture attachment, direct network access failed, and the environment did not permit escalation. We used the published excerpts. We never independently decoded the complete capture. At 08:22:45, read-only evidence had reached its limit.
+
+## 5. A change in authorization · 08:25:33
+
+The owner made the trade-off explicit. “The replacement receiver is expendable. The Joro is not.” The scope now allowed receiver-side USB communication, custom tools, official provisioning, firmware analysis, bootloader experiments and even receiver reprogramming if necessary. The owner accepted the risk of losing the dongle. The Joro could participate through normal keyboard pairing only. No unverified keyboard writes or firmware changes. Other Razer devices were out of scope.
+
+The plan was to preserve recovery options, test generic pairing, then consider provisioning a compatible receiver profile without completing mouse pairing. More invasive firmware work and recovery would come last. Before a destructive operation the owner would physically disconnect the keyboard and the target would have to be identified across PID changes. None of the destructive steps became necessary.
+
+### Preserving what we could · 08:26–08:28
+
+The temporary application disappeared after the utility closed. We verified the Razer USA Ltd. Authenticode signature on the downloaded wrapper and located its embedded ZIP by reading the central directory. The inner application could be inspected from memory. Looking only at its embedded .NET resources had turned up UI images and translations. The firmware resources were separate files in the wrapper.
+
+We exported DevFWLine records in numerical order, parsed Intel HEX, checked lengths, checksums, duplicate addresses and end markers, and hashed the exports. All 31 passed. Payload sizes ranged from 42,044 to 62,096 bytes. They listed bootloader PID 110E. No generic 00FD restore image, separate bootloader backup or named Joro image was found in this package.
+
+The strongest fallback was the 00A8 Naga V2 Pro resource, version 1.02.01, 51,132 bytes. It matched the published example of secondary keyboard enrollment. We had no evidence that this version would pair the Joro without a mouse. An export of another model's firmware would not let us undo provisioning. We left all vendor images out of the public project.
+
+## 6. Talking to an unprovisioned receiver · 08:28–09:07
+
+The physical receiver had an all-zero serial number. We recorded its USB location locally, checked that exactly one matching device was present and excluded the internal keyboard. The final public tool does not rely on that laptop's port number. It opens a single verified handle and keeps it for the operation.
+
+Windows HID capabilities supplied an unexpected clue. The collection labeled as a mouse on MI_00 had a **91-byte feature buffer**. MI_03 and MI_04 offered 64-byte feature buffers. The other input collections lacked the 91-byte path. A mouse usage on a receiver interface did not mean a physical mouse was connected.
+
+A small C# transport loaded from Windows PowerShell queried only the receiver. The firmware request 00:81 returned status 04 without a version. The slot-list request 00:BF was different. Transactions 1F, 08, FF and later 9F returned a valid checksum and the same prefix.
+
+```text
+02  00 00 FD  00 FF FF
+    --------  --------
+    generic   empty
+```
+
+That interpretation was provisional at the time. C5 returned 01 00 FD and BC returned zeros. The BF structure resembled the OpenRazer example even though our device had no mouse profile. That made a direct enrollment experiment more useful than flashing an image.
+
+The owner had been asked to disconnect and switch off the Joro at 08:26:38. Meanwhile the offline work and receiver diagnostics proceeded. A Synapse window inspection also stalled, and the previous automation session could not be resumed. The timestamp record jumps from 08:29:50 to 09:06:14 around that tool call. It does not identify the reason for the entire gap. At 09:06:50 the owner checked whether disconnection was still needed. We confirmed it was. At 09:07:04 the owner confirmed isolation and Windows showed only the Blade and the generic receiver among Razer USB parents.
+
+## 7. Acknowledgments that went nowhere · 09:07–09:14
+
+The [OpenRazer pairing helpers](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c) encode two operations, start discovery and request pairing with a PID. The [mouse driver](https://github.com/openrazer/openrazer/blob/master/driver/razermouse_driver.c) uses transaction 1F for a related HyperPolling workflow. The multi-device excerpts showed 9F. We tried the secondary transaction against the generic dongle.
+
+| Taipei time | Experiment | Result and next decision |
+|---|---|---|
+| 09:07:29 | Start discovery, command 46 with argument 01 | Receiver returned status 02. BF still showed an empty second slot. |
+| 09:07:46 | Test the separate 0B operation with argument 05 seen in the excerpt | Windows briefly returned errors 1167 and 2. The same 00FD reappeared within about two seconds. Consistent with a restart. Left out of the release. |
+| 09:08:41 | Request enrollment using 02CD, the wired ID | The request was acknowledged. No slot change. The keyboard's timing was uncertain. |
+| 09:09:04 | Check possible state queries | C1 and 84 returned status 04. C6 returned a result we could track. |
+| 09:09:13 | Repeat 46 and the 02CD request while reading C6 | C6 went from 02 to 01 after discovery began, then back to 02 after the request. BF stayed empty. |
+| 09:10:03–09:10:14 | Start discovery without submitting a candidate | C6 returned to 02 after roughly 11 seconds on its own. We had a timing window to coordinate with the owner. |
+| 09:11:23–09:13:36 | Run ten discovery windows, watching C6 and C5 | No new ID appeared. We could not confirm a simultaneous keyboard advertisement. This was not evidence of a permanent firmware restriction. |
+
+The owner had been asked to put the keyboard in wireless mode near the receiver and hold F1 and F3 together. A [Joro review](https://techau.com.au/razer-joro-and-travel-case-folio-review/) described this shortcut. We could issue receiver commands ourselves, but a person had to operate the keyboard. At 09:14:12 we stopped the run and waited for a readiness message. At 09:15:28 the owner replied “ready.”
+
+## 8. The minute that settled the question
+
+### First live discovery · 09:15:34
+
+We opened discovery and asked the owner to hold both keys for three seconds. Two seconds later a new value appeared.
+
+```text
+09:15:34   C6   01 00 00 00 00   scanning, no candidate
+09:15:36   C6   01 01 02 DA 01   live candidate
+09:15:45   C6   02 01 02 DA 01   discovery ended, ID retained
+09:15:55   BF   02 00 00 FD 00 FF FF   still empty
+```
+
+The new ID was **02DA**. This explained why using a previously known ID was a weak approach. The Joro had now appeared under three different IDs across its three transports. More subtly, a candidate could still be visible after scanning ended.
+
+### Correct ID, unsuccessful attempt · 09:16:04
+
+We sent 41 with 01 02 DA against the retained result. The receiver acknowledged it. Five subsequent slot reads still showed empty. This was the strongest counterexample to treating a successful HID exchange as successful pairing. We changed the experiment so the request would be sent immediately when a live match appeared.
+
+### Correct ID during discovery · 09:16:18–09:16:29
+
+The owner held F1 and F3 again. This time the script performed discovery, matching, enrollment and verification in one loop. At 09:16:25 the response changed.
+
+```text
+Secondary transaction 9F
+  46 request     01
+  C6 response    01 01 02 DA 01
+  41 request     01 02 DA
+  41 response    01 02 DA
+
+Receiver transaction 1F, command BF
+  before         02 00 00 FD 00 FF FF
+  after          02 00 00 FD 01 02 DA
+```
+
+The first verification and five more reads all showed the new state with valid checksums. C5 continued to say 01 00 FD. A tool watching C5 alone would have missed the success. There was no restart command in this successful sequence. The evidence supports acting on a live result. It does not establish a precise maximum delay or rule out every effect of the earlier experiments.
+
+## 9. Proving the keyboard was actually working
+
+The slot list was encouraging, but input could have been arriving over Bluetooth or a cable. We asked the owner to test with one transport at a time. Software checks and physical confirmations answered different questions.
+
+| Check | How the owner isolated the test | Result |
+|---|---|---|
+| 2.4 GHz input | PC Bluetooth off, keyboard cable detached | Typing worked. |
+| No additional mouse | USB inventory during successful enrollment and verification | Only the internal Blade keyboard and generic receiver were present among Razer USB parents. |
+| Receiver persistence | Unplug at 09:17:28, reinsert at 09:17:47 without a pairing shortcut | Typing resumed. BF confirmed active 02DA at 09:17:58. |
+| Keyboard persistence | Leave the receiver in place and power-cycle the Joro | Automatic typing recovery. BF showed active 02DA at 09:18:35. |
+| Wired mode | Receiver removed, Bluetooth off, data cable attached | Windows saw wired 02CD from 09:19:10 to 09:19:17. Owner confirmed input. |
+| Bluetooth mode | Remove the cable, keep the receiver out, restore Bluetooth and tap an existing slot | Owner confirmed input without replacing a Bluetooth pairing. |
+| Return to HyperSpeed | Reconnect receiver, cable out, brief F1 + F3 | BF showed active 02DA at 09:20:10. Owner confirmed typing at 09:20:14. |
+
+No operation wrote firmware to either device. The receiver stayed 1532:00FD. No custom write was directed at the Joro. The owner later explained why the receiver temporarily disappeared while we prepared the release. They were trying the paired receiver on a Mac. They reported that it worked there too. Pairing on macOS was never tested.
+
+## 10. From one successful session to a public utility
+
+At 09:21:26 the owner asked whether the result was production-ready and requested a report and a low-friction public repository. The initial interactive code was tied to a particular USB port and laptop. It was useful as a lab record and unsuitable for strangers to run unchanged.
+
+The first local PowerShell helper was updated to remove the wired-ID guess. A generated edit broke the port-check expression. PowerShell rejected it before execution. We corrected it, checked the live status path and passed seven offline decision tests. We did not clear the working pairing to rerun enrollment.
+
+For distribution we implemented the verified sequence in C# with a Windows command launcher. It builds locally using the .NET Framework compiler. The default compiled mode checks status. The launcher asks for explicit PAIR input before opening discovery on an empty receiver. The portable implementation checks the receiver identity, interface, feature length, response headers and checksum. It ignores expired results and refuses an unfamiliar slot or candidate. It does not identify a particular physical Joro by serial number. Keep other Joros away during pairing.
+
+The initial portable check found zero receivers and stopped. After the Mac test the owner plugged the receiver back in. The launcher recognized the active Joro and made no pairing change. Twenty-three offline assertions exercised request bytes, path selection, cancellation, unexpected responses, stale discovery, simulated enrollment and failure to verify. These are synthetic full frames based on observed prefixes. They are not independent captures.
+
+The owner selected a public GitHub repository and explicitly chose **The Unlicense**. We prepared a clean distribution without firmware, vendor executables, local identifiers or raw session logs. The [first public commit](https://github.com/RexYuan/joro-hyperspeed/commit/6713346842ca918e2b4c45d92cfccf9eab4ded36) contained six files. After the owner emphasized the unprovisioned starting state and approved publication of their photo, a [second commit](https://github.com/RexYuan/joro-hyperspeed/commit/dff731201fc9d40e90782e90fed15b64f63722eb) added the [receiver photograph](generic-receiver.jpg) and clarified the documentation. A printed 2.4 HyperSpeed label is insufficient to identify this firmware state.
+
+## 11. Time and cost ledger
+
+**Primary metric: 14 min 20 s estimated effective AI time for the hardware investigation.** For this project the owner requested that we subtract the time spent awaiting human manual operations. We used wall-clock intervals from each request to the corresponding confirmation or readiness message. Follow-up reminders within an open interval do not start another clock. Calculations use unrounded session timestamps. Displayed clock times omit fractions of a second.
+
+| Manual dependency | Request → owner response | Window |
+|---|---|---:|
+| Connect Joro by data cable for identification | 08:16:03 → 08:16:51 | 0:48 |
+| Disconnect and switch off Joro, confirm isolation | 08:26:38 → 09:07:04 | 40:26 |
+| Coordinate keyboard advertising and signal readiness | 09:07:34 → 09:15:28 | 7:54 |
+| Type with Bluetooth off and cable out | 09:16:40 → 09:17:09 | 0:29 |
+| Remove and reconnect receiver | 09:17:13 → 09:17:52 | 0:39 |
+| Power-cycle keyboard | 09:18:03 → 09:18:39 | 0:36 |
+| Test wired and Bluetooth separately | 09:18:44 → 09:19:44 | 1:01 |
+| Return to HyperSpeed and verify typing | 09:19:49 → 09:20:14 | 0:24 |
+| **Total outstanding manual requests** | **Eight non-overlapping intervals** | **52:17** |
+
+The final five verification requests together took **3 min 09 s**. The biggest window began with the isolation request. It includes the owner's clarification and our reply. It also overlaps firmware inventory, diagnostics and the roughly 36-minute tool-call gap. The readiness interval includes scans and documentation. These timings measure when a manual dependency was outstanding. They cannot tell us how long the owner was actively operating the hardware or how long the AI was completely idle. One clearly identifiable pause was the 76 seconds from the end of the unsuccessful scan turn until “ready.” That pause is already included above.
+
+| Milestone from the original 08:13:37 request | Elapsed | Manual windows excluded | Effective estimate |
+|---|---:|---:|---:|
+| First active slot, 09:16:25 | 1:02:48 | 0:49:08 | 0:13:40 |
+| **Final owner confirmation, 09:20:14** | **1:06:37** | **0:52:17** | **0:14:20** |
+
+The final receiver status read preceded the last owner reply by about four seconds. The earlier account sign-in question and this retrospective are outside the measurement.
+
+This metric removes the full manual windows even when work overlapped. It leaves other elapsed time, including ordinary gaps between messages, software operations and publication decisions. It is **not** measured compute time, billable time or a claim that a human held up the project for 52 minutes.
+
+### Token cost estimate
+
+The session counters include cached input in total input and reasoning in total output. We subtracted the sign-in exchange before the hardware request and counted each category once. The cost cutoff is the final hardware success message at 09:20:31 Taipei time on 25 December 2026, 17 seconds after the owner confirmed typing. Only the main GPT-6.3 Astra session is counted. Separate automated reviews and all subsequent release, documentation and photo work are excluded.
+
+| Milestone | Uncached input | Cached input | Output | Standard API equivalent |
+|---|---:|---:|---:|---:|
+| Hardware validation | 99,051 | 12,007,237 | 32,872 | US$6.91 |
+
+Using [OpenAI's GPT-6.3 Astra API prices](https://openai.com/index/introducing-gpt-6-3-astra/), the estimated cost is (99,051 × $8 + 12,007,237 × $0.40 + 32,872 × $40) / 1,000,000 = **US$6.91**. These rates are per million tokens. The [ChatGPT rate card](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business) uses credits. Plan allowances, account balances and top-ups affect actual out-of-pocket cost. No invoice was used.
+
+## 12. What is established and what remains open
+
+**Established on the tested pair:** an unprovisioned generic 00FD receiver can accept a Joro as 02DA in its second slot with the first slot inactive. A mouse was unnecessary. Pairing persisted without a running utility and survived the physical tests. The original software obstacles did not establish a radio limitation.
+
+**Still open:** the exact Synapse gate, installed firmware versions, compatibility across receiver batches, whether every earlier exploratory operation was irrelevant, the detailed timing limits and a verified undo procedure. There was no latency, interference, battery, rollover or long-duration reliability study. There was no test on a mouse-specific receiver.
+
+The most valuable next experiment is a fresh enrollment using the published build on an independent, previously untouched 00FD. Record its initial slot state, the live discovery prefix, the verified post-pairing state and physical test results. Stop on a mismatch. Do not reset a working pair merely to collect another data point.

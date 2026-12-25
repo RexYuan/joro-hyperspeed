@@ -4,13 +4,26 @@ Pair a **Razer Joro (RZ03-0236)** directly to an **unprovisioned generic Razer H
 
 **Community preview · 0.1.0** · One keyboard and receiver pair tested. The owner also confirmed typing on a Mac after pairing on Windows. The tool itself runs on Windows only.
 
+<img src="joro-and-receiver.jpg" width="720" alt="The generic HyperSpeed USB receiver resting beside the Joro model label on the underside of the keyboard">
+
+## Investigation
+
+**14 min 20 s estimated effective AI time** to validate the hardware pairing with **GPT-6.3 Astra (medium)** in Codex. At standard API rates, the estimated token cost was **US$6.91** through the 09:20 hardware completion message. Actual billing may differ. The utility itself runs offline without AI.
+
+The investigation took 1 h 06 min 37 s elapsed, including 52 min 17 s with manual tests outstanding. The estimate subtracts those entire windows, including overlapping work. It is not metered model runtime.
+
+[Read the complete investigation journal](JOURNAL.md) · [Manual-test timing and calculation](JOURNAL.md#11-time-and-cost-ledger) · [Hardware report](REPORT.md)
+
 ## Which dongle?
 
-<img src="generic-receiver.jpg" width="480" alt="Tested generic USB replacement dongle marked 2.4 HyperSpeed, plugged into a laptop">
+| Front | Back | End |
+|:---:|:---:|:---:|
+| ![Front marked 2.4 HyperSpeed](receiver-front.jpg) | ![Rear with regulatory markings](receiver-back.jpg) | ![End embossed RAZER](receiver-end.jpg) |
+| 2.4 HyperSpeed | Certification IDs | RAZER |
 
-The receiver pictured above still had its generic firmware when we paired the Joro. It had never been assigned a mouse or keyboard profile during setup. **Skipping mouse pairing on a receiver already provisioned for a particular model does not restore this generic state.**
+**There is no “Unify” marking on the casing.** Windows reported **Razer Unify Dongle** as the USB product description on the test machine. Use the hardware ID **1532:00FD** to identify the receiver. Similar-looking dongles may have different firmware.
 
-The printed **2.4 HyperSpeed** label alone cannot confirm compatibility. Look for **Razer Unify Dongle** with USB ID **1532:00FD**. Run `Joro.cmd status` from Command Prompt to check for an empty slot before first pairing. The receiver keeps the same USB ID after pairing, so an active Joro is also a valid result.
+The [receiver in use](generic-receiver.jpg) was still running generic firmware when we paired the Joro. A model-specific receiver with no mouse connected is a different starting point. Run `Joro.cmd status` from Command Prompt to check for an empty second slot. The USB ID stays the same after pairing.
 
 ## Quick start
 
