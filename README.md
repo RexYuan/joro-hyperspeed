@@ -65,7 +65,21 @@ From Command Prompt in the extracted folder, run `Joro.cmd status` to query the 
 
 The Joro appeared as **02DA** during live wireless discovery, **02CD** over USB and **02CE** over Bluetooth. The wireless ID identifies the keyboard model in the scan. It is not the USB receiver PID.
 
-For a receiver other than `1532:00FD`, start with the [agent and contributor guide](AGENTS.md). The [protocol notes](PROTOCOL.md) and [machine-readable reference](protocol.json) describe only the tested generic receiver. Share sanitized results using the [compatibility report template](COMPATIBILITY.md).
+## Can an AI agent help with a different HyperSpeed dongle?
+
+**Yes for investigation. Pairing is verified only on the generic `1532:00FD`.** If your receiver came with a mouse or has another PID, start with the [agent guide](AGENTS.md). Keep existing pairings intact. Changing the PID in the utility alone is unsafe because the slot layout and commands may differ.
+
+Give your agent this prompt along with the repository:
+
+> Read AGENTS.md and identify my receiver using Windows device information first. Compare its interfaces and existing pairing history with the tested 00FD. Find model-specific evidence before proposing any device commands. Preserve my mouse pairing and Joro firmware. Report what is known, what is uncertain and the least invasive next test. Ask before sending any device-specific requests.
+
+| Research task | Available now | Proposed additions, not shipped |
+|---|---|---|
+| Identify the receiver | [Inventory steps](AGENTS.md) and [utility investigation](JOURNAL.md) | `RESEARCH.md` with the full 31-profile analysis, `receiver-profiles.json` and a descriptor-only `PROBE.cs` |
+| Compare exchanges | [Protocol tables](PROTOCOL.md), [JSON reference](protocol.json) and [offline tests](Tests.cs) | `TRACES/` with sanitized exchanges from additional hardware |
+| Adapt and validate | [Agent workflow](AGENTS.md), prompt above and [compatibility report](COMPATIBILITY.md) | A dedicated `PORTING.md` and standalone `AGENT_PROMPT.md` |
+
+The 31 profiles belong to the official replacement utility. They are not a list of receivers confirmed to work with the Joro.
 
 [Tests](Tests.cs) · [The Unlicense](LICENSE)
 
