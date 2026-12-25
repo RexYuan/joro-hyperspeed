@@ -149,4 +149,4 @@ The 31 profiles belong to the official replacement utility. They are not a list 
 
 Independent community project. No affiliation with Razer. No vendor firmware or application binaries are included.
 
-[^dimming]: The owner later saw the keys dim on 2.4 GHz. The time to dim was not measured, and we do not know whether a built-in timer caused it.
+[^dimming]: The owner confirmed that the backlight dimmed on 2.4 GHz HyperSpeed during later use. The time to dim was not measured.
