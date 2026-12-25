@@ -13,9 +13,16 @@ Review the [manifest comparison](SYNAPSE.md#where-discovery-fails) before sugges
 - Use `Joro.cmd info` for HyperSpeed. For wired research with the receiver removed, see [WiredMode.cmd](WiredMode.cmd) and its [validation limits](SYNAPSE.md#diagnostic-details). Both paths use active getter requests. Discard failed or mismatched replies, including during startup.
 - The experiment cannot isolate receiver identity from the inactive primary slot. Do not infer a mode fix, a lost pairing or a required driver installation from the missing tile. Preserve the pair. A useful next comparison is an already-paired supported receiver with a known primary awake and asleep.
 
-## Battery status and tray apps
+## Joro Monitor
 
-For a standalone Windows dashboard, see [Joro Monitor](MONITOR.md). The verified physical F11/F10 sequence returned 0, 12, 0 on profile 1. Reuse `Protocol.ReadSnapshot` and `Protocol.TrackLight` for receiver reads. A successful getter and a documented wired setter do not establish a safe wireless write.
+**Read-only device access.** For dashboard requests use [Monitor.cmd](Monitor.cmd) with an already paired Joro. Never start bare `Joro.cmd` to inspect a keyboard. That launcher selects pairing. Monitor neither enrolls devices nor changes firmware, device mode, lighting, polling, sleep or profiles. Keyboard shortcuts in [Monitor.xaml](Monitor.xaml) are reference text.
+
+- [Monitor.cs](Monitor.cs) selects `MonitorApp` as its entry point. Use `Protocol.Dashboard` for the full snapshot and partial fallback, and `Protocol.TrackLight` for profile 1 samples. [Receiver.cs](Receiver.cs) is shared with the CLI. Keep pairing calls out of the monitor. Windows `HidD_SetFeature` sends a getter request before `HidD_GetFeature` receives the result. Read-only here describes device state, not passive USB listening.
+- Preserve the single verified receiver handle per operation, active-slot checks, reply validation and shared mutex. Treat missing data as unavailable. A failed `05/84` active-profile query must not blank unrelated readings or enter the one-second loop. An unknown profile permits an explicitly labeled profile 1 sample. A known different profile hides the bar value.
+- Run `Joro.cmd test` and `Monitor.cmd test` offline. With the correct hardware awake, `Monitor.cmd check` performs a snapshot and independent brightness read. Verify automatic updates, minimize/restore and recovery after disconnect. Changing a setting with physical keys is a separate owner action. The tested F11/F10 sequence was 0 → 12 → 0. The [owner screenshot](monitor-preview.png) shows a separate reading of 76/255. Do not replace it with the synthetic preview.
+- See the [user guide](MONITOR.md) for refresh timing, limitations and build instructions. A successful getter and a documented wired setter do not establish a safe wireless write.
+
+## Battery status and tray apps
 
 For a manual snapshot of firmware, polling, idle time and other fields, use `Joro.cmd info` and read [INFO.md](INFO.md). Keep the shorter battery query for battery-only use. Preserve the two command-specific reply lengths and the stricter pairing checks.
 

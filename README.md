@@ -6,7 +6,7 @@
 
 **Synapse 4 limitation:** On the tested setup, the Joro worked for typing over 2.4 GHz but **did not appear in Synapse 4**. It appeared after switching to Bluetooth and disappeared again on returning to HyperSpeed. For Synapse access, tap an existing Bluetooth slot (F1, F2 or F3). Briefly press **F1 + F3 together** to return to 2.4 GHz. [What was tested](FAQ.md#why-does-my-joro-disappear-from-synapse-4-on-24-ghz)
 
-**Want a Windows dashboard?** Double-click [Monitor.cmd](Monitor.cmd) after extracting the project. [Joro Monitor](MONITOR.md) automatically displays backlight brightness, battery level, polling setting and sleep timer. The dashboard is read-only. Adjust brightness on the Joro with F10 and F11. No Synapse, extra driver, tray process or device configuration writes are required.
+**Already paired?** Open [Joro Monitor](#joro-monitor) for a **read-only** Windows dashboard. [View the screenshot](monitor-preview.png) · [User guide](MONITOR.md) · [Agent guide](AGENTS.md#joro-monitor)
 
 **What polling rate does the Joro report?** Two HyperSpeed queries both indicated **1,000 Hz** without any manual polling adjustment. The receiver and wired Joro also requested a 1 ms USB interval. Actual radio cadence, switch scanning and physical keypress latency remain unmeasured. [Timing tests](REPORT.md#input-timing)
 
@@ -50,6 +50,18 @@ The [receiver in use](generic-receiver.jpg) was still running generic firmware w
 This unofficial tool uses undocumented receiver commands. Pairing can persist on the receiver. Use a spare generic receiver you own. The tool does not authenticate an individual keyboard by serial number. Keep other Joros away. It refuses an occupied or unfamiliar slot and contains no reset, unpair or firmware commands. There is no tested undo procedure. Avoid selecting a substitute model in the official replacement utility, which can start firmware provisioning.
 
 This is an unsigned source distribution. Review the [launcher](Joro.cmd) and [code](Receiver.cs) before running. Requires a 64-bit Windows installation with the .NET Framework 4.x compiler. No downloads, admin rights or PowerShell policy changes are part of the procedure. If your system blocks execution, stop and follow your organization's policy.
+
+## Joro Monitor
+
+**Read-only.** Joro Monitor displays what the receiver reports. It cannot pair devices, change settings or update firmware. The backlight bar is a meter. The shortcuts shown in the window are keys you press on the keyboard.
+
+With one paired `1532:00FD` receiver connected, unplug the keyboard cable and wake the Joro on HyperSpeed. Double-click **[Monitor.cmd](Monitor.cmd)** in the extracted folder. The separate `Joro.cmd` launcher starts the pairing workflow.
+
+<img src="monitor-preview.png" width="720" alt="Joro Monitor on Windows showing a 100% battery estimate, 1,000 Hz polling setting, 15-minute sleep timer and 30% profile 1 backlight">
+
+*Screenshot from the tested Joro. The backlight reading of 76/255 rounds to 30%. The values shown belong to this keyboard.*
+
+Brightness updates automatically about once a second. The other readings refresh every minute. **Refresh** requests a new snapshot. Minimize the app to pause automatic reads. [How to interpret the readings and troubleshoot](MONITOR.md)
 
 ## Check the Joro battery over HyperSpeed
 
