@@ -135,9 +135,9 @@ To repeat, note the starting brightness and mode. Start in normal mode with visi
 
 Run `Joro.cmd test` and `Monitor.cmd test` for offline protocol and dashboard checks. Run `Monitor.cmd check` with an awake Joro for a receiver snapshot and a separate live polling and brightness sample. The latter sends feature queries and does not change settings.
 
-To build a portable Windows executable, run this from the extracted folder in Command Prompt. It embeds the interface so you can move the resulting executable on its own.
+To build a portable Windows executable, run this from the extracted folder in Command Prompt. It embeds the interface and [Windows icon](joro-hyperspeed.ico) so you can move the resulting executable on its own. The [original SVG](joro-hyperspeed.svg) uses vector lettering based on the [receiver photo](receiver-front.jpg). Below 48 pixels, the Windows icon keeps the larger 2.4 mark and divider.
 
 ```cmd
 set "NET=%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319"
-"%NET%\csc.exe" /nologo /target:winexe /main:MonitorApp /out:JoroMonitor.exe /lib:"%NET%\WPF" /r:WindowsBase.dll,PresentationCore.dll,PresentationFramework.dll,System.Xaml.dll /resource:Monitor.xaml,Monitor.xaml Receiver.cs Monitor.cs
+"%NET%\csc.exe" /nologo /target:winexe /main:MonitorApp /win32icon:joro-hyperspeed.ico /out:JoroMonitor.exe /lib:"%NET%\WPF" /r:WindowsBase.dll,PresentationCore.dll,PresentationFramework.dll,System.Xaml.dll /resource:Monitor.xaml,Monitor.xaml Receiver.cs Monitor.cs
 ```

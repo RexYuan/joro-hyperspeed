@@ -1,0 +1,105 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">Joro HyperSpeed</title>
+  <desc id="desc">A graphite USB receiver marked 2.4 above HyperSpeed, with a brushed silver plug and two mint radio waves.</desc>
+  <defs>
+    <linearGradient id="cap" x2=".75" y2="1">
+      <stop stop-color="#405569"/><stop offset=".36" stop-color="#233342"/><stop offset=".8" stop-color="#101b27"/><stop offset="1" stop-color="#0b121e"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#849eaf"/><stop offset=".085" stop-color="#395063"/><stop offset=".18" stop-color="#1a3041"/><stop offset=".86" stop-color="#0a1824"/><stop offset="1" stop-color="#275065"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".55" y2="1">
+      <stop stop-color="#f5ffff"/><stop offset=".24" stop-color="#91b9c7"/><stop offset=".63" stop-color="#344658"/><stop offset="1" stop-color="#14202f"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2=".32">
+      <stop stop-color="#889db1"/><stop offset=".17" stop-color="#e2f0f6"/><stop offset=".34" stop-color="#fff"/><stop offset=".49" stop-color="#c5d7e7"/><stop offset=".79" stop-color="#839db6"/><stop offset=".97" stop-color="#dceff6"/><stop offset="1" stop-color="#b1cadc"/>
+    </linearGradient>
+    <linearGradient id="flank" x2="0" y2="1">
+      <stop stop-color="#172534"/><stop offset=".28" stop-color="#607b99"/><stop offset=".6" stop-color="#96b1c4"/><stop offset=".69" stop-color="#47657e"/><stop offset="1" stop-color="#152839"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" x2="1" y2=".18">
+      <stop stop-color="#43eab3"/><stop offset=".47" stop-color="#aaffea"/><stop offset="1" stop-color="#32f2cb"/>
+    </linearGradient>
+    <linearGradient id="inside" x2="0" y2="1">
+      <stop stop-color="#030d19"/><stop offset=".68" stop-color="#142c42"/><stop offset="1" stop-color="#33516b"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#071522" stop-opacity=".63"/><stop offset="1" stop-color="#37576e" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grain" patternUnits="userSpaceOnUse" width="8" height="6">
+      <path d="M0 .5H8M0 4H8" stroke="#fff" opacity=".18"/>
+      <path d="M0 2H8" stroke="#123145" stroke-width=".65" opacity=".12"/>
+    </pattern>
+    <g id="socket">
+      <rect x="-31" y="-24" width="62" height="53" rx="6" fill="#f4ffff"/>
+      <rect x="-32" y="-28" width="64" height="53" rx="6" fill="#50677d"/>
+      <rect x="-29" y="-24" width="58" height="48" rx="4" fill="url(#inside)"/>
+      <path d="M-28 17H16L28 8V21H-28Z" fill="#54728c"/>
+      <path d="M28 -22V8L16 17V-14Z" fill="#26394c"/>
+      <path d="M-23 20H15" fill="none" stroke="#bdd8e0" stroke-width="2"/>
+    </g>
+    <g id="catch">
+      <rect x="-20" y="-9" width="40" height="22" rx="6" fill="#eefaff"/>
+      <rect x="-20" y="-12" width="40" height="21" rx="5" fill="url(#inside)"/>
+      <path d="M-14 4H14" stroke="#8da8bd" stroke-width="4"/>
+    </g>
+    <path id="waves" d="M398 70Q423 74 430 99M405 31Q458 40 470 92" fill="none" stroke-linecap="round"/>
+    <path id="shape" d="M-141-175Q-141-188-127-188H127Q141-188 141-174V-14L136-6V183L96 203H-176V13L-181 8V-155Q-181-165-169-171Z"/>
+    <path id="p" d="M0 10V40M0 14C4 8 17 7 17 19V23C17 32 6 34 0 28"/>
+    <path id="e" d="M16 30C7 33 0 31 0 22V19C0 6 17 6 17 18V21H1"/>
+  </defs>
+  <!-- Radio glints -->
+  <use xlink:href="#waves" stroke="#081522" stroke-width="25"/>
+  <use xlink:href="#waves" stroke="url(#mint)" stroke-width="13"/>
+  <g transform="translate(271 241) rotate(-21)" stroke-linejoin="round">
+    <use xlink:href="#shape" fill="#08131e" stroke="#96ecdc" stroke-width="14"/>
+    <use xlink:href="#shape" fill="#08131e" stroke="#07111e" stroke-width="10"/>
+    <!-- Folded USB shell -->
+    <path d="M-176 11L-136-9H136V183L96 203H-176Z" fill="url(#flank)"/>
+    <path d="M-176 203L-136 183H136L96 203Z" fill="#415971"/>
+    <path d="M-163 201L-141 190H115L94 201Z" fill="#080f1b"/>
+    <path d="M-145 198L-136 194H92L83 198Z" fill="#7591a9"/>
+    <path d="M-172 22V196L-142 181V6Z" fill="url(#grain)"/>
+    <path d="M-172 118V195L-141 180" stroke="#bfe1ef" stroke-width="3" fill="none" opacity=".75"/>
+    <path d="M-136-9H136V183H-136Z" fill="url(#steel)" stroke="#071421" stroke-width="5"/>
+    <path d="M-132-5H132V179H-132Z" fill="url(#grain)"/>
+    <path d="M-133 143L47-6H102L-124 180H-133ZM-85 180L132 1V13L-70 180Z" fill="#fff" opacity=".26"/>
+    <path d="M-133 180L133 99V180Z" fill="#527192" opacity=".09"/>
+    <path d="M-134-6H134V34H-134Z" fill="url(#shade)"/>
+    <path d="M-132-5V179H132" stroke="#f4ffff" stroke-width="4" fill="none"/>
+    <path d="M133 0V180" stroke="#6987a0" stroke-width="3"/>
+    <use xlink:href="#catch" x="-62" y="29"/>
+    <use xlink:href="#catch" x="62" y="29"/>
+    <use xlink:href="#socket" x="-70" y="111"/>
+    <use xlink:href="#socket" x="70" y="111"/>
+    <!-- Moulded cap, side reveal and rim -->
+    <path d="M-181-155Q-181-166-168-172L-136-186L-136-5L-169 12Q-181 16-181 3Z" fill="url(#edge)" stroke="#071421" stroke-width="5"/>
+    <path d="M-175-151Q-175-159-166-163L-148-172M-175-149V1" fill="none" stroke="#93bcca" stroke-width="3" opacity=".65"/>
+    <path d="M-171-101L-150-112V-76L-171-65Z" fill="#162634"/>
+    <path d="M-171-95L-150-106M-171-84L-150-95M-171-73L-150-84" stroke="#4d687e" stroke-width="3"/>
+    <rect x="-141" y="-188" width="282" height="182" rx="13" fill="url(#rim)" stroke="#071421" stroke-width="5"/>
+    <rect x="-135" y="-182" width="270" height="170" rx="8" fill="url(#cap)"/>
+    <path d="M-134-105V-173Q-134-181-125-181H67Z" fill="#c0ebff" opacity=".07"/>
+    <path d="M-130-21H130" stroke="#020a14" stroke-width="2" opacity=".42"/>
+    <path d="M-139-8L-170 8" stroke="#51e0bc" stroke-width="3" stroke-linecap="round"/>
+    <!-- Outlined lettering: 2.4 / HyperSpeed -->
+    <g fill="#f5fcff">
+      <path d="M-57-154Q-49-164-35-164C-13-164-9-144-23-132L-39-119H-16V-108H-58V-118L-32-141C-23-151-36-159-50-146Z"/>
+      <rect x="-8" y="-120" width="12" height="12" rx="2"/>
+      <path d="M31-163H44L23-130H41V-143H53V-130H60V-120H53V-108H41V-120H10V-130Z"/>
+    </g>
+    <rect x="-117" y="-96" width="234" height="6" rx="3" fill="url(#mint)"/>
+    <g transform="translate(-117 -74) scale(.963 1)" fill="none" stroke="#f4fbff" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 1V31M20 1V31M0 16H20"/>
+      <path d="M29 11L37 31M46 11L34 40"/>
+      <use xlink:href="#p" x="54"/>
+      <use xlink:href="#e" x="79"/>
+      <path d="M104 11V31M104 18Q107 10 116 10"/>
+      <path d="M141 2C121-3 116 11 130 15L135 17C151 23 139 36 123 30"/>
+      <use xlink:href="#p" x="151"/>
+      <use xlink:href="#e" x="176"/>
+      <use xlink:href="#e" x="201"/>
+      <path d="M242 0V31M242 14C236 6 225 9 225 19V23C225 33 236 34 242 27" transform="translate(1)"/>
+    </g>
+  </g>
+</svg>

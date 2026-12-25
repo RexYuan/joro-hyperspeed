@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="joro-hyperspeed.svg" width="172" alt="Illustration of the 2.4 HyperSpeed USB receiver">
+</p>
+
 # Razer Joro HyperSpeed pairing without a mouse
 
 **Can I use the Razer Joro (RZ03-0236) over 2.4 GHz without owning a compatible Razer mouse?**
