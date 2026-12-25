@@ -24,6 +24,39 @@ Windows reported the USB product description **Razer Unify Dongle**. The [front]
 | Synapse 4 visibility | After pairing, the owner observed absent on 2.4 GHz → visible on Bluetooth → absent again on 2.4 GHz. Keyboard input and Synapse recognition are separate outcomes. The cause and settings persistence were not tested. |
 | Mac | Owner reported that the already-paired receiver also worked on a Mac. No Mac-side pairing test or independent OS instrumentation. |
 
+## Input timing
+
+With the paired Joro active, the Windows hub reported full speed on `1532:00FD` and five interrupt IN endpoints (`0x81` through `0x85`). Each had a 64-byte maximum packet and `bInterval=1`. For example, endpoint 0x81 returned `07 05 81 03 40 00 01`. At full speed that specifies one USB frame, **1 ms (1,000 Hz)**, per polling opportunity. No Synapse setting was applied for this test. We did not uninstall Synapse or capture bus traffic. See [Microsoft's endpoint interval table](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_endpoint_descriptor).
+
+With the receiver unplugged, the wired Joro (`1532:02CD`) also enumerated at full speed. All four interrupt IN endpoints (`0x81` through `0x84`) reported a 64-byte maximum packet and `bInterval=1`. Both USB paths therefore request the same 1 ms interval. Equal USB intervals do not establish equal latency.
+
+### Reproduce on Windows
+
+1. Run `Timing.cmd usb` from a terminal. [UsbInterval.cs](UsbInterval.cs) queries Windows hub descriptors for the receiver and wired Joro on ports 1–32 per hub. Speed code 1 means full speed. Bluetooth has no equivalent receiver endpoint in this test.
+2. Run [Timing.cmd](Timing.cmd) without arguments. Click inside the window. Roll and release ASDF and JKL continuously for 15 seconds. Avoid holding keys. Repeat separately over HyperSpeed, USB and an existing Bluetooth slot. Keep the window focused. Check that the displayed mode matches the intended connection.
+3. Use **Copy aggregate results** to copy the counts. [Timing.cs](Timing.cs) reads only foreground Raw Input headers and identifies the source by interface path. It times consecutive messages from the first matching device handle with the Windows performance counter. No key contents are collected. Disconnect any other keyboard sharing the tested receiver.
+
+The six counts group gaps in milliseconds into [0, 0.5), [0.5, 1.5), [1.5, 2.5), [2.5, 4.5), [4.5, 10) and 10 or more. Finger movement, repeats, multiple changes in one report and Windows scheduling all influence the distribution. A short gap can come from queued events delivered together. Taking the reciprocal of the shortest gap would give a misleading polling rate.
+
+### Windows event gaps
+
+The owner ran 15-second trials on the same Joro. We excluded the initial HyperSpeed practice run (612 gaps, simultaneous key presses) and requested rolling finger movements. As planned, the final run for each mode is the primary comparison. Earlier runs are included to show variation. Each cell counts gaps in the indicated range, with the upper bound excluded.
+
+| Mode | Total gaps | <0.5 ms | 0.5–1.5 ms | 1.5–2.5 ms | 2.5–4.5 ms | 4.5–10 ms | ≥10 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| HyperSpeed, final | 545 | 14 | 42 | 51 | 83 | 102 | 253 |
+| Wired USB, final | 579 | 7 | 55 | 48 | 70 | 118 | 281 |
+| Bluetooth, final | 495 | 15 | 47 | 39 | 32 | 93 | 269 |
+| HyperSpeed, earlier | 360 | 2 | 6 | 21 | 36 | 61 | 234 |
+| Wired USB, earlier | 604 | 16 | 44 | 52 | 80 | 130 | 282 |
+| Bluetooth, earlier | 513 | 12 | 38 | 41 | 28 | 90 | 304 |
+
+In the final runs, gaps under 10 ms accounted for 53.6% on HyperSpeed, 51.5% on USB and 45.7% on Bluetooth. HyperSpeed alone varied from 35.0% to 53.6% between runs. All three modes delivered some messages less than 0.5 ms apart. With hand-generated input and no independent actuation timestamps, these results cannot rank latency or confirm a 1,000 Hz wireless link.
+
+### What remains unmeasured
+
+Actual USB transactions require a bus trace. Radio cadence requires a synchronized RF trace or device telemetry. Measuring matrix scan timing requires a scan signal or equivalent instrumentation. For end-to-end latency, timestamp a physical actuation and a defined response on the same timebase, then repeat across modes. Software event gaps alone cannot supply the physical start time.
+
 ## Why direct pairing was worth trying
 
 The official replacement utility v1.00.16_r1 offered no Joro profile. Offline inspection identified 31 model-specific receiver resources, including nine keyboard profiles. The generic device selection path leads to firmware update logic. The receiver already exposed a 91-byte HID feature report on MI_00, and the slot query worked on generic firmware. That provided a way to test enrollment without provisioning. Synapse's exact eligibility rule remains unknown.

@@ -6,6 +6,8 @@
 
 **Synapse 4 limitation:** On the tested setup, the Joro worked for typing over 2.4 GHz but **did not appear in Synapse 4**. It appeared after switching to Bluetooth and disappeared again on returning to HyperSpeed. For Synapse access, tap an existing Bluetooth slot (F1, F2 or F3). Briefly press **F1 + F3 together** to return to 2.4 GHz. [What was tested](FAQ.md#why-does-my-joro-disappear-from-synapse-4-on-24-ghz)
 
+**Does 1,000 Hz require Synapse?** The tested HyperSpeed receiver and wired Joro both requested a **1 ms USB polling interval (1,000 Hz)** without any manual Synapse setting. We also compared Windows input timing over HyperSpeed, USB and Bluetooth. Those tests cannot establish the wireless report rate, switch scan rate or physical keypress latency. [Results and test instructions](REPORT.md#input-timing)
+
 **Check the receiver first.** The Joro can be missing from the Razer USB HyperSpeed Dongle Utility and the Synapse 4 pairing button can be disabled. Check Device Manager for `USB\VID_1532&PID_00FD` before trying this workaround. A different PID, including a mouse-specific receiver, is **untested**. Do not pick a substitute keyboard in the official utility.
 
 [Download ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip) · [Quick start](#quick-start) · [FAQ](FAQ.md) · [HID protocol](PROTOCOL.md) · [Research other dongles](AGENTS.md)
