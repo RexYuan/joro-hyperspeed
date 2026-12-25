@@ -20,6 +20,8 @@
 
 Already paired? [Check the battery without switching to Bluetooth](#check-the-joro-battery-over-hyperspeed).
 
+**Does driver mode explain the missing Synapse tile?** The wired Joro switched from `03` to `00` on Synapse exit and back to `03` on restart. HyperSpeed stayed at `00` and typing worked. No mode change is needed for typing. [Controlled comparison and diagnostic](SYNAPSE.md)
+
 ## Which dongle?
 
 | Front | Back | End |

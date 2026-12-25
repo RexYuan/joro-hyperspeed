@@ -242,3 +242,7 @@ The owner asked what else could be read while the Joro was absent from Synapse. 
 ## 14. Interpreting mode and layout
 
 The owner asked about the remaining `00` and `01 00` codes. The [route comparison](INFO.md#device-mode-and-physical-layout) reproduced both values with the Joro active. The owner confirmed a black case and US English keys. The layout mapping agrees with OpenRazer. Normal operation is likely from the one-byte mode reply. The color interpretation remains tentative because we had only one finish to test.
+
+## 15. Does Synapse need driver mode first?
+
+The owner exited and reopened Synapse with the Joro wired, then repeated the startup test over HyperSpeed. The [mode comparison](SYNAPSE.md) showed that a wired Joro starting at `00` became visible and reached `03`. The generic receiver remained usable but absent from the dashboard at `00`. We did not force driver mode. The experiment ended on working HyperSpeed with Synapse open.

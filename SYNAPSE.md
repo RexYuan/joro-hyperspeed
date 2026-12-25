@@ -1,0 +1,46 @@
+# Does driver mode explain the missing Joro in Synapse 4?
+
+**The wired Joro entered driver mode after Synapse launched. The generic HyperSpeed connection stayed in normal mode.** The wired keyboard started at `00` and still appeared when Synapse opened. This makes `03` a useful sign of software management on this setup. We have no evidence that forcing it would make the receiver appear.
+
+## Controlled comparison
+
+One Windows laptop, RazerAppEngine 4.0.896, one Razer Joro and one unprovisioned replacement receiver. The owner checked the dashboard and performed the physical switches. We queried mode and counted running RazerAppEngine processes. Each restart kept the same connection throughout. Exit means the owner used the Razer tray menu and the observed process count fell to zero. We did not stop Windows services.
+
+| Connection | Synapse open | After normal exit | After reopening |
+|---|---|---|---|
+| Wired USB `1532:02CD`, receiver out | Visible, `03` | `00` | Visible again, `03` |
+| Generic `1532:00FD`, active secondary `02DA`, cable out | Absent, `00` | `00`, typing worked | Absent, `00`, typing worked |
+
+The initial HyperSpeed observation preceded the wired test. We exited Synapse while wired, switched back to HyperSpeed, checked the closed baseline and relaunched. On wired USB the sampled mode remained `00` during early startup and settled at `03`. Several startup replies failed validation. One later wireless response had status `01`. We excluded all unsuccessful or mismatched replies. The timing of the dashboard tile relative to the exact transition is unknown.
+
+The Razer wired driver entries remained present after Synapse exited. Accordingly, a loaded Windows filter driver alone does not imply mode `03`. Bluetooth visibility was previously verified separately. We did not read Bluetooth device mode.
+
+## What might explain the difference?
+
+- Windows had Joro-specific Razer driver packages for USB `02CD` and Bluetooth `02CE`. The 19 present `00FD` device entries inspected used inbox Windows driver packages. The slot identifier `02DA` did not appear as a separate connected Windows PID. The receiver still carried working input and configuration queries.
+- The installed RazerAppEngine bundle tracks device mode commands and includes a path named `addUsbDeviceWithoutFilterDriver`. This means the missing model-specific driver is a clue, insufficient to prove a requirement. We could not access the per-user Razer directory or verify the actual Synapse selection rule.
+- A plausible explanation is that Synapse must recognize a supported receiver or primary-device profile before it manages a secondary keyboard. The generic PID and inactive primary were both constant. This experiment cannot distinguish those factors or rule out other eligibility conditions.
+
+[OpenRazer's mode definitions](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L35-L48) support the normal and driver labels. [Its keyboard driver](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L5760-L5765) describes a separate discovery and driver-mode sequence. That is an example from another implementation. [Razer's Joro FAQ](https://www.razer.com/gaming-keyboards/razer-joro) describes using a compatible dongle in Synapse without specifying its internal discovery rules.
+
+## Repeat without changing pairing
+
+Use a fallback input device. Skip this test if an update or pairing is underway or if exiting Synapse would disrupt other work. Record readings only after the dashboard settles. No forced mode, driver installation, pairing reset or firmware operation is necessary.
+
+1. With the receiver unplugged, connect the Joro by USB in wired mode. Run `WiredMode.cmd test` for the offline checks. Then run `WiredMode.cmd read` in Command Prompt. Record the result and dashboard visibility.
+2. Exit Synapse normally through its tray menu. Repeat the read. Reopen Synapse with the same cable attached and repeat after startup.
+3. Exit Synapse again. Detach the cable, reconnect the paired receiver and wake the Joro on HyperSpeed. Run `Joro.cmd info` before and after reopening Synapse. Verify typing separately.
+4. If a reply fails validation, let the app settle and retry manually. An error is never a mode value. Leave the keyboard on the desired transport.
+
+### Diagnostic details
+
+The wired experiment used a temporary Windows HID reader. [WiredMode.cs](WiredMode.cs) packages the same fixed request separately from [Receiver.cs](Receiver.cs) and requires a one-byte successful reply. The packaged version passed synthetic tests and refused a live connected generic receiver. It has not received a separate positive wired hardware test. The pairing utility still refuses a wired Joro.
+
+| Path | HID collection | Transaction | Validated response prefix including report ID |
+|---|---|---|---|
+| Wired | `02CD MI_03`, page 0C, usage 01 | `1F` | `00 02 1F 00 00 00 01 00 84 00` or final byte `03` |
+| HyperSpeed | `00FD MI_00`, page 01, usage 02 | `9F` | `00 02 9F 00 00 00 01 00 84 00` |
+
+Both use the [91-byte feature buffer](PROTOCOL.md#feature-buffer-used-by-receivercs), class `00`, command `84`, request payload `00 00`. Windows SetFeature submits the getter and GetFeature reads the reply. This is an active query. Neither diagnostic sends a mode setter. Normal Synapse startup and exit can themselves change how the keyboard operates.
+
+The most informative next comparison would be an existing owner report from a supported receiver with a known primary pairing. Compare Windows identity, visibility and mode with that primary awake and asleep. Such a test would still differ from a never-provisioned receiver. Preserve the working generic pairing.

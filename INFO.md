@@ -22,7 +22,7 @@ The owner confirmed the two Bluetooth settings after the HyperSpeed reads. This 
 
 ## Device mode and physical layout
 
-**Device mode** describes how the keyboard operates with host software. [OpenRazer's mode getter](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L35-L48) associates the first byte `00` with normal operation and `03` with driver mode. Its examples have two bytes. Our Joro repeatedly declared just one valid byte, `00`. We treat that match as an inference and ignore any bytes past the declared length. Driver mode was tested only with a synthetic reply. Nothing here establishes whether Synapse is running, whether Snap Tap is enabled, or why Synapse omits the device.
+**Device mode** describes how the keyboard operates with host software. [OpenRazer's mode getter](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L35-L48) associates the first byte `00` with normal operation and `03` with driver mode. Our Joro declared one valid byte. In a [Synapse restart test](SYNAPSE.md), the wired keyboard changed from `03` to `00` and back to `03`. HyperSpeed stayed at `00`. The mode alone cannot establish whether Synapse is running or Snap Tap is enabled.
 
 **Layout** uses the first byte of `01 00`. The [OpenRazer keyboard driver](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L485-L503) reads that byte and its [layout table](https://github.com/openrazer/openrazer/wiki/Keyboard-layouts) maps `01` to US English. The owner confirmed English-only US legends and a wide horizontal Enter key. Windows can use a different input language without changing those physical keys.
 
