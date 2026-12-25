@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Interop;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -21,6 +22,30 @@ static class MonitorApp
     static bool busy, closed, pending, paused, profileDue;
     static DateTime nextSnapshot, retryAfter;
     static Protocol.Snapshot snapshot;
+
+    [DllImport("dwmapi.dll")]
+    static extern int DwmSetWindowAttribute(IntPtr hwnd,int attribute,ref int value,int size);
+    [DllImport("user32.dll")]
+    static extern int GetWindowLong(IntPtr hwnd,int index);
+    [DllImport("user32.dll")]
+    static extern int SetWindowLong(IntPtr hwnd,int index,int value);
+    [DllImport("user32.dll")]
+    static extern IntPtr SendMessage(IntPtr hwnd,int message,IntPtr kind,IntPtr icon);
+    static void StyleFrame()
+    {
+        var hwnd=new WindowInteropHelper(win).Handle;
+        // Suppress the default caption icon while keeping the native system menu.
+        const int GWL_EXSTYLE=-20, WS_EX_DLGMODALFRAME=1, WM_SETICON=0x80;
+        SetWindowLong(hwnd,GWL_EXSTYLE,GetWindowLong(hwnd,GWL_EXSTYLE)|WS_EX_DLGMODALFRAME);
+        SendMessage(hwnd,WM_SETICON,IntPtr.Zero,IntPtr.Zero);
+        SendMessage(hwnd,WM_SETICON,new IntPtr(1),IntPtr.Zero);
+        if(SystemParameters.HighContrast)return;
+        // Older Windows builds can reject these optional attributes.
+        int dark=1, caption=0x202020;
+        if(DwmSetWindowAttribute(hwnd,20,ref dark,4)!=0)
+            DwmSetWindowAttribute(hwnd,19,ref dark,4);
+        DwmSetWindowAttribute(hwnd,35,ref caption,4);
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     struct LastInput { public uint Size, Time; }
@@ -72,7 +97,7 @@ static class MonitorApp
         bool off=info!=null && info.OneK;
         Text("Rate",info==null?"--":off?"1,000 Hz":on?"Reduced":"Unknown");
         Text("Saving","Power saving "+(on?"ON":off?"OFF":"—"));
-        Get<TextBlock>("Saving").Foreground=on?Brushes.Gold:off?Brushes.Aquamarine:Brushes.LightGray;
+        Get<TextBlock>("Saving").Foreground=on?Brushes.LightGreen:Brushes.Gainsboro;
         Light(CanReadLight()?info.Light:-1);
         Text("Effect",CanReadLight() && info.Effect!=null?"Effect: "+info.Effect:"");
         if(info!=null && !CanReadLight())Text("Raw","Lighting unavailable for this profile code.");
@@ -86,8 +111,8 @@ static class MonitorApp
     }
     static void Link(string state,Brush color)
     {
-        Text("Link","HyperSpeed 2.4 GHz  /  "+state);
-        Get<TextBlock>("Link").Foreground=color;
+        Text("Link",state);
+        Get<System.Windows.Shapes.Ellipse>("LinkDot").Fill=color;
     }
     static void LinkError(Exception error)
     {
@@ -128,7 +153,7 @@ static class MonitorApp
                 var live=await Task.Run(()=>Query<Protocol.Snapshot>(q=>Protocol.TrackLive(q,previous,readProfile,idle)));
                 if(!closed)Live(live);
             }
-            if(!closed)Link("JORO CONNECTED",Brushes.Aquamarine);
+            if(!closed)Link("JORO CONNECTED",Brushes.LightGreen);
             retryAfter=DateTime.MinValue;
         } catch(Exception e) {
             if(!closed){
@@ -148,7 +173,13 @@ static class MonitorApp
     {
         using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("Monitor.xaml"))
             win=(Window)XamlReader.Load(stream);
-        win.MaxHeight=SystemParameters.WorkArea.Height;
+        win.SourceInitialized+=delegate{StyleFrame();};
+        win.Height=Math.Min(win.Height,SystemParameters.WorkArea.Height);
+        Get<Expander>("More").Expanded+=delegate{
+            win.Dispatcher.BeginInvoke(DispatcherPriority.Loaded,new Action(delegate{
+                Get<Expander>("More").BringIntoView();
+            }));
+        };
         Btn("Refresh").Click+=delegate{Update(true);};
         timer.Tick+=delegate{Update(false);};
         win.StateChanged+=delegate{
@@ -161,16 +192,17 @@ static class MonitorApp
     static void Test(string output)
     {
         if(Percent(12)!="5%" || Percent(255)!="100%" || CanReadLight())throw new Exception("Initial state failed");
-        var sample=new Protocol.Snapshot { BatteryPercent=100, OneK=true, IdleSeconds=900, Light=12, Profile=1 };
+        var sample=new Protocol.Snapshot { BatteryPercent=100, OneK=true, IdleSeconds=900, Light=12, Profile=1, Effect="Static" };
         Display(sample);
         if(!CanReadLight() || Get<TextBlock>("Brightness").Text!="5%")throw new Exception("Preview failed");
         Text("State","Offline sample    /    1532:00FD    /    Joro 02DA");
-        Link("JORO CONNECTED",Brushes.Aquamarine);
-        if(Get<TextBlock>("Link").Text!="HyperSpeed 2.4 GHz  /  JORO CONNECTED")throw new Exception("Connection heading failed");
+        Link("JORO CONNECTED",Brushes.LightGreen);
+        if(Get<TextBlock>("Link").Text!="JORO CONNECTED")throw new Exception("Connection heading failed");
         if(output!=null){
             win.Show();win.UpdateLayout();
-            var image=new RenderTargetBitmap((int)win.ActualWidth,(int)win.ActualHeight,96,96,PixelFormats.Pbgra32);
-            image.Render(win);
+            var client=(FrameworkElement)win.Content;
+            var image=new RenderTargetBitmap((int)client.ActualWidth,(int)client.ActualHeight,96,96,PixelFormats.Pbgra32);
+            image.Render(client);
             var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(image));
             using(var f=File.Create(output))png.Save(f);
         }

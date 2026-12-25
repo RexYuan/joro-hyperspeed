@@ -10,11 +10,13 @@
 
 For monitoring, leave `Joro.cmd` alone. Running it without arguments starts the separate [pairing workflow](README.md#quick-start).
 
+The screenshot below shows the earlier layout on real hardware. The updated WPF app uses a dark Windows 11 layout and requests a matching native title bar. Windows controls window snapping, resizing and the system menu.
+
 ![Joro Monitor showing HyperSpeed connected, power saving off, Profile 1 / White and static lighting at 100%](monitor-preview.png)
 
 ## Connection indicator
 
-The **HyperSpeed 2.4 GHz** header above the title shows the connection status.
+The **HyperSpeed 2.4 GHz** header shows the connection status.
 
 - **JORO CONNECTED** means the receiver reports the Joro active.
 - **JORO DISCONNECTED** means the receiver is present but its secondary slot is empty or the remembered Joro is inactive. Bluetooth, sleep and power-off can look the same.
@@ -29,7 +31,7 @@ The **HyperSpeed 2.4 GHz** header above the title shows the connection status.
 |---|---|
 | Receiver and Joro IDs | `1532:00FD` identifies the USB receiver. `02DA` identifies the wireless Joro in its second slot. |
 | Battery estimate | 100% represents a raw 255/255. The [battery test](BATTERY.md) has yet to verify a lower charge level. |
-| Polling setting | 1,000 Hz in normal operation. Reduced matches the observed power-saving pattern. The badge beside Refresh switches automatically between **Power saving ON** and **Power saving OFF**. A dash means the mode is unknown. The badge is inferred from polling codes. Actual radio cadence and keypress latency remain [unmeasured](REPORT.md#input-timing). |
+| Polling setting | 1,000 Hz in normal operation. Reduced matches the observed power-saving pattern. The indicator in the header switches automatically between **Power saving ON** and **Power saving OFF**. A dash means the mode is unknown. The badge is inferred from polling codes. Actual radio cadence and keypress latency remain [unmeasured](REPORT.md#input-timing). |
 | Sleep interval | In the screenshot the receiver reported 15 minutes. A duration alone cannot confirm whether automatic sleep is enabled. The monitor has its own one-minute pause. A change to 1 minute in Synapse over Bluetooth carried over to HyperSpeed. [One-minute experiment](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling). |
 | Backlight setting | Profile 1 shows Static at 255/255 (100%). The bar is a meter, with its own timestamp. Effects and idle dimming can affect the visible light. |
 | Snapshot details | Expand this section for [firmware, mode, layout and raw values](INFO.md). These belong to the last full snapshot, so the profile, polling and lighting details can lag behind the live readings. |
@@ -135,9 +137,9 @@ To repeat, note the starting brightness and mode. Start in normal mode with visi
 
 Run `Joro.cmd test` and `Monitor.cmd test` for offline protocol and dashboard checks. Run `Monitor.cmd check` with an awake Joro for a receiver snapshot and a separate live polling and brightness sample. The latter sends feature queries and does not change settings.
 
-To build a portable Windows executable, run this from the extracted folder in Command Prompt. It embeds the interface and [Windows icon](joro-hyperspeed.ico) so you can move the resulting executable on its own. The [original SVG](joro-hyperspeed.svg) uses vector lettering based on the [receiver photo](receiver-front.jpg). Below 48 pixels, the Windows icon keeps the larger 2.4 mark and divider.
+To build a portable Windows executable, run this from the extracted folder in Command Prompt. The interface is embedded in the executable.
 
 ```cmd
 set "NET=%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319"
-"%NET%\csc.exe" /nologo /target:winexe /main:MonitorApp /win32icon:joro-hyperspeed.ico /out:JoroMonitor.exe /lib:"%NET%\WPF" /r:WindowsBase.dll,PresentationCore.dll,PresentationFramework.dll,System.Xaml.dll /resource:Monitor.xaml,Monitor.xaml Receiver.cs Monitor.cs
+"%NET%\csc.exe" /nologo /target:winexe /main:MonitorApp /out:JoroMonitor.exe /lib:"%NET%\WPF" /r:WindowsBase.dll,PresentationCore.dll,PresentationFramework.dll,System.Xaml.dll /resource:Monitor.xaml,Monitor.xaml Receiver.cs Monitor.cs
 ```

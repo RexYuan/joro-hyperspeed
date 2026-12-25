@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="joro-hyperspeed.svg" width="172" alt="Illustration of the 2.4 HyperSpeed USB receiver">
-</p>
-
 # Razer Joro HyperSpeed pairing without a mouse
 
 **Can I use the Razer Joro (RZ03-0236) over 2.4 GHz without owning a compatible Razer mouse?**
@@ -71,9 +67,9 @@ With one paired `1532:00FD` receiver connected, unplug the keyboard cable and wa
 
 <img src="monitor-preview.png" width="720" alt="Joro Monitor connected over HyperSpeed 2.4 GHz with power saving off, Profile 1 / White, 100% battery, 1,000 Hz polling, a 15-minute sleep interval and static lighting at 100%">
 
-*The tested Joro on Profile 1 (White) with static lighting at 100%. The dashboard is read-only. Use the keyboard shortcuts shown to change settings.*
+*Earlier interface, captured with the tested Joro on Profile 1 (White) with static lighting at 100%. The dashboard is read-only. Use the keyboard shortcuts shown to change settings.*
 
-The [HyperSpeed 2.4 GHz connection indicator](MONITOR.md#connection-indicator), power-saving badge, polling setting, [lighting effect](MONITOR.md#lighting-effects) and brightness update automatically about once a second while monitoring is active. The active profile badge updates about every two seconds and shows both number and color. The screenshot predates these badges. Lighting follows the selected profile. Monitor rereads the sleep timer on a profile change and at each minute refresh. On our setup [sleep behaved as a shared setting](MONITOR.md#profile-lighting-and-sleep). Red and green reported different lighting and the same timer. **Sleep interval** displays a duration even when the Synapse switch is off. The [enable state is unverified](MONITOR.md#automatic-sleep-switch). **Refresh** requests a new snapshot. Minimize the app to pause automatic reads. On the tested PC, readings recovered automatically after receiver reconnection and keyboard wake. [Idle trials and limits](MONITOR.md#recovery-and-idle-behavior). [How to interpret the readings and troubleshoot](MONITOR.md)
+The [HyperSpeed 2.4 GHz connection indicator](MONITOR.md#connection-indicator), power-saving badge, polling setting, [lighting effect](MONITOR.md#lighting-effects) and brightness update automatically about once a second while monitoring is active. The active profile badge updates about every two seconds and shows both number and color. Lighting follows the selected profile. Monitor rereads the sleep timer on a profile change and at each minute refresh. On our setup [sleep behaved as a shared setting](MONITOR.md#profile-lighting-and-sleep). Red and green reported different lighting and the same timer. **Sleep interval** displays a duration even when the Synapse switch is off. The [enable state is unverified](MONITOR.md#automatic-sleep-switch). **Refresh** requests a new snapshot. Minimize the app to pause automatic reads. On the tested PC, readings recovered automatically after receiver reconnection and keyboard wake. [Idle trials and limits](MONITOR.md#recovery-and-idle-behavior). [How to interpret the readings and troubleshoot](MONITOR.md)
 
 ## Check the Joro battery over HyperSpeed
 
