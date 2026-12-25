@@ -259,8 +259,12 @@ The owner proposed making the generic dongle look like a supported mouse receive
 
 ## 18. Building a standalone dashboard
 
-The owner requested a driver-free alternative while preserving the working pairing. The owner changed the backlight with F11 and restored it with F10. We read 0, 12, 12 and 0 on profile 1 through the receiver. [Joro Control](CONTROL.md) uses this getter to guide physical changes and remember a local brightness target. The separate snapshot and brightness checks passed on the paired keyboard. The application uses no wireless configuration setters. The verified scope does not include changing sleep time, remapping keys or controlling Snap Tap.
+The owner requested a driver-free alternative while preserving the working pairing. The owner changed the backlight with F11 and restored it with F10. We read 0, 12, 12 and 0 on profile 1 through the receiver. [Joro Monitor](MONITOR.md) initially used this getter for manual tracking and local brightness targets. The separate snapshot and brightness checks passed on the paired keyboard. The application uses no wireless configuration setters. The verified scope does not include changing sleep time, remapping keys or controlling Snap Tap.
 
 ### Handling a rejected profile query
 
 The first dashboard trial failed on 05/84 and cleared every field. Ten follow-up reads succeeded, so we could not determine the original error status. We moved the optional profile query out of tracking and added a partial snapshot fallback. A permanent simulated 05/84 failure retained the other validated fields. The owner confirmed that the revised desktop app displayed 0% to 5% to 0% on HyperSpeed. An instrumented UI check also stopped on a matched zero target. Saving a sample target was tested in an isolated temporary directory.
+
+### Simplifying the dashboard
+
+The owner pointed out that the controls suggested the app could change settings. We renamed the app Joro Monitor, removed the target and tracking controls and made the profile 1 bar update automatically. Adjustments still happen on the keyboard.

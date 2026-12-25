@@ -1,6 +1,6 @@
-﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="Joro Control" Width="810" Height="748" MinWidth="685" MinHeight="480"
+ Title="Joro Monitor" Width="810" Height="637" MinWidth="685" MinHeight="480"
  WindowStartupLocation="CenterScreen" Background="#101619" Foreground="#F1F5F4"
  FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
  <Window.Resources>
@@ -38,7 +38,7 @@
     <Button Name="Refresh" DockPanel.Dock="Right" Content="Refresh" VerticalAlignment="Center"/>
     <StackPanel>
      <TextBlock Foreground="#70E5BC" FontSize="12" FontWeight="Bold" Text="HYPERSPEED    /    2.4 GHz"/>
-     <TextBlock FontWeight="SemiBold" FontSize="30" Text="Joro Control"/>
+     <TextBlock FontWeight="SemiBold" FontSize="30" Text="Joro Monitor"/>
     </StackPanel>
    </DockPanel>
    <TextBlock Name="State" Text="Reading the receiver..." Style="{StaticResource Small}" Margin="0,6,0,16"/>
@@ -66,14 +66,7 @@
        <Border.RenderTransform><ScaleTransform ScaleX="0"/></Border.RenderTransform>
       </Border>
      </Grid>
-     <TextBlock Name="Guide" TextWrapping="Wrap" Margin="0,13,0,12" Text="Use the keyboard to adjust the backlight."/>
-     <WrapPanel>
-      <Button Name="Track" Content="Track for 30 s" Foreground="#0C2620" Background="#70E5BC" Margin="0,0,9,4"/>
-      <Button Name="Save" Content="Save level" Margin="0,0,9,4"/>
-      <Button Name="Recall" Content="Match saved level" Margin="0,0,9,4"/>
-      <Button Name="Dark" Content="Guide to off" Margin="0,0,0,4"/>
-     </WrapPanel>
-     <TextBlock Name="Saved" Style="{StaticResource Small}" Margin="0,6,0,0"/>
+
     </StackPanel>
    </Border>
    <Border Style="{StaticResource Tile}">
@@ -97,7 +90,7 @@
    <Expander Name="More" Margin="0,15,0,8" Foreground="#D1E1E3" Header="Snapshot details">
     <TextBox Name="Details" IsReadOnly="True" TextWrapping="Wrap" Background="#1B2529" Foreground="#E8F1F0" FontFamily="Consolas" Padding="12" BorderThickness="0" Margin="0,10,0,0"/>
    </Expander>
-   <TextBlock Style="{StaticResource Small}" Text="Changes happen on the keyboard. This app only reads the receiver and saves your target on this PC."/>
+   <TextBlock Style="{StaticResource Small}" Text="Read-only dashboard. Updates pause when minimized or after a minute of inactivity."/>
   </StackPanel>
  </ScrollViewer>
 </Window>

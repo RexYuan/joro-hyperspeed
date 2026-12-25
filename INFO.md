@@ -8,7 +8,7 @@ With one generic `1532:00FD` connected, wake the paired keyboard on 2.4 GHz and 
 |---|---|---|
 | Polling setting | 1,000 Hz | Two distinct getters agree. The [USB interval](REPORT.md#input-timing) is also 1 ms. Neither measures RF traffic or end-to-end latency. |
 | Idle timer | 900 seconds | Matches the owner's Synapse setting of 15 minutes over Bluetooth. Actual sleep timing was not measured. |
-| Profile 1 brightness | 0 → 12 → 0 | Initially matched the owner's Bluetooth setting. The [dashboard test](CONTROL.md) confirmed a change and return using physical backlight keys. |
+| Profile 1 brightness | 0 → 12 → 0 | Initially matched the owner's Bluetooth setting. The [dashboard test](MONITOR.md) confirmed a change and return using physical backlight keys. |
 | Firmware | 1.03 | The two bytes agree with the major and minor version of [Razer's Joro 1.03.00_r1 updater](https://mysupport.razer.com/app/answers/detail/a_id/19909/). They do not identify the full build or receiver firmware. |
 | Low battery threshold | 22/255 | Approximately 8.6% on a linear scale. The actual warning point and rounding are unverified. |
 | Battery | 255/255, charging flag 0 | Only this level has been verified on hardware. |

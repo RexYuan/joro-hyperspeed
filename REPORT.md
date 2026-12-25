@@ -102,7 +102,7 @@ The tool checks response status, transaction, header, command and XOR checksum. 
 
 ## Standalone backlight tracking
 
-On the active 2.4 GHz Joro we recorded profile 1 brightness at 0/255. The owner tapped the keyboard backlight up key and reported that the keys lit. Two reads returned 12/255. After the owner tapped backlight down, the keys went dark and the receiver reported 0/255. The [standalone app](CONTROL.md) read the restored snapshot and a separate zero brightness sample. This validates the getter for these two levels. The utility sent no wireless brightness setter.
+On the active 2.4 GHz Joro we recorded profile 1 brightness at 0/255. The owner tapped the keyboard backlight up key and reported that the keys lit. Two reads returned 12/255. After the owner tapped backlight down, the keys went dark and the receiver reported 0/255. The [standalone app](MONITOR.md) read the restored snapshot and a separate zero brightness sample. This validates the getter for these two levels. The utility sent no wireless brightness setter.
 
 ## Release readiness
 

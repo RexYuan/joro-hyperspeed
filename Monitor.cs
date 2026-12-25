@@ -1,0 +1,163 @@
+using System;
+using System.Runtime.InteropServices;
+using System.IO;
+using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Markup;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+
+static class MonitorApp
+{
+    static Window win;
+    static T Get<T>(string name) where T:class { return (T)win.FindName(name); }
+    static Button Btn(string name) { return Get<Button>(name); }
+    static void Text(string name,string value) { Get<TextBlock>(name).Text=value; }
+    static readonly DispatcherTimer timer=new DispatcherTimer { Interval=TimeSpan.FromSeconds(1) };
+    static bool busy, closed, pending, paused;
+    static DateTime nextSnapshot, retryAfter;
+    static Protocol.Snapshot snapshot;
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct LastInput { public uint Size, Time; }
+    [DllImport("user32.dll")]
+    static extern bool GetLastInputInfo(ref LastInput value);
+    static bool Idle()
+    {
+        var input=new LastInput { Size=(uint)Marshal.SizeOf(typeof(LastInput)) };
+        return GetLastInputInfo(ref input) && unchecked((uint)Environment.TickCount-input.Time)>=60000;
+    }
+    static T Query<T>(Func<Func<byte[],byte[]>,T> read)
+    {
+        using(var gate=new Mutex(false,@"Local\JoroHyperSpeed00FD")){
+            if(!gate.WaitOne(0))throw new IOException("Another Joro operation is running. Refresh when it finishes.");
+            try { using(var receiver=new Receiver())return read(receiver.Exchange); }
+            finally { gate.ReleaseMutex(); }
+        }
+    }
+    static string Percent(int x) { return ((x*100+127)/255)+"%"; }
+    static void Light(int value)
+    {
+        Text("Brightness",value<0?"--":Percent(value));
+        Text("Raw",value<0?"Profile 1 unavailable":"Profile 1    /    "+value+" of 255    /    "+DateTime.Now.ToString("T"));
+        Get<Border>("Fill").RenderTransform=new ScaleTransform(Math.Max(0,value)/255.0,1);
+    }
+    static bool CanReadLight()
+    {
+        return snapshot!=null && (snapshot.Profile==1 || snapshot.Profile==-1);
+    }
+    static void Display(Protocol.Snapshot info)
+    {
+        snapshot=info;
+        Text("Power",info==null || info.BatteryPercent<0?"--":info.BatteryPercent+"%"+(info.Charging?" +":""));
+        Text("Rate",info==null?"--":info.OneK?"1,000 Hz":"Unknown");
+        Text("Idle",info==null || info.IdleSeconds<0?"--":info.IdleSeconds%60==0?info.IdleSeconds/60+" min":info.IdleSeconds+" s");
+        Get<TextBox>("Details").Text=info==null?"No current reading.":info.Details;
+        Light(CanReadLight()?info.Light:-1);
+        if(info!=null && !CanReadLight())Text("Raw","Only profile 1 brightness is available.");
+    }
+    static async void Update(bool force)
+    {
+        if(closed || !win.IsVisible || win.WindowState==WindowState.Minimized)return;
+        if(busy){pending|=force;return;}
+        if(!force && Idle()){
+            if(!paused)Text("State","Idle    /    Showing last readings. Updates resume with activity.");
+            paused=true;return;
+        }
+        var now=DateTime.UtcNow;
+        if(!force && !paused && now<retryAfter)return;
+        bool full=force || paused || snapshot==null || now>=nextSnapshot;
+        paused=false;
+        if(!full && !CanReadLight())return;
+        busy=true;
+        try {
+            if(full){
+                Btn("Refresh").IsEnabled=false;
+                if(snapshot==null)Text("State","Reading the Joro through 1532:00FD...");
+                var info=await Task.Run(()=>Query<Protocol.Snapshot>(Protocol.Dashboard));
+                if(closed)return;
+                Display(info);
+                nextSnapshot=DateTime.UtcNow.AddMinutes(1);
+                Text("State",(info.Details.StartsWith("Partial")?"Partial snapshot at ":"Snapshot at ")+
+                    DateTime.Now.ToString("T")+"    /    1532:00FD    /    Joro 02DA");
+            } else {
+                int value=await Task.Run(()=>Query<int>(Protocol.TrackLight));
+                if(!closed)Light(value);
+            }
+            retryAfter=DateTime.MinValue;
+        } catch(Exception e) {
+            if(!closed){
+                Display(null);
+                Text("State",e.GetBaseException().Message+" Retrying in 5 seconds.");
+                retryAfter=DateTime.UtcNow.AddSeconds(5);
+            }
+        } finally {
+            busy=false;
+            if(!closed){
+                Btn("Refresh").IsEnabled=true;
+                if(pending){pending=false;Update(true);}
+            }
+        }
+    }
+    static void Build()
+    {
+        using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("Monitor.xaml"))
+            win=(Window)XamlReader.Load(stream);
+        win.MaxHeight=SystemParameters.WorkArea.Height;
+        Btn("Refresh").Click+=delegate{Update(true);};
+        timer.Tick+=delegate{Update(false);};
+        win.StateChanged+=delegate{
+            if(win.WindowState==WindowState.Minimized)timer.Stop();
+            else if(win.IsVisible){timer.Start();Update(true);}
+        };
+        win.Closed+=delegate{closed=true;timer.Stop();};
+        Display(null);
+    }
+    static void Test(string output)
+    {
+        if(Percent(12)!="5%" || Percent(255)!="100%" || CanReadLight())throw new Exception("Initial state failed");
+        var sample=new Protocol.Snapshot { BatteryPercent=100, OneK=true, IdleSeconds=900, Light=12, Profile=1 };
+        Display(sample);
+        if(!CanReadLight() || Get<TextBlock>("Brightness").Text!="5%")throw new Exception("Preview failed");
+        Text("State","Offline sample    /    1532:00FD    /    Joro 02DA");
+        if(output!=null){
+            win.Show();win.UpdateLayout();
+            var image=new RenderTargetBitmap((int)win.ActualWidth,(int)win.ActualHeight,96,96,PixelFormats.Pbgra32);
+            image.Render(win);
+            var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(image));
+            using(var f=File.Create(output))png.Save(f);
+        }
+        Light(0);
+        if(Get<TextBlock>("Brightness").Text!="0%")throw new Exception("Brightness update failed");
+        sample.Profile=-1;sample.BatteryPercent=-1;Display(sample);
+        if(!CanReadLight() || Get<TextBlock>("Power").Text!="--")throw new Exception("Partial dashboard failed");
+        sample.Profile=2;Display(sample);
+        if(CanReadLight() || Get<TextBlock>("Brightness").Text!="--")throw new Exception("Profile guard");
+        Display(null);
+        if(CanReadLight())throw new Exception("Stale reading");
+        win.Close();Console.WriteLine("Dashboard offline checks passed.");
+    }
+    [STAThread] public static int Main(string[] args)
+    {
+        try {
+            Build();
+            if(args.Length>0 && args[0]=="test"){Test(args.Length>1?args[1]:null);return 0;}
+            if(args.Length>0 && args[0]=="check"){
+                var s=Query<Protocol.Snapshot>(Protocol.Dashboard);Display(s);
+                Console.WriteLine(s.Details);
+                Console.WriteLine("Second light sample: "+Query<int>(Protocol.TrackLight));
+                win.Close();return 0;
+            }
+            win.ContentRendered+=delegate { timer.Start(); Update(true); };
+            win.ShowDialog();return 0;
+        }catch(Exception e){
+            if(args.Length>0)Console.Error.WriteLine(e.GetBaseException().Message);
+            else MessageBox.Show(e.GetBaseException().Message,"Joro Monitor");
+            return 1;
+        }
+    }
+}
