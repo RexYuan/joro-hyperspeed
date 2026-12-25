@@ -58,6 +58,7 @@ static class MonitorApp
         Text("Saving","Power saving "+(on?"ON":off?"OFF":"—"));
         Get<TextBlock>("Saving").Foreground=on?Brushes.Gold:off?Brushes.Aquamarine:Brushes.LightGray;
         Light(CanReadLight()?info.Light:-1);
+        Text("Effect",CanReadLight() && info.Effect!=null?"Effect: "+info.Effect:"");
         if(info!=null && !CanReadLight())Text("Raw","Only profile 1 brightness is available.");
     }
     static void Display(Protocol.Snapshot info)
@@ -68,11 +69,23 @@ static class MonitorApp
         Get<TextBox>("Details").Text=info==null?"No current reading.":info.Details;
         Live(info);
     }
+    static void Link(string state,Brush color)
+    {
+        Text("Link","2.4 GHz    /    "+state);
+        Get<TextBlock>("Link").Foreground=color;
+    }
+    static void LinkError(Exception error)
+    {
+        Display(null);
+        Link(error is MissingReceiverException?"NO RECEIVER":
+            error is InactiveJoroException?"JORO DISCONNECTED":"STATUS UNKNOWN",Brushes.Salmon);
+    }
     static async void Update(bool force)
     {
         if(closed || !win.IsVisible || win.WindowState==WindowState.Minimized)return;
         if(busy){pending|=force;return;}
         if(!force && Idle()){
+            Link("CHECKS PAUSED",Brushes.LightGray);
             if(!paused)Text("State","Idle    /    Showing last readings. Updates resume with activity.");
             paused=true;return;
         }
@@ -96,10 +109,11 @@ static class MonitorApp
                 var live=await Task.Run(()=>Query<Protocol.Snapshot>(q=>Protocol.TrackLive(q,light)));
                 if(!closed)Live(live);
             }
+            if(!closed)Link("JORO CONNECTED",Brushes.Aquamarine);
             retryAfter=DateTime.MinValue;
         } catch(Exception e) {
             if(!closed){
-                Display(null);
+                LinkError(e.GetBaseException());
                 Text("State",e.GetBaseException().Message+" Retrying in 5 seconds.");
                 retryAfter=DateTime.UtcNow.AddSeconds(5);
             }
@@ -141,8 +155,9 @@ static class MonitorApp
         }
         Light(0);
         if(Get<TextBlock>("Brightness").Text!="0%")throw new Exception("Brightness update failed");
-        var live=new Protocol.Snapshot { Light=12 };
+        var live=new Protocol.Snapshot { Light=12, Effect="Spectrum cycling" };
         live.DecodePolling(new byte[]{1},new byte[]{0,0x20});Live(live);
+        if(Get<TextBlock>("Effect").Text!="Effect: Spectrum cycling")throw new Exception("Effect update failed");
         if(Get<TextBlock>("Rate").Text!="Reduced" || Get<TextBlock>("Saving").Text!="Power saving ON")throw new Exception("Power saving display failed");
         Live(sample);
         if(Get<TextBlock>("Saving").Text!="Power saving OFF")throw new Exception("Power saving restore failed");
@@ -152,8 +167,12 @@ static class MonitorApp
         if(!CanReadLight() || Get<TextBlock>("Power").Text!="--")throw new Exception("Partial dashboard failed");
         sample.Profile=2;Display(sample);
         if(CanReadLight() || Get<TextBlock>("Brightness").Text!="--")throw new Exception("Profile guard");
-        Display(null);
-        if(CanReadLight())throw new Exception("Stale reading");
+        LinkError(new InactiveJoroException());
+        if(CanReadLight() || !Get<TextBlock>("Link").Text.EndsWith("JORO DISCONNECTED"))throw new Exception("Stale reading");
+        LinkError(new MissingReceiverException());
+        if(!Get<TextBlock>("Link").Text.EndsWith("NO RECEIVER"))throw new Exception("Missing receiver label");
+        LinkError(new IOException());
+        if(!Get<TextBlock>("Link").Text.EndsWith("STATUS UNKNOWN"))throw new Exception("Ambiguous connection label");
         win.Close();Console.WriteLine("Dashboard offline checks passed.");
     }
     [STAThread] public static int Main(string[] args)

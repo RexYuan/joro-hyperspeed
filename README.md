@@ -10,7 +10,9 @@
 
 **What polling rate does the Joro report?** In normal operation, two HyperSpeed queries both indicated **1,000 Hz** without any manual polling adjustment. With **Fn + Esc** power saving on, Monitor automatically shows **Power saving ON** and **Reduced**. The backlight setting can stay above zero while the keys are dark. [Power-saving test](MONITOR.md#power-saving-test). The receiver and wired Joro also requested a 1 ms USB interval. Actual radio cadence, switch scanning and physical keypress latency remain unmeasured. [Timing tests](REPORT.md#input-timing)
 
-**Check settings without switching to Bluetooth.** With the keyboard awake on HyperSpeed and its cable detached, run `Joro.cmd info` in Command Prompt or `.\Joro.cmd info` in PowerShell. The 15-minute idle timer and zero brightness matched what the owner set in Synapse over Bluetooth. The command also checks battery, firmware and polling. [Reading the results](INFO.md)
+**Check settings without switching to Bluetooth.** With the keyboard awake on HyperSpeed and its cable detached, run `Joro.cmd info` in Command Prompt or `.\Joro.cmd info` in PowerShell. Changing the sleep timer from 15 minutes to 1 in Synapse over Bluetooth carried over to HyperSpeed. [Timed sleep test](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling).
+
+**Known limitation — HyperSpeed ignored the dim timer on our setup.** With dimming set to 1 minute and sleep set to 15 minutes, the keys stayed bright over the generic 1532:00FD receiver even with both Synapse and Monitor closed. Bluetooth dimmed with Synapse open or closed. [Test conditions and results](MONITOR.md#dimming-and-sleep-are-separate). The command also checks battery, firmware and polling. [Reading the results](INFO.md)
 
 **Check the receiver first.** The Joro can be missing from the Razer USB HyperSpeed Dongle Utility and the Synapse 4 pairing button can be disabled. Check Device Manager for `USB\VID_1532&PID_00FD` before trying this workaround. A different PID, including a mouse-specific receiver, is **untested**. Do not pick a substitute keyboard in the official utility.
 
@@ -61,7 +63,7 @@ With one paired `1532:00FD` receiver connected, unplug the keyboard cable and wa
 
 *Screenshot from the tested Joro. The backlight reading of 76/255 rounds to 30%. The values shown belong to this keyboard.*
 
-The power-saving badge, polling setting and brightness update automatically about once a second while monitoring is active. The other readings refresh every minute. **Refresh** requests a new snapshot. Minimize the app to pause automatic reads. On the tested PC, readings recovered automatically after receiver reconnection and keyboard wake. [Idle trials and limits](MONITOR.md#recovery-and-idle-behavior). [How to interpret the readings and troubleshoot](MONITOR.md)
+The [connection indicator](MONITOR.md#connection-indicator), power-saving badge, polling setting, [lighting effect](MONITOR.md#lighting-effects) and brightness update automatically about once a second while monitoring is active. The other readings refresh every minute. **Refresh** requests a new snapshot. Minimize the app to pause automatic reads. On the tested PC, readings recovered automatically after receiver reconnection and keyboard wake. [Idle trials and limits](MONITOR.md#recovery-and-idle-behavior). [How to interpret the readings and troubleshoot](MONITOR.md)
 
 ## Check the Joro battery over HyperSpeed
 
@@ -103,7 +105,7 @@ The investigation took 1 h 06 min 37 s elapsed, including 52 min 17 s with manua
 
 ## Verify or develop
 
-From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 55 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status.
+From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 62 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status.
 
 `Joro.cmd info` also reports [device mode and physical layout](INFO.md#device-mode-and-physical-layout). The tested Joro reported likely normal operation (`00`) and US English keys (`01`). The second layout byte (`00`) may indicate a black edition. These fields do not determine the Windows input language or Snap Tap status.
 

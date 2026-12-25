@@ -5,6 +5,15 @@ using System.Threading;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
+sealed class MissingReceiverException : IOException
+{
+    internal MissingReceiverException() : base("Expected exactly one generic 1532:00FD receiver. Found 0.") {}
+}
+sealed class InactiveJoroException : IOException
+{
+    internal InactiveJoroException() : base("Wake the Joro or switch to HyperSpeed with F1 + F3.") {}
+}
+
 // Windows HID. Keep one verified handle throughout, even if the USB topology changes.
 sealed class Receiver : IDisposable
 {
@@ -30,6 +39,7 @@ sealed class Receiver : IDisposable
         if (paths.Any(s => s.StartsWith(prefix+"02CD&", StringComparison.OrdinalIgnoreCase)))
             throw new IOException("Disconnect the Joro USB cable and try again.");
         var found = paths.Where(s => s.StartsWith(prefix+"00FD&MI_00#", StringComparison.OrdinalIgnoreCase)).ToArray();
+        if (found.Length == 0)throw new MissingReceiverException();
         if (found.Length != 1)
             throw new IOException("Expected exactly one generic 1532:00FD receiver. Found " + found.Length + ".");
         return found[0];
@@ -166,7 +176,21 @@ static class Protocol
             OneK = known && extended[1]==8;
             Reduced = known && extended[1]==0x20;
         }
-        internal string Details;
+        internal string Details, Effect;
+    }
+
+    static string ReadEffect(Func<byte[],byte[]> exchange)
+    {
+        byte[] data;
+        try { data=ReadInfo(exchange,0x0f,0x82,3,9,1,5); }
+        catch(InvalidDataException) { return "Unavailable"; }
+        switch(data[2]){
+            case 0:return "Off";
+            case 1:return "Static";
+            case 2:return "Breathing";
+            case 3:return "Spectrum cycling";
+            default:return "Unknown ("+data[2].ToString("X2")+")";
+        }
     }
 
     // Only dashboard getters use retries. Never resend a pairing transaction.
@@ -189,8 +213,10 @@ static class Protocol
 
     static void RequireActive(Func<byte[],byte[]> exchange)
     {
-        if(!Active(RetryRead(()=>Ask(exchange,Slots))))
-            throw new InvalidDataException("Wake the Joro on HyperSpeed, then refresh.");
+        var slots=RetryRead(()=>Ask(exchange,Slots));
+        if(Begins(slots,2,0,0,0xfd,0,2,0xda,0) || Empty(slots))
+            throw new InactiveJoroException();
+        if(!Active(slots))throw new InvalidDataException("Unexpected receiver slot data.");
     }
 
     internal static Snapshot TrackLive(Func<byte[],byte[]> exchange, bool includeLight)
@@ -202,6 +228,7 @@ static class Protocol
         if(includeLight){
             var light=OptionalRead(()=>ReadInfo(exchange,0x0f,0x84,3,3,1,5));
             if(light!=null)live.Light=light[2];
+            live.Effect=ReadEffect(exchange);
         }
         RequireActive(exchange);
         return live;
@@ -237,6 +264,7 @@ static class Protocol
         if(light!=null)s.Light=light[2];
         var profile=OptionalRead(()=>ReadInfo(exchange,5,0x84,1,1));
         if(profile!=null)s.Profile=profile[0];
+        if(s.Profile==1 || s.Profile==-1)s.Effect=ReadEffect(exchange);
         RequireActive(exchange);
         s.Details="Partial snapshot. Some queries failed validation. Only verified fields are displayed. "+
             "Refresh to retry all details. Active profile: "+(s.Profile<0?"unknown":s.Profile.ToString());
@@ -262,6 +290,7 @@ static class Protocol
         var game=ReadInfo(exchange,3,0x80,3,3,1,8);
         var mode=ReadInfo(exchange,0,0x84,2,1);
         var layout=ReadInfo(exchange,0,0x86,2,2);
+        snapshot.Effect=ReadEffect(exchange);
         if (!Active(Ask(exchange,Slots)))
             throw new InvalidDataException("Joro disconnected during query.");
         int seconds=idle[0]*256+idle[1];
@@ -280,6 +309,7 @@ static class Protocol
             "Low battery threshold: raw "+threshold[0]+"/255",
             "Profile query: "+BitConverter.ToString(profile)+" (tentative)",
             "Profile 1 backlight: "+light[2]+"/255",
+            "Profile 1 lighting effect: "+snapshot.Effect,
             "Profile 1 game LED flag: "+game[2],
             "Device mode: "+(mode[0]==0?"likely normal":mode[0]==3?"likely driver":"unknown")+
                 " (code "+BitConverter.ToString(mode)+")",

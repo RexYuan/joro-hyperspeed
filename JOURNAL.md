@@ -298,3 +298,28 @@ At 21:02:43 the owner started a second idle trial. The same device returned 01 /
 A stored active flag cannot establish whether the keyboard entered a lower-power radio state, slept earlier and reconnected, or stayed awake. The trial did not log key activity or the dashboard's actual polling history. No conclusion about the cost of monitoring or the relative runtime of the two modes follows from the flag.
 
 The owner confirmed both devices were untouched during the wait, typing worked and power saving was restored to OFF. The slot also read active at 21:33:01, but intervening queries (including the full snapshot at 21:22:16) preclude calling this an uninterrupted 30-minute test. At 21:37:14 a final snapshot showed 01 / 00 08, profile 01, brightness 00, battery FF with charging off and a 900-second timer. All 55 offline protocol checks and the offline dashboard suite passed.
+
+### One-minute timer and two-second receiver sampling
+
+After changing only the sleep timer in Synapse over Bluetooth, the owner reported success. At 21:39:28 on HyperSpeed, 07/83 returned 00 3C (60 seconds) instead of 03 84 (900 seconds). The slot went inactive by 21:40:34. That preliminary check lacked a precise start signal.
+
+We closed Monitor, kept dimming disabled, and used the keyboard lighting for an independent visual check. At 21:42:47 the profile 1 brightness was FF and the timer was 00 3C. The following runs sampled only the receiver slot (1F / 00 / BF) every two seconds in a shared mutex. We recorded slot state, not key events. Times below are local to the test PC.
+
+| Trial | Last inactive before wake | First active | Last active observed | First inactive after wake |
+| --- | --- | --- | --- | --- |
+| Normal, single Shift tap | 21:43:58 | 21:44:00 | 21:45:00 | 21:45:02 |
+| Shift then Fn + Esc | 21:46:17 | 21:46:19 | 21:48:21 | None during sampling |
+
+Normal mode produced 68 samples from 21:43:48 to 21:46:02. The owner saw the keys light and go dark. The sampled edges bound the active interval to roughly 60–64 seconds. In the 67-sample power-saving run, all samples from first active to the end remained active (122 seconds). At 21:48:26 the keyboard answered with 00 20 polling, 00 3C sleep timer and FF brightness. Fn + Esc also extinguishes the lights, so darkness cannot independently confirm sleep in the second run. The power-saving toggle followed wake and was not timestamped independently. Receiver queries could influence behavior. These are slot transitions, not electrical measurements.
+
+### Dim timer and dashboard status
+
+The owner set a one-minute dim timer in Synapse. On returning to HyperSpeed at 21:51:41, the receiver reported normal polling, a 900-second sleep timer (restored from 60) and profile 1 brightness FF. At 21:52:56 the slot was still active and brightness still FF. The owner observed that the keys stayed bright. Monitor was open and its live feature queries are a possible confounder. This is a single negative observation. We did not identify a verified dim-time query, and Monitor has no dependency on Synapse.
+
+The updated header separates a connected Joro, an inactive Joro or empty secondary slot, a missing receiver, an unknown state and paused checks. Automatic recovery and error handling still use the same mutex and slot validation.
+
+The owner observed physical dimming on Bluetooth and no dimming over HyperSpeed. Exiting Synapse normally and repeating Bluetooth still produced dimming. A process check at 21:58:42 found Monitor running and no RazerAppEngine. For the final HyperSpeed control the owner closed both apps, switched back and left the keyboard and mouse untouched for 75 seconds. A process check at 22:01:28 found neither process. The owner reported that the keys remained bright. No diagnostic receiver queries were made during the final control. This eliminates Monitor as a necessary cause of the difference. We cannot attribute the difference to any specific firmware component or conclude the setting is absent from the device.
+
+### Lighting effects with Synapse closed
+
+The owner started with solid green, selected spectrum cycling, then breathing, then Off. Two validated 0F/82 replies per effect showed 01 05 XX 00 00 01 00 FF 00 with XX equal to 01, 03, 02 and 00 respectively. The last three bytes stayed green, and 0F/84 stayed at FF throughout, including with dark keys. The separate 0F/80 value 05 19 03 06 16 did not track the effect. Monitor and the CLI now use only the [verified effect query](INFO.md#lighting-effect-readout). The live dashboard check returned Off at 255/255, and 62 offline checks passed.

@@ -7,7 +7,7 @@ With one generic `1532:00FD` connected, wake the paired keyboard on 2.4 GHz and 
 | Field | Reading | Interpretation |
 |---|---|---|
 | Polling setting | 1,000 Hz | Two distinct getters agree in normal mode. See the [power-saving exception](MONITOR.md#power-saving-test). The [USB interval](REPORT.md#input-timing) is also 1 ms. Neither measures RF traffic or end-to-end latency. |
-| Idle timer | 900 seconds | Matches the owner's Synapse setting of 15 minutes over Bluetooth. Actual sleep timing was not measured. |
+| Idle timer | 900 seconds | Changing the Bluetooth Synapse timer from 15 minutes to 1 changed the HyperSpeed reply from 03 84 to 00 3C. [Timed slot checks](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling) were consistent with one minute in normal mode. |
 | Profile 1 brightness | 0 → 12 → 0 | Initially matched the owner's Bluetooth setting. The [dashboard test](MONITOR.md) confirmed a change and return using physical backlight keys. |
 | Firmware | 1.03 | The two bytes agree with the major and minor version of [Razer's Joro 1.03.00_r1 updater](https://mysupport.razer.com/app/answers/detail/a_id/19909/). They do not identify the full build or receiver firmware. |
 | Low battery threshold | 22/255 | Approximately 8.6% on a linear scale. The actual warning point and rounding are unverified. |
@@ -42,6 +42,7 @@ Use [Receiver.cs](Receiver.cs) and the [91-byte frame layout](PROTOCOL.md#featur
 | Idle seconds, big endian | 07 / 83 | 00 00 | 03 84 |
 | Low battery threshold | 07 / 81 | 00 | 16 |
 | Profile | 05 / 84 | 00 | 01 |
+| Profile 1 effect | 0F / 82 | 01 05 00 | 01 05 01 00 00 01 00 FF 00 (static) |
 | Backlight | 0F / 84 | 01 05 00 | 01 05 00 |
 | Game LED | 03 / 80 | 01 08 00 | 01 08 00 |
 | Device mode | 00 / 84 | 00 00 | 00 |
@@ -56,3 +57,9 @@ The command first requires [a successful battery read](PROTOCOL.md#battery-queri
 - OpenRazer documents the [firmware getter](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L60-L63), [polling encodings](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L998-L1053) and [idle and threshold fields](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L1227-L1273).
 - Its keyboard driver provides context for [layout](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L485-L503), [profile](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L665-L695), [game LED](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L1000-L1095) and [brightness](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L4166-L4186). The generic receiver route and payloads above come from our hardware tests.
 - Run `Joro.cmd test` for synthetic checks including command order, mismatched rate codes, response lengths, selectors, checksums and disconnects. No other receiver PID is verified.
+
+## Lighting effect readout
+
+On this Joro, send a getter via transaction 9F, class 0F, command 82 with three argument bytes 01 05 00. Expect nine returned bytes and matching selectors 01 05. Decode argument index 2 using the [observed effect table](MONITOR.md#lighting-effects). Validate the active Joro slot before and after, checksum, transaction, status, class, command, reply length and selectors. Preserve unknown codes. A failed effect response must not invalidate an otherwise valid brightness read.
+
+The [uchroma protocol reference](https://hyperb1iss.github.io/uchroma/reference/razer-protocol-reference.html) identified the candidate matrix getter. Hardware observations established this request length and mapping. Standard 03/82, 03/81 and 03/80 with selectors 01 05 returned status 05. Extended 0F/80 returned the same five bytes for all four modes. Only 0F/82 is used for effect detection. No setter was used.

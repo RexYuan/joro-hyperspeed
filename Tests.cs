@@ -75,7 +75,8 @@ static class Tests
             Reply("00 02 9F 00 00 00 03 0F 84 01 05 00"),
             Reply("00 02 9F 00 00 00 03 03 80 01 08 00"),
             Reply("00 02 9F 00 00 00 01 00 84 00"),
-            Reply("00 02 9F 00 00 00 02 00 86 01 00"),active
+            Reply("00 02 9F 00 00 00 02 00 86 01 00"),
+            Reply("00 02 9F 00 00 00 09 0F 82 01 05 01 00 00 01 00 FF 00"),active
         };
         int i=0;
         string result;
@@ -83,10 +84,10 @@ static class Tests
             result=Protocol.Info(q=>{
                 int index=i++;
                 var r=frames[index];
-                int length=index==6?1:index==12?2:r[6];
+                int length=index==6?1:index==12?2:index==14?3:r[6];
                 if(q[2]!=r[2] || q[6]!=length || q[7]!=r[7] || q[8]!=r[8] ||
-                   q[89]!=Protocol.Checksum(q) || q[9]!=(index==10||index==11?1:0) ||
-                   q[10]!=(index==10?5:index==11?8:0) || q.Skip(11).Take(78).Any(x=>x!=0))
+                   q[89]!=Protocol.Checksum(q) || q[9]!=(index==10||index==11||index==14?1:0) ||
+                   q[10]!=(index==10||index==14?5:index==11?8:0) || q.Skip(11).Take(78).Any(x=>x!=0))
                     throw new Exception("Unexpected info query at "+index);
                 if(index!=change)return r;
                 if(replacement!=null)return Reply(replacement);
@@ -131,6 +132,7 @@ static class Tests
                 return reply;
             }).ToString();
         } catch(InvalidDataException e) { result=e.Message; }
+        catch(InactiveJoroException e) { result=e.Message; }
         Check(index==frames.Length && result.StartsWith(expected),name);
     }
     static void Main()
@@ -190,17 +192,25 @@ static class Tests
         InfoTest("poll reply length","Invalid info",6,"00 02 9F 00 00 00 01 00 C0 00 08");
         InfoTest("wrong LED","Invalid info",10,"00 02 9F 00 00 00 03 0F 84 01 08 00");
         InfoTest("info checksum","Invalid info",7,null);
-        InfoTest("info disconnected","disconnected",14,"00 02 1F 00 00 00 31 00 BF 02 00 00 FD 00 02 DA");
+        InfoTest("info disconnected","disconnected",15,"00 02 1F 00 00 00 31 00 BF 02 00 00 FD 00 02 DA");
+        InfoTest("static effect","effect: Static",-1,null);
+        InfoTest("off effect","effect: Off",14,"00 02 9F 00 00 00 09 0F 82 01 05 00 00 00 01 00 FF 00");
+        InfoTest("breathing effect","effect: Breathing",14,"00 02 9F 00 00 00 09 0F 82 01 05 02 00 00 01 00 FF 00");
+        InfoTest("wrong effect selector","effect: Unavailable",14,"00 02 9F 00 00 00 09 0F 82 01 08 01 00 00 01 00 FF 00");
+        InfoTest("effect checksum","effect: Unavailable",14,null);
+        InfoTest("unknown effect","effect: Unknown",14,"00 02 9F 00 00 00 09 0F 82 01 05 EF 00 00 01 00 FF 00");
 
         var lit=Reply("00 02 9F 00 00 00 03 0F 84 01 05 0C");
         var legacy=Reply("00 02 9F 00 00 00 01 00 85 01");
         var saving=Reply("00 02 9F 00 00 00 02 00 C0 00 20");
         var normal=Reply("00 02 9F 00 00 00 02 00 C0 00 08");
-        var frames=new Queue<byte[]>(new[]{active,legacy,saving,lit,active,
-            active,legacy,normal,active,active,legacy,lit,lit,lit,lit,active});
+        var cycle=Reply("00 02 9F 00 00 00 09 0F 82 01 05 03 00 00 01 00 FF 00");
+        var frames=new Queue<byte[]>(new[]{active,legacy,saving,lit,cycle,active,
+            active,legacy,normal,active,active,legacy,lit,lit,lit,lit,cycle,active});
         Func<byte[],byte[]> next=q=>frames.Dequeue();
         var live=Protocol.TrackLive(next,true);
         Check(live.Reduced && live.Light==12,"live power saving and light");
+        Check(live.Effect=="Spectrum cycling","live cycling effect");
         live=Protocol.TrackLive(next,false);
         Check(live.OneK && !live.Reduced && live.Light==-1,"live restore without profile 1");
         live=Protocol.TrackLive(next,true);

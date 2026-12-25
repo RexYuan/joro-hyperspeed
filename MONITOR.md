@@ -12,6 +12,16 @@ For monitoring, leave `Joro.cmd` alone. Running it without arguments starts the 
 
 ![Owner screenshot of Joro Monitor showing the connected Joro with a 30% backlight](monitor-preview.png)
 
+## Connection indicator
+
+The header above the title shows the last validated 2.4 GHz connection. The original screenshot predates this indicator.
+
+- **JORO CONNECTED** means the receiver reports the Joro active.
+- **JORO DISCONNECTED** means the receiver is present but its secondary slot is empty or the remembered Joro is inactive. Bluetooth, sleep and power-off can look the same.
+- **NO RECEIVER** means Windows found no matching receiver interface.
+- **STATUS UNKNOWN** covers ambiguous devices, a connected cable, busy tools or failed communication. The explanation appears below the title.
+- **CHECKS PAUSED** means idle monitoring stopped. Resume PC activity to check again. Minimized windows also pause and refresh on restore.
+
 ## Read the display
 
 | Field | Meaning on the keyboard pictured |
@@ -19,7 +29,7 @@ For monitoring, leave `Joro.cmd` alone. Running it without arguments starts the 
 | Receiver and Joro IDs | `1532:00FD` identifies the USB receiver. `02DA` identifies the wireless Joro in its second slot. |
 | Battery estimate | 100% represents a raw 255/255. The [battery test](BATTERY.md) has yet to verify a lower charge level. |
 | Polling setting | 1,000 Hz in normal operation. Reduced matches the observed power-saving pattern. The badge beside Refresh switches automatically between **Power saving ON** and **Power saving OFF**. A dash means the mode is unknown. The badge is inferred from polling codes. Actual radio cadence and keypress latency remain [unmeasured](REPORT.md#input-timing). |
-| Sleep timer | 15 minutes is the keyboard's idle setting. The monitor has its own one-minute pause. |
+| Sleep timer | 15 minutes is the keyboard's idle setting. The monitor has its own one-minute pause. A change to 1 minute in Synapse over Bluetooth carried over to HyperSpeed. [One-minute experiment](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling). |
 | Backlight setting | Profile 1 reports 76/255, rounded to 30%. The bar is a meter, with its own timestamp. Effects and idle dimming can affect the visible light. |
 | Snapshot details | Expand this section for [firmware, mode, layout and raw values](INFO.md). These belong to the last full snapshot, so the polling and brightness details can lag behind the live readings. |
 
@@ -27,7 +37,7 @@ For monitoring, leave `Joro.cmd` alone. Running it without arguments starts the 
 
 ## Updates and troubleshooting
 
-The power-saving badge, polling setting and brightness update about once per second. Other fields refresh about once a minute. **Refresh** requests a full snapshot immediately. Automatic reads pause while minimized or after one minute without PC input. Restore the window or resume activity to continue. Close the window to stop monitoring.
+The power-saving badge, polling setting, lighting effect and brightness update about once per second. Other fields refresh about once a minute. **Refresh** requests a full snapshot immediately. Automatic reads pause while minimized or after one minute without PC input. Restore the window or resume activity to continue. Close the window to stop monitoring.
 
 | Symptom | What to check |
 |---|---|
@@ -48,6 +58,32 @@ With power saving off, Monitor visible and the PC untouched, the 15-minute timer
 With power saving on, the receiver still reported the slot active at 16 and 17 minutes. This single difference does not establish whether the keyboard slept or how much power it used. [Battery observations](BATTERY.md#two-short-idle-trials).
 
 The owner also tried Fn + right Alt. The key looked white with lighting and dark without it. The profile response stayed at 01. The test did not establish a second profile or validate switching. No profiles were overwritten.
+
+## Lighting effects
+
+Monitor and `Joro.cmd info` read the configured profile 1 effect directly from the receiver with Synapse closed. The live label updates beside the brightness percentage. The original screenshot predates this label. The keyboard shortcuts change the effect. Monitor stays read-only.
+
+| Shortcut | Effect | Reply byte |
+| --- | --- | --- |
+| Fn + Ctrl + 1 | Off | 00 |
+| Fn + Ctrl + 2 | Static | 01 |
+| Fn + Ctrl + 3 | Breathing | 02 |
+| Fn + Ctrl + 4 | Spectrum cycling | 03 |
+
+**Off at 100% is valid.** Off disables the effect while the stored brightness remains at 255/255. The static green RGB bytes also persisted during cycling. The app does not claim to know which color is visible at a particular instant. An unavailable or unfamiliar effect is never treated as Off. See the [receiver query](INFO.md#lighting-effect-readout).
+
+## Dimming and sleep are separate
+
+The sleep timer comes from the receiver. The brightness meter shows the configured profile 1 level. Neither reading tells us the dim timer, whether dimming is disabled, or how bright the keys look right now. Monitor has no verified receiver query for dim timing. It does not read Synapse settings or require Synapse to run.
+
+**Our generic HyperSpeed setup ignored the one-minute dim setting.** With sleep at 15 minutes, dimming at 1 minute, power saving off and the keys initially bright, the owner observed the following after about 75 seconds of inactivity.
+
+| Connection | Synapse open | Synapse exited |
+| --- | --- | --- |
+| Bluetooth | Dimmed | Dimmed |
+| HyperSpeed via generic 00FD | Stayed bright with Monitor running | Stayed bright with Monitor closed |
+
+This comparison applies to one keyboard and this receiver route. It does not establish where the dim timer is stored or how other receivers behave. The [Joro manual](https://dl.razerzone.com/master-guides/RazerSynapse4/JORO-00000717-en.pdf#page=23) describes the two settings separately.
 
 ## Power saving test
 

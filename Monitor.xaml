@@ -41,7 +41,7 @@
      <TextBlock Name="Saving" FontWeight="SemiBold" Text="Power saving —"/>
     </Border>
     <StackPanel>
-     <TextBlock Foreground="#70E5BC" FontSize="12" FontWeight="Bold" Text="HYPERSPEED    /    2.4 GHz"/>
+     <TextBlock Name="Link" Foreground="#70E5BC" FontSize="13" FontWeight="Bold" Text="2.4 GHz    /    CHECKING"/>
      <TextBlock FontWeight="SemiBold" FontSize="30" Text="Joro Monitor"/>
     </StackPanel>
    </DockPanel>
@@ -61,6 +61,7 @@
     <StackPanel>
      <DockPanel>
       <TextBlock Name="Brightness" DockPanel.Dock="Right" FontSize="20" FontWeight="SemiBold" Foreground="#70E5BC" Text="--"/>
+      <TextBlock Name="Effect" DockPanel.Dock="Right" FontSize="15" Foreground="#B1C4C6" Margin="0,0,16,0" VerticalAlignment="Center" Text=""/>
       <TextBlock Text="Backlight setting" FontSize="19" FontWeight="SemiBold"/>
      </DockPanel>
      <TextBlock Name="Raw" Style="{StaticResource Small}" Margin="0,4,0,10" Text="Profile 1"/>
