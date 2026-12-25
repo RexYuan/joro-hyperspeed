@@ -34,6 +34,8 @@ The utility waits 80 ms between SetFeature and GetFeature. Even status queries s
 
 ## Battery queries
 
+See [BATTERY.md](BATTERY.md) for the CLI, validation plan and tray application guidance. The `battery_queries.class_hex` field in [protocol.json](protocol.json) overrides the pairing class for the two battery requests only.
+
 With the secondary Joro active, transaction `9F` returned status `02` and valid checksums for both class `07` queries below. Transaction `1F` returned status `04` for both, so the public battery command uses only `9F` for these queries. It checks the active Joro slot before and after reading. No enrollment, setting or firmware commands are involved.
 
 | Query | Command | Request payload | Observed reply payload |

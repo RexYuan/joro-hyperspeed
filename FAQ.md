@@ -20,6 +20,10 @@ The owner reproduced this after successful direct pairing on the generic 1532:00
 
 For access to the Joro in Synapse 4, enable host Bluetooth and briefly tap the existing F1, F2 or F3 slot for that computer. To return to HyperSpeed, briefly press F1 and F3 together. Whether settings changed over Bluetooth carry over to 2.4 GHz was not tested. We do not know which Synapse rule or receiver behavior causes the visibility difference.
 
+## Can I see the Joro battery without Synapse on 2.4 GHz?
+
+Yes, on the tested generic `1532:00FD`. Run `Joro.cmd battery` for a single estimate or double-click [Battery.cmd](Battery.cmd). The receiver returned 255/255 and a zero charging flag. We still need a lower reading to verify that the level updates. [Battery guide](BATTERY.md)
+
 ## Why is Joro missing from the USB HyperSpeed Dongle Utility? Why is Synapse pairing greyed out?
 
 The inspected replacement utility v1.00.16_r1 had 31 model-specific profiles and no Joro entry. Selecting a different product can start a firmware workflow. The exact Synapse 4 enablement rule remains unknown. On the tested 00FD, the receiver accepted direct enrollment despite those UI limitations. [Investigation journal](JOURNAL.md)

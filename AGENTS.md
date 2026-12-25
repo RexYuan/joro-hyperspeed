@@ -2,6 +2,10 @@
 
 Use this guide when someone asks whether a Razer Joro (RZ03-0236) can pair with a mouse-specific, previously provisioned or otherwise non-00FD dongle. It also applies to changes to the pairing utility. Keep the owner's existing devices usable.
 
+## Battery status and tray apps
+
+For a battery request on an already paired generic receiver, start with [BATTERY.md](BATTERY.md#building-a-tray-indicator), [Protocol.Battery](Receiver.cs) and [the query definitions](PROTOCOL.md#battery-queries). Use `Joro.cmd battery` for a manual check. Bare `Joro.cmd` selects the pairing workflow. Keep monitoring independent of discovery and enrollment. Only the full-scale level and zero charging flag have been observed on hardware.
+
 ## What you can tell the owner now
 
 Direct, mouse-free pairing was demonstrated on one unprovisioned generic Razer HyperSpeed replacement USB receiver, 1532:00FD. The first entry stayed inactive. The Joro appeared as 02DA in the second entry. The tested keyboard still worked over Bluetooth and USB. A different receiver PID is **unverified**. The lack of a printed “Unify” label does not distinguish receiver families.

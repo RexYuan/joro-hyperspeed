@@ -24,6 +24,10 @@ Windows reported the USB product description **Razer Unify Dongle**. The [front]
 | Synapse 4 visibility | After pairing, the owner observed absent on 2.4 GHz → visible on Bluetooth → absent again on 2.4 GHz. Keyboard input and Synapse recognition are separate outcomes. The cause and settings persistence were not tested. |
 | Mac | Owner reported that the already-paired receiver also worked on a Mac. No Mac-side pairing test or independent OS instrumentation. |
 
+## Battery readout
+
+With the Joro active in slot two and the first slot inactive, repeated HyperSpeed queries returned level `FF` and charging flag `00`. The utility displays this as **100%, not charging**. Windows also had a stored 100% value for the Joro. Its freshness was unknown. These observations verify a response at one level. Discharge tracking, charging transitions and idle power consumption remain untested. See the [battery investigation and validation plan](BATTERY.md).
+
 ## Input timing
 
 With the paired Joro active, the Windows hub reported full speed on `1532:00FD` and five interrupt IN endpoints (`0x81` through `0x85`). Each had a 64-byte maximum packet and `bInterval=1`. For example, endpoint 0x81 returned `07 05 81 03 40 00 01`. At full speed that specifies one USB frame, **1 ms (1,000 Hz)**, per polling opportunity. No Synapse setting was applied for this test. We did not uninstall Synapse or capture bus traffic. See [Microsoft's endpoint interval table](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_endpoint_descriptor).
