@@ -89,7 +89,7 @@ Joro battery estimate: 100% (raw 255/255), not charging.
 
 **Experimental.** So far we've seen only the full-scale reading on one pair. We haven't verified whether it changes as the battery drains. If the command reports no active Joro, check that typing works over HyperSpeed, then retry. You don't need to re-pair.
 
-[Troubleshooting and validation](BATTERY.md) · [Notes for tray app developers and AI agents](BATTERY.md#building-a-tray-indicator)
+[Pending Bluetooth comparison and recording sheet](BATTERY.md#current-bluetooth-first-comparison) · [Troubleshooting](BATTERY.md) · [Notes for tray app developers and AI agents](BATTERY.md#building-a-tray-indicator)
 
 ## Troubleshooting
 

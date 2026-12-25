@@ -36,6 +36,8 @@ Review the [manifest comparison](SYNAPSE.md#where-discovery-fails) before sugges
 
 ## Battery status and tray apps
 
+The [Bluetooth-first discharge comparison](BATTERY.md#current-bluetooth-first-comparison) is pending. Keep Bluetooth active until the owner records a fresh lower percentage. Do not initiate pairing, change settings or assume the 90% target was reached. After the owner switches back, use `Joro.cmd battery` and record timestamps, source, raw level and charging flag. Preserve failures as missing readings. Monitor and the CLI use the same receiver data. Never promote a simulated fixture, an old Windows value or the proposed test target to a hardware result.
+
 For a manual snapshot of firmware, polling, idle time and other fields, use `Joro.cmd info` and read [INFO.md](INFO.md). Keep the shorter battery query for battery-only use. Preserve the two command-specific reply lengths and the stricter pairing checks.
 
 For a battery request on an already paired generic receiver, start with [BATTERY.md](BATTERY.md#building-a-tray-indicator), [Protocol.Battery](Receiver.cs) and [the query definitions](PROTOCOL.md#battery-queries). Use `Joro.cmd battery` for a manual check. Bare `Joro.cmd` selects the pairing workflow. Keep monitoring independent of discovery and enrollment. Only the full-scale level and zero charging flag have been observed on hardware.

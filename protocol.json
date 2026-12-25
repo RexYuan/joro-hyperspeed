@@ -75,6 +75,14 @@
     }
   ],
   "battery_queries": {
+    "hardware_validation": {
+      "observed_raw_levels_decimal": [255],
+      "observed_charging_flags_decimal": [0],
+      "below_full_verified": false,
+      "charging_transition_verified": false,
+      "bluetooth_comparison": "pending",
+      "plan": "BATTERY.md#current-bluetooth-first-comparison"
+    },
     "requires_active_secondary": "02DA",
     "transaction_hex": "9F",
     "class_hex": "07",

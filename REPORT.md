@@ -39,6 +39,8 @@ The [two profile trials](JOURNAL.md#blue-cyan-and-wraparound-on-hyperspeed) iden
 
 ## Sleep and lighting
 
+**Automatic sleep remains unresolved.** Wired Synapse showed the switch off while retaining the one-minute selection. HyperSpeed still reported 60 seconds. An initial inactive slot lacked a precise last-input time. A repeat showed an active slot about 70 seconds after wake before USB reconnection interrupted sampling. We cannot conclude that sleep is mandatory or that the switch works over this receiver. See the [trial record](JOURNAL.md#wireless-power-saving-disabled-in-synapse).
+
 The [profile comparison](MONITOR.md#profile-lighting-and-sleep) found that sleep behaved as a shared setting. Red and green both read 60 seconds after a single wired Synapse change. Their lighting differed. Monitor verified red at 102/255 with effect Off and green at 12/255 with Static.
 
 The sleep setting changed from 900 to 60 seconds over HyperSpeed after the owner changed it in Synapse over Bluetooth. With Monitor closed, normal mode showed a roughly 60–64 second active interval. In power saving the receiver still indicated active 122 seconds after the first active sample. See the [slot sampling record](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling). Returning sleep to 15 minutes restored 900 seconds. The [separate dim timer](MONITOR.md#dimming-and-sleep-are-separate) produced visible dimming on Bluetooth with Synapse open and closed. We observed no dimming over the generic receiver at the same timeout, even with Monitor and Synapse closed.

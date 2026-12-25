@@ -42,6 +42,25 @@ For a runtime comparison, first establish that the raw level changes below full.
 
 ## How to validate a changing level
 
+### Current Bluetooth-first comparison
+
+**Pending.** The only hardware baseline so far is 255/255 with charging off. The owner plans to use Bluetooth with the cable out and lighting on. If already on Bluetooth, stay there until you have a fresh reading. There is no need to interrupt the discharge for another full-scale sample.
+
+1. Use the keyboard on battery. For this trial the suggested settings are static lighting at 100%, dimming off, automatic sleep off and Fn + Esc power saving off. Record the actual settings and any idle periods. The [sleep interval](MONITOR.md#automatic-sleep-switch) alone cannot tell you whether the switch is enabled.
+2. Around 90% or lower, record the time, displayed percentage and source (Windows or Synapse) while typing works on Bluetooth. This target gives some separation from full charge. Any confirmed lower reading is useful. Mark uncertain freshness instead of assuming a cached value is current.
+3. Leave the cable out. Briefly tap F1 + F3 together, verify HyperSpeed typing and run `Joro.cmd battery` from Command Prompt. Record the time, raw level, percentage and charging flag. Open Monitor, click Refresh and record the displayed estimate. Avoid running two queries simultaneously.
+4. Repeat at a second lower level. If the receiver stays at 255, recheck after a short delay and confirm Bluetooth has updated. After the comparison, restore the lighting and power preferences you normally use.
+
+| Time with zone | Connection and source | Raw /255 | Percent | Charging flag | Notes |
+|---|---|---|---|---|---|
+| | Bluetooth, Windows or Synapse | n/a | | n/a | Freshness and settings |
+| | HyperSpeed, CLI | | | | Time since switch |
+| | HyperSpeed, Monitor | n/a | | | Time since refresh |
+
+A valid raw value below 255 shows the receiver can return a lower level. A downward trend across samples is stronger evidence of discharge tracking. A single mismatch cannot establish caching. Monitor and the CLI share a data source, so agreement between them checks display consistency only. Bluetooth is a separate reporting path, not a calibrated measurement. This test cannot establish battery life in hours.
+
+### Optional follow-up starting on HyperSpeed
+
 1. Run the command while typing works over HyperSpeed. Record time, raw level, percentage and flag.
 2. After ordinary unplugged use, repeat when the battery is likely below full. Briefly tap an existing Bluetooth slot, wait for reconnection and check a fresh percentage in Windows or Synapse.
 3. Briefly press F1 and F3 together, verify typing and repeat the HyperSpeed query. Compare the two HyperSpeed readings with the intervening Bluetooth value. Record rounding differences and any update delay.

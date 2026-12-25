@@ -21,7 +21,8 @@ This is a results index for one Joro and one generic replacement receiver on Win
 | Can we identify all five profiles? | The owner observed five colors. The receiver returned 01 through 05, including the wrap from cyan to white. | [Profile mapping](MONITOR.md#onboard-profiles) |
 | Is the radio running at 1,000 Hz? | Two normal-mode setting reads indicated 1,000 Hz. Power saving changed only the extended code. USB intervals and Windows event gaps do not measure RF cadence or physical latency. | [Timing results](REPORT.md#input-timing) |
 | Does sleep work with Monitor open? | With the PC idle, the normal-mode slot became inactive and recovered on wake. Power saving left it active at the comparison check. Monitor pauses when idle. Continuous polling and current draw remain untested. | [Idle trials](BATTERY.md#two-short-idle-trials) |
-| Does the gauge track discharge? | Only 255/255 with charging off was seen on hardware. Lower levels and charging changes need validation. | [Battery plan](BATTERY.md#how-to-validate-a-changing-level) |
+| Does disabling automatic sleep work? | The interval still read 60 seconds. One inactive sample and an interrupted repeat do not settle the question. | [Switch test](MONITOR.md#automatic-sleep-switch) |
+| Does the gauge track discharge? | Only 255/255 with charging off was seen on hardware. The Bluetooth-first comparison is pending. | [Battery plan](BATTERY.md#current-bluetooth-first-comparison) |
 
 ## Recheck a release without hardware
 
