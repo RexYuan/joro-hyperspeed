@@ -82,6 +82,24 @@
     "level": {"command_hex": "80", "observed_payload_hex": "00 FF"},
     "charging": {"command_hex": "84", "observed_payload_hex": "00 00"}
   },
+  "synapse_restart_observations": {
+    "source": "SYNAPSE.md",
+    "razer_app_engine": "4.0.896",
+    "sample_order": ["open", "exited", "reopened"],
+    "query": {"class_hex": "00", "command_hex": "84", "request_hex": "00 00", "reply_length_bytes": 1},
+    "wired": {
+      "usb_id": "1532:02CD", "interface": "MI_03", "transaction_hex": "1F",
+      "mode_hex": ["03", "00", "03"], "visible_when_reopened": true
+    },
+    "hyperspeed": {
+      "usb_id": "1532:00FD", "interface": "MI_00", "transaction_hex": "9F",
+      "primary_active": false, "active_secondary_hex": "02DA",
+      "mode_hex": ["00", "00", "00"], "visible_when_reopened": false
+    },
+    "bluetooth": {"visible_in_separate_test": true, "mode_measured": false},
+    "forced_mode_tested": false,
+    "cause_of_missing_tile": "unknown"
+  },
   "request_padding": "zero",
   "expired_scan_example_hex": "02 01 02 DA 01",
   "other_receivers": "unverified",

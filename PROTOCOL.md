@@ -34,6 +34,8 @@ The utility waits 80 ms between SetFeature and GetFeature. Even status queries s
 
 ## Additional information queries
 
+For the wired and wireless mode getter comparison, see [SYNAPSE.md](SYNAPSE.md#diagnostic-details) and `synapse_restart_observations` in [protocol.json](protocol.json). The wired and receiver paths have different interface and transaction IDs.
+
 [INFO.md](INFO.md#query-reference) lists the additional classes, payloads, selectors and expected reply lengths for `Joro.cmd info`. The class and length conventions below for pairing are specific to that workflow.
 
 ## Battery queries

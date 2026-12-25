@@ -2,6 +2,15 @@
 
 Use this guide when someone asks whether a Razer Joro (RZ03-0236) can pair with a mouse-specific, previously provisioned or otherwise non-00FD dongle. It also applies to changes to the pairing utility. Keep the owner's existing devices usable.
 
+## Synapse 4 cannot see a working Joro
+
+Start with the [controlled restart test](SYNAPSE.md) and [machine-readable observations](protocol.json). Treat typing, dashboard visibility, Windows driver binding and device mode as separate observations.
+
+- Wired USB `02CD` was visible at `03`, changed to `00` on normal Synapse exit and returned to `03` on relaunch. The Windows driver entries remained present.
+- Generic `00FD` with active secondary `02DA` stayed at `00` and typed normally. Synapse omitted it both before and after the restart. Bluetooth visibility was confirmed separately. Bluetooth mode was never measured.
+- Use `Joro.cmd info` for HyperSpeed. For wired research with the receiver removed, see [WiredMode.cmd](WiredMode.cmd) and its [validation limits](SYNAPSE.md#diagnostic-details). Both paths use active getter requests. Discard failed or mismatched replies, including during startup.
+- The experiment cannot isolate receiver identity from the inactive primary slot. Do not infer a mode fix, a lost pairing or a required driver installation from the missing tile. Preserve the pair. A useful next comparison is an already-paired supported receiver with a known primary awake and asleep.
+
 ## Battery status and tray apps
 
 For a manual snapshot of firmware, polling, idle time and other fields, use `Joro.cmd info` and read [INFO.md](INFO.md). Keep the shorter battery query for battery-only use. Preserve the two command-specific reply lengths and the stricter pairing checks.

@@ -20,6 +20,10 @@ The owner reproduced this after successful direct pairing on the generic 1532:00
 
 For access to the Joro in Synapse 4, enable host Bluetooth and briefly tap the existing F1, F2 or F3 slot for that computer. To return to HyperSpeed, briefly press F1 and F3 together. We do not know which Synapse rule or receiver behavior causes the visibility difference.
 
+## Would forcing driver mode make the Joro appear?
+
+We have no evidence it would. A wired Joro starting in normal mode became visible when Synapse launched and reached driver mode. The generic receiver stayed in normal mode throughout the same startup test. We did not force either mode. For Synapse access, wired USB also worked. [Results and diagnostic steps](SYNAPSE.md)
+
 ## Do settings from Bluetooth carry over to HyperSpeed?
 
 Two values matched on this Joro. [Joro.cmd info](INFO.md) reported a 900-second idle timer and zero brightness, exactly what the owner had configured over Bluetooth. We did not vary either setting or time actual sleep. The game LED flag cannot establish Snap Tap status.

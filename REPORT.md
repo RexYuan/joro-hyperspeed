@@ -24,6 +24,10 @@ Windows reported the USB product description **Razer Unify Dongle**. The [front]
 | Synapse 4 visibility | After pairing, the owner observed absent on 2.4 GHz → visible on Bluetooth → absent again on 2.4 GHz. Cause unknown. The [settings readout](INFO.md) matched the owner's Bluetooth configuration for idle time and brightness. |
 | Mac | Owner reported that the already-paired receiver also worked on a Mac. No Mac-side pairing test or independent OS instrumentation. |
 
+## Synapse restart test
+
+The [controlled comparison](SYNAPSE.md) found wired mode `03 → 00 → 03` across Synapse exit and relaunch. HyperSpeed remained at `00` and typing worked throughout the wireless test. Windows had model-specific Razer packages for wired and Bluetooth connections. All 19 inspected receiver entries used Windows inbox drivers. These differences do not establish the Synapse eligibility rule.
+
 ## Battery readout
 
 With the Joro active in slot two and the first slot inactive, repeated HyperSpeed queries returned level `FF` and charging flag `00`. The utility displays this as **100%, not charging**. Windows also had a stored 100% value for the Joro. Its freshness was unknown. These observations verify a response at one level. Discharge tracking, charging transitions and idle power consumption remain untested. See the [battery investigation and validation plan](BATTERY.md).
@@ -98,7 +102,7 @@ The tool checks response status, transaction, header, command and XOR checksum. 
 
 ## Release readiness
 
-The portable C# implementation passed a live status check on the paired receiver, a missing-receiver check and 23 offline assertions. Tests use synthesized full frames based on observed prefixes. The working hardware pairing was preserved, so the distributed build has not performed a second fresh enrollment. Before a stable release, repeat from empty receivers on independent Windows hosts and record the hardware revisions, discovery outcome and reconnection tests. Do not publish serial numbers or raw input logs.
+The portable C# implementation passed a live status check on the paired receiver and a missing-receiver check. The original 23 offline assertions grew to 43 with the battery and information queries. Tests use synthesized full frames based on observed prefixes. The separate wired diagnostic has its own [test coverage and limits](SYNAPSE.md#diagnostic-details). The working hardware pairing was preserved, so the distributed build has not performed a second fresh enrollment. Before a stable release, repeat from empty receivers on independent Windows hosts and record the hardware revisions, discovery outcome and reconnection tests. Do not publish serial numbers or raw input logs.
 
 ## References
 
