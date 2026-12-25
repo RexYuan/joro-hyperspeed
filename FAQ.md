@@ -65,7 +65,7 @@ Keep an alternate input method available. Detach the cable and temporarily disab
 
 ## Is this maintained?
 
-No. This is a one-time publication of the investigation and tools. The author provides no ongoing support or updates. Issues and pull requests are closed. You can fork the repository, build on the code and distribute your own version under [The Unlicense](LICENSE).
+No. This is a one-time publication of the investigation and tools. The author does not maintain this repository, provide support or accept contributions. Issues and pull requests are closed. Forks are welcome. You can build on the code and distribute your own version under [The Unlicense](LICENSE).
 
 ## Is this production-ready?
 

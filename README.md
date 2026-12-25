@@ -6,7 +6,9 @@ We paired a **Razer Joro (RZ03-0236)** directly with a **generic Razer HyperSpee
 
 > **One-time release · No ongoing maintenance**
 >
-> I'm sharing my findings and tools as-is. I won't be providing support or updates. Issues and pull requests are closed. **Feel free to fork this repository, modify the tools and publish your own version** under [The Unlicense](LICENSE).
+> I'm sharing these findings and tools as-is. I won't maintain this repository, provide support or accept contributions. Issues and pull requests are closed.
+>
+> **Forks are welcome.** Feel free to build on this work and publish your own version under [The Unlicense](LICENSE).
 
 **What was tested.** An earlier tool paired one Joro with one unprovisioned receiver. The published build (0.1.0) passed offline tests and read the status of the paired receiver. **A fresh pairing with this build remains unverified.** [Test evidence](REPORT.md#validation-limits)
 

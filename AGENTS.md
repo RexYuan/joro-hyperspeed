@@ -2,7 +2,7 @@
 
 [README](README.md) · [All guides](README.md#documentation) · [Start here](#start-with-the-current-task) · [Joro Monitor](#joro-monitor) · [Other receivers](#1-define-the-actual-question) · [Validation](#5-validate-and-report)
 
-The original repository is an unmaintained record of a completed investigation. Work in your own copy or fork. Keep results there. The original author does not accept issues or pull requests.
+The original repository is an unmaintained record of a completed investigation. Work in your own copy or fork. Keep results there. The author welcomes independent forks and does not accept contributions to the original repository. Issues and pull requests are closed.
 
 Use this guide when someone asks whether a Razer Joro (RZ03-0236) can pair with a mouse-specific, previously provisioned or otherwise non-00FD dongle. It also applies to changes to the pairing utility. Keep the owner's existing devices usable.
 
