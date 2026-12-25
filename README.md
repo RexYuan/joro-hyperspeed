@@ -119,7 +119,31 @@ JoroMonitor.exe  998600EB25B1EAEBC8766CE39AB53FCA8DCDE8E2195FFB140143954FECCF6AA
 
 ## Building on this work
 
-Clone your fork or extract the [source ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip). From the repository root on 64-bit Windows, run [`tools\Build.cmd`](tools/Build.cmd) in Command Prompt. It uses the .NET Framework compiler, builds both apps in `build\` and runs their offline tests. No dongle is needed. Rerun after changes and test the rebuilt files, since the EXEs in the root stay unchanged.
+### Build both apps locally
+
+On 64-bit Windows with .NET Framework 4.8, clone your fork or extract the [source ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip). Open Command Prompt in the folder containing `src`, `assets` and `tools`, then run
+
+```cmd
+tools\Build.cmd
+```
+
+The [build script](tools/Build.cmd) compiles and tests both apps offline. It needs no prebuilt EXEs, dongle, Visual Studio or package downloads. Run the copies in **`build\`** to try your changes. The downloads at the repository root stay unchanged.
+
+<details>
+<summary>Compiler, source files and embedded resources</summary>
+
+Both builds use `%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`. The script contains the exact compiler flags. For a source-only build, keep that script and the six files below in their original folders.
+
+| Output | Compiler inputs |
+|---|---|
+| `build\JoroPair.exe` | [Pair.cs](src/Pair.cs) provides the console entry point, [Receiver.cs](src/Receiver.cs) handles USB communication and [Tests.cs](src/Tests.cs) supplies the offline tests. |
+| `build\JoroMonitor.exe` | [Monitor.cs](src/Monitor.cs) and the same [Receiver.cs](src/Receiver.cs) compile against WPF. The compiler embeds [Monitor.xaml](src/Monitor.xaml) and the [Windows icon](assets/joro-hyperspeed.ico). |
+
+The script runs each new executable with the `test` argument. Look for **Offline checks passed**. If compilation fails, check the compiler path above and the adjacent `WPF` folder. For a Monitor build with console output, use `tools\Build.cmd console`.
+
+</details>
+
+### Where to start in the code
 
 | Your goal | Where to start |
 |---|---|
