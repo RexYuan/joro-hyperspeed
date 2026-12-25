@@ -12,7 +12,15 @@
 
 **Prefer regular F1–F12 keys?** The owner set the top row to standard function keys in Synapse over Bluetooth, closed Synapse and switched to HyperSpeed. F1–F12 still worked without holding Fn. [Which settings carry over?](FAQ.md#do-settings-from-bluetooth-carry-over-to-hyperspeed)
 
-**Already paired?** Open [Joro Monitor](#joro-monitor) for a **read-only** Windows dashboard. [View the screenshot](monitor-preview.png) · [User guide](MONITOR.md) · [Agent guide](AGENTS.md#joro-monitor)
+**Already paired? Get Joro Monitor for Windows**
+
+Use this read-only dashboard on 64-bit Windows with .NET Framework 4.8. For first-time pairing, follow the [quick start](#quick-start) instead.
+
+1. Click **[Download JoroMonitor.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroMonitor.exe)** and save it to **Downloads**. If GitHub opens a file page, click the **Download raw file** arrow. You only need this one file.
+2. Plug in your paired receiver, unplug the keyboard cable and wake the Joro. If it is on Bluetooth, briefly press **F1 + F3** together.
+3. Open **File Explorer → Downloads** and double-click **JoroMonitor.exe**. Look for **JORO CONNECTED** at the top.
+
+The portable app is unsigned. [Check the file hash or build from source](MONITOR.md#open-the-dashboard). [Screenshot](monitor-preview.png) · [User guide](MONITOR.md) · [Agent guide](AGENTS.md#joro-monitor)
 
 **What polling rate does the Joro report?** In normal operation, two HyperSpeed queries both indicated **1,000 Hz** without any manual polling adjustment. With **Fn + Esc** power saving on, Monitor automatically shows **Power saving ON** and **Reduced**. The backlight setting can stay above zero while the keys are dark. [Power-saving test](MONITOR.md#power-saving-test). The receiver and wired Joro also requested a 1 ms USB interval. Actual radio cadence, switch scanning and physical keypress latency remain unmeasured. [Timing tests](REPORT.md#input-timing)
 
@@ -65,7 +73,7 @@ This is an unsigned source distribution. Review the [launcher](Joro.cmd) and [co
 
 **Read-only.** Joro Monitor displays what the receiver reports. It cannot pair devices, change settings or update firmware. The backlight bar is a meter. The shortcuts shown in the window are keys you press on the keyboard.
 
-With one paired `1532:00FD` receiver connected, unplug the keyboard cable and wake the Joro on HyperSpeed. Double-click **[Monitor.cmd](Monitor.cmd)** in the extracted folder. The separate `Joro.cmd` launcher starts the pairing workflow.
+With one paired `1532:00FD` receiver connected, unplug the keyboard cable and wake the Joro on HyperSpeed. **[Download JoroMonitor.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroMonitor.exe)** and run it directly on Windows. The portable build is unsigned. [Check its SHA-256](MONITOR.md#open-the-dashboard) or build locally with **[Monitor.cmd](Monitor.cmd)** in the extracted folder. The separate `Joro.cmd` launcher starts the pairing workflow.
 
 <img src="monitor-preview.png" width="720" alt="Joro Monitor connected over HyperSpeed 2.4 GHz with power saving off, Profile 1 / White, 100% battery, 1,000 Hz polling, a 15-minute sleep interval and spectrum cycling at 90% brightness">
 

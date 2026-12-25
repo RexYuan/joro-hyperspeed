@@ -4,9 +4,11 @@
 
 ## Open the dashboard
 
-1. Use 64-bit Windows with the .NET Framework 4.x compiler and WPF. Extract the full [project ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip). If you have already built `JoroMonitor.exe`, you can run it directly.
+1. On 64-bit Windows with .NET Framework 4.8, [Download JoroMonitor.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroMonitor.exe). Save it to **Downloads**. If GitHub shows the file page, click **Download raw file**. The portable executable is unsigned. To check the file, run `Get-FileHash .\JoroMonitor.exe` in PowerShell and compare the SHA-256 with `C7B66DDD5D67B15C7D3B84874C78F18A59BEC8B570A8669A5A70F4E705F4D752`.
 2. Plug in exactly one paired generic HyperSpeed receiver (`1532:00FD`). Disconnect the Joro data cable and wake the keyboard. Briefly tap **F1 + F3 together** to return from Bluetooth to HyperSpeed.
-3. Double-click **[Monitor.cmd](Monitor.cmd)** in the extracted folder. It compiles a temporary executable locally and removes it on normal exit. No administrator access, cloud account, additional driver or background service is required.
+3. Open **File Explorer → Downloads**, double-click **JoroMonitor.exe** and look for **JORO CONNECTED**.
+
+**Optional local build.** To build from source instead, extract the full [project ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip) and double-click **[Monitor.cmd](Monitor.cmd)**. It compiles a temporary executable locally and removes it on normal exit. No administrator access, cloud account, additional driver or background service is required.
 
 For monitoring, leave `Joro.cmd` alone. Running it without arguments starts the separate [pairing workflow](README.md#quick-start).
 
