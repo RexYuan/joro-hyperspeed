@@ -4,7 +4,7 @@ cd /d "%~dp0" || exit /b 1
 set "NET=%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319"
 set "OUT=%TEMP%\JoroMonitor-%RANDOM%-%RANDOM%"
 mkdir "%OUT%" || exit /b 1
-"%NET%\csc.exe" /nologo /warnaserror /main:MonitorApp /out:"%OUT%\JoroMonitor.exe" /lib:"%NET%\WPF" /r:WindowsBase.dll,PresentationCore.dll,PresentationFramework.dll,System.Xaml.dll /resource:Monitor.xaml,Monitor.xaml Receiver.cs Monitor.cs
+"%NET%\csc.exe" /nologo /warnaserror /main:MonitorApp /win32icon:joro-hyperspeed.ico /out:"%OUT%\JoroMonitor.exe" /lib:"%NET%\WPF" /r:WindowsBase.dll,PresentationCore.dll,PresentationFramework.dll,System.Xaml.dll /resource:Monitor.xaml,Monitor.xaml Receiver.cs Monitor.cs
 if errorlevel 1 goto failed
 "%OUT%\JoroMonitor.exe" "%~1"
 set "RESULT=%ERRORLEVEL%"

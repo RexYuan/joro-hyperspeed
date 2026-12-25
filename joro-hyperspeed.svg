@@ -1,0 +1,40 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Joro Monitor — 2.4 HyperSpeed receiver</title>
+  <defs>
+    <linearGradient id="metal" x2="1" y2=".25">
+      <stop stop-color="#8c9694"/><stop offset=".18" stop-color="#c9d1cf"/><stop offset=".56" stop-color="#edf1ef"/><stop offset="1" stop-color="#9da8a7"/>
+    </linearGradient>
+    <linearGradient id="shadow" x2="0" y2="1">
+      <stop stop-color="#020c08" stop-opacity=".56"/><stop offset="1" stop-color="#020c08" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shell" x1=".15" y1="0" x2=".7" y2="1">
+      <stop stop-color="#35443b"/><stop offset=".45" stop-color="#1d2421"/><stop offset="1" stop-color="#080d0b"/>
+    </linearGradient>
+    <linearGradient id="green" x2=".85" y2="1">
+      <stop stop-color="#a4ff74"/><stop offset=".48" stop-color="#46ef3c"/><stop offset="1" stop-color="#00ad50"/>
+    </linearGradient>
+    <path id="p" d="M0 10V40M0 14C4 8 17 7 17 19V23C17 32 6 34 0 28"/>
+    <path id="e" d="M16 30C7 33 0 31 0 22V19C0 6 17 6 17 18V21H1"/>
+  </defs>
+  <rect x="40" y="114" width="176" height="134" rx="9" fill="#727d7a"/>
+  <rect x="40" y="111" width="176" height="133" rx="9" fill="url(#metal)"/>
+  <path fill="url(#shadow)" d="M40 138H216V183H40Z"/>
+  <path fill="#29312e" d="M64 192H96V216H64ZM160 192H192V216H160Z"/>
+  <rect x="24" y="8" width="208" height="144" rx="22" fill="url(#green)"/>
+  <rect x="27" y="11" width="202" height="134" rx="19" fill="url(#shell)"/>
+  <g id="mark" fill="url(#green)" transform="translate(127 55) scale(.92) translate(0 136)">
+    <path d="M-57-154Q-49-164-35-164C-13-164-9-144-23-132L-39-119H-16V-108H-58V-118L-32-141C-23-151-36-159-50-146Z"/>
+    <rect x="-8" y="-120" width="12" height="12" rx="2"/>
+    <path d="M31-163H44L23-130H41V-143H53V-130H60V-120H53V-108H41V-120H10V-130Z"/>
+  </g>
+  <g id="label">
+    <rect x="49" y="92" width="158" height="3" rx="1.5" fill="#63f959"/>
+    <g transform="translate(50 105) scale(.642)" fill="none" stroke="#f2fff4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 1V31M20 1V31M0 16H20M29 11L37 31M46 11L34 40"/>
+      <use xlink:href="#p" x="54"/><use xlink:href="#e" x="79"/>
+      <path d="M104 11V31M104 18Q107 10 116 10M141 2C121-3 116 11 130 15L135 17C151 23 139 36 123 30"/>
+      <use xlink:href="#p" x="151"/><use xlink:href="#e" x="176"/><use xlink:href="#e" x="201"/>
+      <path d="M243 0V31M243 14C237 6 226 9 226 19V23C226 33 237 34 243 27"/>
+    </g>
+  </g>
+</svg>

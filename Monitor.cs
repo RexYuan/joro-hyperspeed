@@ -15,6 +15,7 @@ using System.Windows.Threading;
 static class MonitorApp
 {
     static Window win;
+    static HwndSourceHook shellIcon;
     static T Get<T>(string name) where T:class { return (T)win.FindName(name); }
     static Button Btn(string name) { return Get<Button>(name); }
     static void Text(string name,string value) { Get<TextBlock>(name).Text=value; }
@@ -38,7 +39,16 @@ static class MonitorApp
         const int GWL_EXSTYLE=-20, WS_EX_DLGMODALFRAME=1, WM_SETICON=0x80;
         SetWindowLong(hwnd,GWL_EXSTYLE,GetWindowLong(hwnd,GWL_EXSTYLE)|WS_EX_DLGMODALFRAME);
         SendMessage(hwnd,WM_SETICON,IntPtr.Zero,IntPtr.Zero);
-        SendMessage(hwnd,WM_SETICON,new IntPtr(1),IntPtr.Zero);
+        // Keep the caption clear. Supply the original large icon to shell queries.
+        var large=SendMessage(hwnd,WM_SETICON,new IntPtr(1),IntPtr.Zero);
+        if(large!=IntPtr.Zero){
+            shellIcon=delegate(IntPtr h,int msg,IntPtr kind,IntPtr param,ref bool handled){
+                const int WM_GETICON=0x7f;
+                if(msg==WM_GETICON && kind.ToInt64()==1){handled=true;return large;}
+                return IntPtr.Zero;
+            };
+            HwndSource.FromHwnd(hwnd).AddHook(shellIcon);
+        }
         if(SystemParameters.HighContrast)return;
         // Older Windows builds can reject these optional attributes.
         int dark=1, caption=0x202020;
