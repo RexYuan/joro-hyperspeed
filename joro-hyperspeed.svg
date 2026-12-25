@@ -1,40 +1,42 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
-  <title id="title">Joro Monitor — 2.4 HyperSpeed receiver</title>
+﻿<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-226 -21 1152 1152" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">2.4 HyperSpeed USB receiver, front view</title>
+  <!-- Front photograph rectified to a 700 by 1110 face. The seam is 405 units from the top. -->
   <defs>
-    <linearGradient id="metal" x2="1" y2=".25">
-      <stop stop-color="#8c9694"/><stop offset=".18" stop-color="#c9d1cf"/><stop offset=".56" stop-color="#edf1ef"/><stop offset="1" stop-color="#9da8a7"/>
+    <linearGradient id="grey" x2="0" y2="1">
+      <stop stop-color="#54565a"/><stop offset="1" stop-color="#38393c"/>
     </linearGradient>
-    <linearGradient id="shadow" x2="0" y2="1">
-      <stop stop-color="#020c08" stop-opacity=".56"/><stop offset="1" stop-color="#020c08" stop-opacity="0"/>
+    <linearGradient id="silver">
+      <stop stop-color="#b7b9bc"/><stop offset=".55" stop-color="#dedfe1"/><stop offset="1" stop-color="#c4c6c9"/>
     </linearGradient>
-    <linearGradient id="shell" x1=".15" y1="0" x2=".7" y2="1">
-      <stop stop-color="#35443b"/><stop offset=".45" stop-color="#1d2421"/><stop offset="1" stop-color="#080d0b"/>
-    </linearGradient>
-    <linearGradient id="green" x2=".85" y2="1">
-      <stop stop-color="#a4ff74"/><stop offset=".48" stop-color="#46ef3c"/><stop offset="1" stop-color="#00ad50"/>
-    </linearGradient>
-    <path id="p" d="M0 10V40M0 14C4 8 17 7 17 19V23C17 32 6 34 0 28"/>
-    <path id="e" d="M16 30C7 33 0 31 0 22V19C0 6 17 6 17 18V21H1"/>
+    <path id="p" fill-rule="evenodd" d="M0 1H14L15 5Q22 0 32 0C48 0 53 11 53 32S46 64 26 64L16 63V88H0ZM16 18V49L25 50Q37 50 37 32T27 14Q21 14 16 18Z"/>
+    <path id="e" fill-rule="evenodd" d="M51 38H16Q16 51 30 51L50 50V62Q39 65 27 65C6 65 0 55 0 33Q0 0 27 0Q53 0 53 29ZM16 26H37Q37 13 27 13Q16 13 16 26Z"/>
   </defs>
-  <rect x="40" y="114" width="176" height="134" rx="9" fill="#727d7a"/>
-  <rect x="40" y="111" width="176" height="133" rx="9" fill="url(#metal)"/>
-  <path fill="url(#shadow)" d="M40 138H216V183H40Z"/>
-  <path fill="#29312e" d="M64 192H96V216H64ZM160 192H192V216H160Z"/>
-  <rect x="24" y="8" width="208" height="144" rx="22" fill="url(#green)"/>
-  <rect x="27" y="11" width="202" height="134" rx="19" fill="url(#shell)"/>
-  <g id="mark" fill="url(#green)" transform="translate(127 55) scale(.92) translate(0 136)">
-    <path d="M-57-154Q-49-164-35-164C-13-164-9-144-23-132L-39-119H-16V-108H-58V-118L-32-141C-23-151-36-159-50-146Z"/>
-    <rect x="-8" y="-120" width="12" height="12" rx="2"/>
-    <path d="M31-163H44L23-130H41V-143H53V-130H60V-120H53V-108H41V-120H10V-130Z"/>
+  <path fill="url(#silver)" d="M4 405H696V1103Q696 1110 689 1110H11Q4 1110 4 1103Z"/>
+  <g fill="#818388">
+    <rect x="155" y="477" width="90" height="48" rx="13"/>
+    <rect x="455" y="477" width="90" height="48" rx="13"/>
   </g>
-  <g id="label">
-    <rect x="49" y="92" width="158" height="3" rx="1.5" fill="#63f959"/>
-    <g transform="translate(50 105) scale(.642)" fill="none" stroke="#f2fff4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M0 1V31M20 1V31M0 16H20M29 11L37 31M46 11L34 40"/>
-      <use xlink:href="#p" x="54"/><use xlink:href="#e" x="79"/>
-      <path d="M104 11V31M104 18Q107 10 116 10M141 2C121-3 116 11 130 15L135 17C151 23 139 36 123 30"/>
-      <use xlink:href="#p" x="151"/><use xlink:href="#e" x="176"/><use xlink:href="#e" x="201"/>
-      <path d="M243 0V31M243 14C237 6 226 9 226 19V23C226 33 237 34 243 27"/>
+  <g fill="#424448">
+    <rect x="103" y="748" width="144" height="122" rx="8"/>
+    <rect x="453" y="748" width="144" height="122" rx="8"/>
+  </g>
+  <path fill="url(#grey)" d="M0 405V16Q0 0 16 0H684Q700 0 700 16V405Z"/>
+  <g id="numerals" fill="#fff">
+    <path d="M246 45Q262 40 280 40C307 40 318 49 318 72Q318 90 300 107L269 136H320V153H246V137L285 98Q298 84 298 73Q298 58 279 58L247 61Z"/>
+    <path d="M336 128H357V153H336ZM400 40H420L389 115H420V81H440V115H453V132H440V153H420V132H369V116Z"/>
+  </g>
+  <g id="label" fill="#fff">
+    <rect x="58" y="194" width="584" height="15" rx="2"/>
+    <g transform="translate(69 247)">
+      <path d="M0 0H16V34H48V0H64V83H48V49H16V83H0ZM70 21H87L99 68H101L112 21H129L106 108H89L97 83H86Z"/>
+      <use xlink:href="#p" x="132" y="20"/>
+      <use xlink:href="#e" x="189" y="20"/>
+      <path d="M248 21H263V28Q273 21 283 20V37Q273 38 264 43V83H248Z"/>
+      <path d="M340 1L339 15L316 13Q303 13 303 22C303 37 343 28 343 57Q343 85 313 85L287 82L288 68L313 70Q326 70 326 60C326 45 286 54 286 24Q286 -2 316 -2Z"/>
+      <use xlink:href="#p" x="348" y="20"/>
+      <use xlink:href="#e" x="405" y="20"/>
+      <use xlink:href="#e" x="462" y="20"/>
+      <path fill-rule="evenodd" d="M552 -4H568V83H553V79Q547 84 537 84Q517 84 517 53Q517 20 543 20L552 21ZM552 35L543 34Q533 34 533 53Q533 70 542 70Q547 70 552 66Z"/>
     </g>
   </g>
 </svg>
