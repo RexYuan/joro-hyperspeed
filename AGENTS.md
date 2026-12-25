@@ -1,12 +1,16 @@
-# Investigating Razer Joro pairing on other HyperSpeed receivers
+# Working in a Joro HyperSpeed fork
 
-[README](README.md) · [All guides](README.md#documentation) · [Start here](#start-with-the-current-task) · [Joro Monitor](#joro-monitor) · [Other receivers](#1-define-the-actual-question) · [Validation](#5-validate-and-report)
+[README](README.md) · [All guides](README.md#documentation) · [Start here](#starting-a-fork) · [Joro Monitor](#joro-monitor) · [Other receivers](#1-define-the-actual-question) · [Validation](#5-validate-and-report)
 
 > **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
 
-Work in your own copy or fork. Keep your notes and changes there. Issues and pull requests are closed on the original repository.
+## Starting a fork
 
-Use this guide when someone asks whether a Razer Joro (RZ03-0236) can pair with a mouse-specific, previously provisioned or otherwise non-00FD dongle. It also applies to changes to the pairing utility. Keep the owner's existing devices usable.
+1. Confirm the goal and check the working directory and Git remote. Keep changes and test records in the owner's fork. Issues and pull requests are closed on the original repository.
+2. Use the [source map](README.md#building-on-this-work) to pick an entry point. Read [the experiment index](EXPERIMENTS.md) before treating a recorded observation as a general rule.
+3. Run `Joro.cmd test` and `Monitor.cmd test` in Windows Command Prompt from the repository root. Both compile the local sources. The checked-in `JoroMonitor.exe` runs the published build until you rebuild it. In PowerShell, prefix each launcher with `.\`.
+4. For protocol changes, add a simulated case in [Tests.cs](Tests.cs) using the existing exchange callback. Test the expected reply and a failure case. Rerun both checks and distinguish simulated results from physical observations. Even `Joro.cmd status` sends a device query. Keep offline work separate from any authorized hardware test.
+5. If distributing a fork, review the ZIP and EXE links in [README.md](README.md) and [MONITOR.md](MONITOR.md). They point to the original repository. Link to your own artifacts and update the [checksum](MONITOR.md#check-the-file-hash) for any rebuilt executable.
 
 ## Start with the current task
 

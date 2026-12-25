@@ -8,7 +8,7 @@ We paired a **Razer Joro (RZ03-0236)** directly with a **generic Razer HyperSpee
 >
 > I'm sharing these findings and tools as-is. I won't maintain this repository, provide support or accept contributions. Issues and pull requests are closed.
 >
-> **Forks are welcome.** Feel free to build on this work and publish your own version under [The Unlicense](LICENSE).
+> **Forks are welcome.** Feel free to build on this work and publish your own version under [The Unlicense](LICENSE). [Start here for forks and AI agents](#building-on-this-work).
 
 **What was tested.** An earlier tool paired one Joro with one unprovisioned receiver. The published build (0.1.0) passed offline tests and read the status of the paired receiver. **A fresh pairing with this build remains unverified.** [Test evidence](REPORT.md#validation-limits)
 
@@ -107,6 +107,28 @@ Open Command Prompt in the extracted folder. In PowerShell, prefix each command 
 
 **Battery readings are experimental.** The tested receiver reported 100% (255/255). The investigation did not establish whether the estimate tracks discharge.
 
+## Building on this work
+
+Fork the repository on GitHub and clone your fork. On 64-bit Windows, open Command Prompt in the folder containing `Receiver.cs`. Run both offline checks before making changes and again afterward. No dongle is needed.
+
+```cmd
+Joro.cmd test
+Monitor.cmd test
+```
+
+Keep the `test` argument. Running `Joro.cmd` alone starts the pairing workflow.
+
+| Your goal | Where to start |
+|---|---|
+| Understand or change pairing | Follow [the observed sequence](PROTOCOL.md#observed-workflow) through `Protocol.Run` in [Receiver.cs](Receiver.cs). Add a simulated reply sequence in [Tests.cs](Tests.cs) first. |
+| Investigate another receiver | Start with [receiver identification](AGENTS.md#2-identify-the-target-without-sending-device-specific-commands). Compare the device with the [tested receiver](COMPATIBILITY.md). A PID change alone cannot establish compatible slot layouts or commands. |
+| Customize Joro Monitor | Edit [Monitor.xaml](Monitor.xaml) for layout and [Monitor.cs](Monitor.cs) for refresh behavior. Use the [build instructions](MONITOR.md#verification-and-single-file-build) to produce your own EXE. |
+| Build a battery or tray app | Read [the tray guide](BATTERY.md#building-a-tray-indicator) and follow `Protocol.Battery` in [Receiver.cs](Receiver.cs). Only the full-charge reading was verified. |
+
+**Working with an AI agent?** Open your fork as its workspace and give it a specific goal. You can start with this prompt.
+
+> Read [AGENTS.md](AGENTS.md#starting-a-fork) and [EXPERIMENTS.md](EXPERIMENTS.md). My goal is [describe the change]. Identify the relevant code and tests, run the offline checks and explain what still needs hardware validation. Ask me before communicating with a device. Keep all changes in my fork.
+
 ## Documentation
 
 ### Setup and daily use
@@ -129,7 +151,7 @@ Open Command Prompt in the extracted folder. In PowerShell, prefix each command 
 | [Experiment index](EXPERIMENTS.md) | A short list of what worked, what failed and what remains open. |
 | [Investigation journal](JOURNAL.md) | The chronological investigation, decisions, manual tests and cost estimates. |
 | [HID protocol](PROTOCOL.md) | Receiver commands, replies and [machine-readable examples](protocol.json). |
-| [Agent guide](AGENTS.md) | How to investigate other receivers while preserving pairings and firmware. |
+| [Agent guide](AGENTS.md) | How to start a fork, test changes offline and investigate other receivers while preserving pairings and firmware. |
 
 <a name="investigation"></a>
 
