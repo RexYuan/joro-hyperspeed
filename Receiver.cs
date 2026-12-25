@@ -119,6 +119,13 @@ static class Protocol
 
     internal static string Battery(Func<byte[],byte[]> exchange)
     {
+        int percent;
+        bool charging;
+        return Battery(exchange,out percent,out charging);
+    }
+
+    static string Battery(Func<byte[],byte[]> exchange,out int percent,out bool plugged)
+    {
         if (!Active(Ask(exchange,Slots)))
             throw new InvalidDataException("No active Joro. Wake it on HyperSpeed and retry.");
         var level=Ask(exchange,Level);
@@ -127,7 +134,8 @@ static class Protocol
             throw new InvalidDataException("Unrecognized battery data.");
         if (!Active(Ask(exchange,Slots)))
             throw new InvalidDataException("Joro disconnected during query.");
-        int percent=(level[1]*100+127)/255;
+        percent=(level[1]*100+127)/255;
+        plugged=charging[1]==1;
         return "Joro battery estimate: "+percent+"% (raw "+level[1]+"/255), "+
                (charging[1]==1 ? "charging." : "not charging.");
     }
@@ -148,9 +156,34 @@ static class Protocol
         return r.Skip(9).Take(responseLength).ToArray();
     }
 
+    internal sealed class Snapshot
+    {
+        internal int BatteryPercent, IdleSeconds, Light, Profile;
+        internal bool Charging, OneK;
+        internal string Details;
+    }
+
+    internal static int LightOnly(Func<byte[],byte[]> exchange)
+    {
+        if (!Active(Ask(exchange,Slots)))
+            throw new InvalidDataException("Wake the Joro on HyperSpeed, then refresh.");
+        if (ReadInfo(exchange,5,0x84,1,1)[0]!=1)
+            throw new InvalidDataException("Select profile 1 on the Joro, then refresh.");
+        var light=ReadInfo(exchange,0x0f,0x84,3,3,1,5);
+        if (!Active(Ask(exchange,Slots)))
+            throw new InvalidDataException("Joro disconnected during brightness check.");
+        return light[2];
+    }
+
     internal static string Info(Func<byte[],byte[]> exchange)
     {
-        string battery=Battery(exchange);
+        return ReadSnapshot(exchange).Details;
+    }
+
+    internal static Snapshot ReadSnapshot(Func<byte[],byte[]> exchange)
+    {
+        var snapshot=new Snapshot();
+        string battery=Battery(exchange,out snapshot.BatteryPercent,out snapshot.Charging);
         var fw=ReadInfo(exchange,0,0x81,2,2);
         var rate=ReadInfo(exchange,0,0x85,1,1);
         var rate2=ReadInfo(exchange,0,0xc0,1,2);
@@ -165,7 +198,11 @@ static class Protocol
             throw new InvalidDataException("Joro disconnected during query.");
         int seconds=idle[0]*256+idle[1];
         bool oneK=rate[0]==1 && rate2[0]==0 && rate2[1]==8;
-        return string.Join(Environment.NewLine,new[]{
+        snapshot.IdleSeconds=seconds;
+        snapshot.Light=light[2];
+        snapshot.Profile=profile[0];
+        snapshot.OneK=oneK;
+        snapshot.Details=string.Join(Environment.NewLine,new[]{
             "Joro 02DA on 1532:00FD (experimental readout)",
             battery,
             "Firmware response: "+fw[0]+"."+fw[1].ToString("D2")+" (major.minor)",
@@ -183,6 +220,7 @@ static class Protocol
             "Edition: "+(layout[1]==0?"possibly black":"unmapped")+
                 " (code "+layout[1].ToString("X2")+", raw layout "+BitConverter.ToString(layout)+")"
         });
+        return snapshot;
     }
 
     internal static string Run(Func<byte[],byte[]> exchange, bool pair, Func<bool> confirm,

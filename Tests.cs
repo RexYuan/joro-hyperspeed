@@ -97,6 +97,21 @@ static class Tests
         } catch(InvalidDataException e) { result=e.Message; }
         Check(result.Contains(expected),name);
     }
+    static void LightTest(string name,string expected,params byte[][] frames)
+    {
+        int index=0;
+        string result;
+        try {
+            result=Protocol.LightOnly(q=>{
+                var reply=frames[index++];
+                if(q[89]!=Protocol.Checksum(q) || !q.Skip(2).Take(7).SequenceEqual(reply.Skip(2).Take(7)) ||
+                   q[8]<0x80 || (q[7]==15 && (q[9]!=1 || q[10]!=5)) || q[11]!=0)
+                    throw new Exception("Unexpected light request");
+                return reply;
+            }).ToString();
+        } catch(InvalidDataException e) { result=e.Message; }
+        Check(index==frames.Length && result.StartsWith(expected),name);
+    }
     static void Main()
     {
         string path=@"\\?\hid#vid_1532&pid_00fd&mi_00#example";
@@ -154,6 +169,14 @@ static class Tests
         InfoTest("wrong LED","Invalid info",10,"00 02 9F 00 00 00 03 0F 84 01 08 00");
         InfoTest("info checksum","Invalid info",7,null);
         InfoTest("info disconnected","disconnected",14,"00 02 1F 00 00 00 31 00 BF 02 00 00 FD 00 02 DA");
+        var profile1=Reply("00 02 9F 00 00 00 01 05 84 01");
+        var lit=Reply("00 02 9F 00 00 00 03 0F 84 01 05 0C");
+        LightTest("one brightness step","12",active,profile1,lit,active);
+        LightTest("backlight restored","0",active,profile1,Reply("00 02 9F 00 00 00 03 0F 84 01 05 00"),active);
+        LightTest("inactive light guard","Wake",Reply("00 02 1F 00 00 00 31 00 BF 02 00 00 FD 00 02 DA"));
+        LightTest("profile guard","Select profile",active,Reply("00 02 9F 00 00 00 01 05 84 02"));
+        LightTest("light interrupted","Joro disconnected",active,profile1,lit,empty);
+        LightTest("light wrong selector","Invalid info",active,profile1,Reply("00 02 9F 00 00 00 03 0F 84 01 08 0C"));
         Console.WriteLine(count+" checks passed. No USB access.");
     }
 }

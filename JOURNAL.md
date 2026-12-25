@@ -256,3 +256,7 @@ An initial manifest miss also appeared for the wired and Bluetooth Joro. The dec
 ## 17. Comparing mouse receiver identities
 
 The owner proposed making the generic dongle look like a supported mouse receiver. A [comparison of 22 profiles](SYNAPSE.md#would-a-mouse-receiver-identity-work) found several partial matches. Only offline copies changed. We could not present those copies to the installed Synapse detector under the agreed constraints. No new driver was installed. A normal mouse profile with no primary peripheral remains unverified.
+
+## 18. Building a standalone dashboard
+
+The owner requested a driver-free alternative while preserving the working pairing. The owner changed the backlight with F11 and restored it with F10. We read 0, 12, 12 and 0 on profile 1 through the receiver. [Joro Control](CONTROL.md) uses this getter to guide physical changes and remember a local brightness target. The separate snapshot and brightness checks passed on the paired keyboard. The application uses no wireless configuration setters. The verified scope does not include changing sleep time, remapping keys or controlling Snap Tap.
