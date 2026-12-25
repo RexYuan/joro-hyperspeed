@@ -65,9 +65,9 @@ This is an unsigned source distribution. Review the [launcher](Joro.cmd) and [co
 
 With one paired `1532:00FD` receiver connected, unplug the keyboard cable and wake the Joro on HyperSpeed. Double-click **[Monitor.cmd](Monitor.cmd)** in the extracted folder. The separate `Joro.cmd` launcher starts the pairing workflow.
 
-<img src="monitor-preview.png" width="720" alt="Joro Monitor on Windows showing a 100% battery estimate, 1,000 Hz polling setting, 15-minute sleep timer and 30% profile 1 backlight">
+<img src="monitor-preview.png" width="720" alt="Joro Monitor connected over HyperSpeed 2.4 GHz with power saving off, Profile 1 / White, 100% battery, 1,000 Hz polling, a 15-minute sleep interval and static lighting at 100%">
 
-*Screenshot from the tested Joro. The backlight reading of 76/255 rounds to 30%. The values shown belong to this keyboard.*
+*The tested Joro on Profile 1 (White) with static lighting at 100%. The dashboard is read-only. Use the keyboard shortcuts shown to change settings.*
 
 The [HyperSpeed 2.4 GHz connection indicator](MONITOR.md#connection-indicator), power-saving badge, polling setting, [lighting effect](MONITOR.md#lighting-effects) and brightness update automatically about once a second while monitoring is active. The active profile badge updates about every two seconds and shows both number and color. The screenshot predates these badges. Lighting follows the selected profile. Monitor rereads the sleep timer on a profile change and at each minute refresh. On our setup [sleep behaved as a shared setting](MONITOR.md#profile-lighting-and-sleep). Red and green reported different lighting and the same timer. **Sleep interval** displays a duration even when the Synapse switch is off. The [enable state is unverified](MONITOR.md#automatic-sleep-switch). **Refresh** requests a new snapshot. Minimize the app to pause automatic reads. On the tested PC, readings recovered automatically after receiver reconnection and keyboard wake. [Idle trials and limits](MONITOR.md#recovery-and-idle-behavior). [How to interpret the readings and troubleshoot](MONITOR.md)
 

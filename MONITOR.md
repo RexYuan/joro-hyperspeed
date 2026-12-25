@@ -10,11 +10,11 @@
 
 For monitoring, leave `Joro.cmd` alone. Running it without arguments starts the separate [pairing workflow](README.md#quick-start).
 
-![Owner screenshot of Joro Monitor showing the connected Joro with a 30% backlight](monitor-preview.png)
+![Joro Monitor showing HyperSpeed connected, power saving off, Profile 1 / White and static lighting at 100%](monitor-preview.png)
 
 ## Connection indicator
 
-The **HyperSpeed 2.4 GHz** header above the title shows the connection status. The original screenshot predates this indicator.
+The **HyperSpeed 2.4 GHz** header above the title shows the connection status.
 
 - **JORO CONNECTED** means the receiver reports the Joro active.
 - **JORO DISCONNECTED** means the receiver is present but its secondary slot is empty or the remembered Joro is inactive. Bluetooth, sleep and power-off can look the same.
@@ -31,7 +31,7 @@ The **HyperSpeed 2.4 GHz** header above the title shows the connection status. T
 | Battery estimate | 100% represents a raw 255/255. The [battery test](BATTERY.md) has yet to verify a lower charge level. |
 | Polling setting | 1,000 Hz in normal operation. Reduced matches the observed power-saving pattern. The badge beside Refresh switches automatically between **Power saving ON** and **Power saving OFF**. A dash means the mode is unknown. The badge is inferred from polling codes. Actual radio cadence and keypress latency remain [unmeasured](REPORT.md#input-timing). |
 | Sleep interval | In the screenshot the receiver reported 15 minutes. A duration alone cannot confirm whether automatic sleep is enabled. The monitor has its own one-minute pause. A change to 1 minute in Synapse over Bluetooth carried over to HyperSpeed. [One-minute experiment](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling). |
-| Backlight setting | Profile 1 reports 76/255, rounded to 30%. The bar is a meter, with its own timestamp. Effects and idle dimming can affect the visible light. |
+| Backlight setting | Profile 1 shows Static at 255/255 (100%). The bar is a meter, with its own timestamp. Effects and idle dimming can affect the visible light. |
 | Snapshot details | Expand this section for [firmware, mode, layout and raw values](INFO.md). These belong to the last full snapshot, so the profile, polling and lighting details can lag behind the live readings. |
 
 **On-keyboard controls** lists physical shortcuts. Use **F10** to dim and **F11** to brighten, holding Fn for those shortcuts if the top row defaults to standard F1–F12. The [function-key preference](FAQ.md#do-settings-from-bluetooth-carry-over-to-hyperspeed) persisted in this test. Monitor does not read that preference. F8 and F9 affect the screen. One step up from zero on the tested keyboard produced 12/255 (5%). A step down restored zero. See the [Joro manual](https://dl.razerzone.com/master-guides/RazerSynapse4/JORO-00000717-en.pdf#page=9) for profiles and lighting effects.
@@ -72,7 +72,7 @@ Hold **Fn** alone to see the current profile color without changing profiles. On
 
 One tap of Fn + right Alt from cyan returned to white (05 → 01). The first trial cycled through only white, red and green. The number of visible colors alone does not establish the contents of every slot.
 
-Look below Refresh for a colored dot and a label such as **Profile 4 / Blue**. This badge tracks the active slot automatically. **Profile unknown** means a missing or unfamiliar response. A dash means there is no current reading. The original screenshot predates the badge. Lighting follows the selected profile. The receiver query does not return Synapse profile names.
+Look below Refresh for a colored dot and a label such as **Profile 4 / Blue**. This badge tracks the active slot automatically. **Profile unknown** means a missing or unfamiliar response. A dash means there is no current reading. Lighting follows the selected profile. The receiver query does not return Synapse profile names.
 
 On Bluetooth, Synapse displayed different profile names even while the On-Board Memory panel showed four loading indicators. The wired USB panel allowed the owner to open a profile dropdown. If the panel stalls, try a USB data cable. On HyperSpeed, the owner observed profile switching without a Synapse notification.
 
@@ -90,7 +90,7 @@ The owner saw dark keys and we observed an inactive slot once. A second run show
 
 ## Lighting effects
 
-Monitor and `Joro.cmd info` read the configured effect for the selected profile directly from the receiver with Synapse closed. The live label updates beside the brightness percentage. The original screenshot predates this label. The keyboard shortcuts change the effect. Monitor stays read-only.
+Monitor and `Joro.cmd info` read the configured effect for the selected profile directly from the receiver with Synapse closed. The live label updates beside the brightness percentage. The keyboard shortcuts change the effect. Monitor stays read-only.
 
 | Shortcut | Effect | Reply byte |
 | --- | --- | --- |

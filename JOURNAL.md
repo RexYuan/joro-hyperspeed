@@ -346,7 +346,7 @@ At 22:24:45 the receiver reported 01 twice. The owner selected blue and confirme
 
 ### Automatic profile badge and documentation review
 
-The dashboard originally showed the profile only in the full snapshot. The new badge shows the active number and color. A validated 05/84 read runs every other live sample, bracketed by active-slot checks. Failed replies clear the badge to unknown without repeated requests in the same sample. Other valid readings remain available. Unknown numeric codes and slots 2–5 hide profile 1 lighting. The older screenshot remains as an example of real hardware readings.
+The dashboard originally showed the profile only in the full snapshot. The new badge shows the active number and color. A validated 05/84 read runs every other live sample, bracketed by active-slot checks. Failed replies clear the badge to unknown without repeated requests in the same sample. Other valid readings remain available. Unknown numeric codes and slots 2–5 hide profile 1 lighting. The screenshot at that stage showed 76/255 (30%). The current [owner screenshot](monitor-preview.png) shows the later dashboard with profile, connection and lighting indicators.
 
 The offline suite passed 69 protocol checks plus dashboard tests including color transitions, wraparound, invalid replies and stale data. The first live check found the remembered keyboard inactive. The earlier hardware traces validate the codes independently of the new UI. The documentation review updated the user and agent guides, the report and the machine-readable protocol examples.
 
