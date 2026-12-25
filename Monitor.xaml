@@ -45,7 +45,16 @@
      <TextBlock FontWeight="SemiBold" FontSize="30" Text="Joro Monitor"/>
     </StackPanel>
    </DockPanel>
-   <TextBlock Name="State" Text="Reading the receiver..." Style="{StaticResource Small}" Margin="0,6,0,16"/>
+   <DockPanel Margin="0,6,0,14">
+    <Border DockPanel.Dock="Right" Background="#1B2529" CornerRadius="8" Padding="11,5" Margin="10,0,0,0"
+            ToolTip="Hold Fn to see the profile color. Fn + right Alt cycles profiles.">
+     <StackPanel Orientation="Horizontal">
+      <Ellipse Name="ProfileDot" Width="11" Height="11" Margin="0,0,8,0"/>
+      <TextBlock Name="ProfileLabel" FontWeight="SemiBold"/>
+     </StackPanel>
+    </Border>
+    <TextBlock Name="State" Text="Reading the receiver..." Style="{StaticResource Small}" VerticalAlignment="Center"/>
+   </DockPanel>
    <UniformGrid Columns="3">
     <Border Style="{StaticResource Tile}" Margin="0,0,8,0"><StackPanel>
      <TextBlock Style="{StaticResource Small}" Text="Battery estimate"/><TextBlock Name="Power" Style="{StaticResource Metric}" Text="--"/>
@@ -86,7 +95,7 @@
       <StackPanel Grid.Column="1" TextElement.Foreground="#C7D5D8">
        <TextBlock LineHeight="24" Text="Dim / brighten the keys. Use Fn if needed."/>
        <TextBlock LineHeight="24" Text="Off / static / breathing / spectrum"/>
-       <TextBlock LineHeight="24" Text="Cycle onboard profiles, then refresh"/>
+       <TextBlock LineHeight="24" Text="Cycle profiles. Hold Fn alone to see the color."/>
        <TextBlock LineHeight="24" Text="Toggle power saving. Status updates automatically."/>
       </StackPanel>
      </Grid>

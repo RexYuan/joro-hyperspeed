@@ -108,6 +108,29 @@
     },
     "cause_of_missing_tile": "No usable 00FD manifest observed. Additional eligibility checks unknown."
   },
+  "monitor_observations": {
+    "scope": "One 02DA keyboard in the active second slot of 1532:00FD. Read-only observations.",
+    "transaction_hex": "9F",
+    "profile": {
+      "class_hex": "05", "command_hex": "84", "request_hex": "00", "reply_length_bytes": 1,
+      "colors_by_reply_hex": {"01":"White","02":"Red","03":"Green","04":"Blue","05":"Cyan"},
+      "observed_sequences_hex": [["02","03","01"],["04","05","01"]],
+      "profile_names_available": false
+    },
+    "profile_1_effect": {
+      "class_hex": "0F", "command_hex": "82", "request_hex": "01 05 00",
+      "example_reply_hex": "01 05 03 00 00 01 00 FF 00",
+      "effect_by_argument_2_hex": {"00":"Off","01":"Static","02":"Breathing","03":"Spectrum cycling"}
+    },
+    "polling": {
+      "normal_replies_hex": {"00/85":"01","00/C0":"00 08"},
+      "power_saving_replies_hex": {"00/85":"01","00/C0":"00 20"},
+      "radio_cadence_measured": false
+    },
+    "sleep": {"class_hex":"07","command_hex":"83","request_hex":"00 00","seconds_by_reply_hex":{"00 3C":60,"03 84":900}},
+    "dim_timer_getter_verified": false,
+    "reference": "INFO.md"
+  },
   "request_padding": "zero",
   "expired_scan_example_hex": "02 01 02 DA 01",
   "other_receivers": "unverified",

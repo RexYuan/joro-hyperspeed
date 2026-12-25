@@ -33,6 +33,10 @@ The [controlled comparison](SYNAPSE.md) found wired mode `03 → 00 → 03` acro
 
 With the Joro active in slot two and the first slot inactive, repeated HyperSpeed queries returned level `FF` and charging flag `00`. The utility displays this as **100%, not charging**. Windows also had a stored 100% value for the Joro. Its freshness was unknown. These observations verify a response at one level. In [two short idle trials](BATTERY.md#two-short-idle-trials), battery readings stayed at 255. The slot was inactive at the first 16-minute check with power saving off and active with it on. Discharge tracking, charging transitions and idle power consumption remain unverified. See the [battery investigation and validation plan](BATTERY.md).
 
+## Onboard profiles
+
+The [two profile trials](JOURNAL.md#blue-cyan-and-wraparound-on-hyperspeed) identified all five slot numbers. Holding Fn shows the color across the keyboard, and Fn + right Alt cycles slots. The [live badge](MONITOR.md#onboard-profiles) uses the number reported over HyperSpeed. It cannot recover a Synapse profile name. Bluetooth notifications showed names even when the memory panel stalled. The wired panel opened a slot dropdown.
+
 ## Sleep and lighting
 
 The sleep setting changed from 900 to 60 seconds over HyperSpeed after the owner changed it in Synapse over Bluetooth. With Monitor closed, normal mode showed a roughly 60–64 second active interval. In power saving the receiver still indicated active 122 seconds after the first active sample. See the [slot sampling record](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling). Returning sleep to 15 minutes restored 900 seconds. The [separate dim timer](MONITOR.md#dimming-and-sleep-are-separate) produced visible dimming on Bluetooth with Synapse open and closed. We observed no dimming over the generic receiver at the same timeout, even with Monitor and Synapse closed.
@@ -113,7 +117,7 @@ On the active 2.4 GHz Joro we recorded profile 1 brightness at 0/255. The owner 
 
 ## Release readiness
 
-The portable C# implementation passed a live status check on the paired receiver and a missing-receiver check. The original 23 offline assertions grew to 62 with battery, information, lighting and power-saving checks. Tests use synthesized full frames based on observed prefixes. The separate wired diagnostic has its own [test coverage and limits](SYNAPSE.md#diagnostic-details). The working hardware pairing was preserved, so the distributed build has not performed a second fresh enrollment. Before a stable release, repeat from empty receivers on independent Windows hosts and record the hardware revisions, discovery outcome and reconnection tests. Do not publish serial numbers or raw input logs.
+The portable C# implementation passed a live status check on the paired receiver and a missing-receiver check. The original 23 offline assertions grew to 69 with profile tracking, battery, information, lighting and power-saving checks. Tests use synthesized full frames based on observed prefixes. The separate wired diagnostic has its own [test coverage and limits](SYNAPSE.md#diagnostic-details). The working hardware pairing was preserved, so the distributed build has not performed a second fresh enrollment. Before a stable release, repeat from empty receivers on independent Windows hosts and record the hardware revisions, discovery outcome and reconnection tests. Do not publish serial numbers or raw input logs.
 
 ## References
 

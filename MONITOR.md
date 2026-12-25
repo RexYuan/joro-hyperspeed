@@ -32,20 +32,20 @@ The header above the title shows the last validated 2.4 GHz connection. The orig
 | Polling setting | 1,000 Hz in normal operation. Reduced matches the observed power-saving pattern. The badge beside Refresh switches automatically between **Power saving ON** and **Power saving OFF**. A dash means the mode is unknown. The badge is inferred from polling codes. Actual radio cadence and keypress latency remain [unmeasured](REPORT.md#input-timing). |
 | Sleep timer | 15 minutes is the keyboard's idle setting. The monitor has its own one-minute pause. A change to 1 minute in Synapse over Bluetooth carried over to HyperSpeed. [One-minute experiment](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling). |
 | Backlight setting | Profile 1 reports 76/255, rounded to 30%. The bar is a meter, with its own timestamp. Effects and idle dimming can affect the visible light. |
-| Snapshot details | Expand this section for [firmware, mode, layout and raw values](INFO.md). These belong to the last full snapshot, so the polling and brightness details can lag behind the live readings. |
+| Snapshot details | Expand this section for [firmware, mode, layout and raw values](INFO.md). These belong to the last full snapshot, so the profile, polling and lighting details can lag behind the live readings. |
 
 **On-keyboard controls** lists physical shortcuts. Use **F10** to dim and **F11** to brighten, holding Fn for those shortcuts if the top row defaults to standard F1–F12. The [function-key preference](FAQ.md#do-settings-from-bluetooth-carry-over-to-hyperspeed) persisted in this test. Monitor does not read that preference. F8 and F9 affect the screen. One step up from zero on the tested keyboard produced 12/255 (5%). A step down restored zero. See the [Joro manual](https://dl.razerzone.com/master-guides/RazerSynapse4/JORO-00000717-en.pdf#page=9) for profiles and lighting effects.
 
 ## Updates and troubleshooting
 
-The power-saving badge, polling setting, lighting effect and brightness update about once per second. Other fields refresh about once a minute. **Refresh** requests a full snapshot immediately. Automatic reads pause while minimized or after one minute without PC input. Restore the window or resume activity to continue. Close the window to stop monitoring.
+The power-saving badge, polling setting, lighting effect and brightness update about once per second. The profile badge updates about every two seconds. Other fields refresh about once a minute. **Refresh** requests a full snapshot immediately. Automatic reads pause while minimized or after one minute without PC input. Restore the window or resume activity to continue. Close the window to stop monitoring.
 
 | Symptom | What to check |
 |---|---|
 | No active Joro | Check that typing works with the cable detached on HyperSpeed. Wake the keyboard. Failed reads clear the display and retry after five seconds while active. |
 | Missing or duplicate receiver | Connect only one generic `1532:00FD`. Mouse-specific receivers are unverified. |
 | Partial snapshot or dashes | An optional query failed validation. Other verified fields remain available. Wait for the connection to settle and press **Refresh**. |
-| Brightness unavailable | A different detected profile hides the profile 1 reading. Refresh after switching profiles. If detection fails, the bar still reads profile 1 explicitly. |
+| Brightness unavailable | A different detected profile hides the profile 1 reading. After switching, allow about two seconds for the profile badge to change. If detection fails, the bar still reads profile 1 explicitly. |
 | Receiver busy | Let the other Joro tool finish. Avoid running simultaneous copies. |
 
 Read-only monitoring uses active USB feature queries. It checks Windows idle time without recording keys, saves no brightness preferences and runs no tray process. The effect of regular reads on battery life is unmeasured. See [agent and developer notes](AGENTS.md#joro-monitor) for query validation and fallback behavior.
@@ -72,7 +72,7 @@ Hold **Fn** alone to see the current profile color without changing profiles. On
 
 One tap of Fn + right Alt from cyan returned to white (05 → 01). The first trial cycled through only white, red and green. The number of visible colors alone does not establish the contents of every slot.
 
-For a number, click Refresh and expand Snapshot details. The profile query runs with the full snapshot. The live lighting fields are specific to profile 1. The receiver query does not return Synapse profile names.
+Look below Refresh for a colored dot and a label such as **Profile 4 / Blue**. This badge tracks the active slot automatically. **Profile unknown** means a missing or unfamiliar response. A dash means there is no current reading. The original screenshot predates the badge. The live lighting fields are specific to profile 1. The receiver query does not return Synapse profile names.
 
 On Bluetooth, Synapse displayed different profile names even while the On-Board Memory panel showed four loading indicators. The wired USB panel allowed the owner to open a profile dropdown. If the panel stalls, try a USB data cable. On HyperSpeed, the owner observed profile switching without a Synapse notification.
 

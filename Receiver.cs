@@ -219,13 +219,30 @@ static class Protocol
         if(!Active(slots))throw new InvalidDataException("Unexpected receiver slot data.");
     }
 
-    internal static Snapshot TrackLive(Func<byte[],byte[]> exchange, bool includeLight)
+    internal static string ProfileColor(int number)
+    {
+        switch(number){
+            case 1:return "White";
+            case 2:return "Red";
+            case 3:return "Green";
+            case 4:return "Blue";
+            case 5:return "Cyan";
+            default:return "Unknown";
+        }
+    }
+
+    internal static Snapshot TrackLive(Func<byte[],byte[]> exchange, int profile, bool checkProfile)
     {
         RequireActive(exchange);
-        var live=new Snapshot { Light=-1 };
+        var live=new Snapshot { Light=-1, Profile=profile };
+        if(checkProfile){
+            // A single optional read. Retry on the next profile interval.
+            try { live.Profile=ReadInfo(exchange,5,0x84,1,1)[0]; }
+            catch(InvalidDataException){ live.Profile=-1; }
+        }
         live.DecodePolling(OptionalRead(()=>ReadInfo(exchange,0,0x85,1,1)),
                            OptionalRead(()=>ReadInfo(exchange,0,0xc0,1,2)));
-        if(includeLight){
+        if(live.Profile==1 || live.Profile==-1){
             var light=OptionalRead(()=>ReadInfo(exchange,0x0f,0x84,3,3,1,5));
             if(light!=null)live.Light=light[2];
             live.Effect=ReadEffect(exchange);
@@ -307,7 +324,7 @@ static class Protocol
                 BitConverter.ToString(rate)+" / "+BitConverter.ToString(rate2)+")",
             "Idle timer: "+seconds+" seconds"+(seconds%60==0?" ("+seconds/60+" min)":""),
             "Low battery threshold: raw "+threshold[0]+"/255",
-            "Profile query: "+BitConverter.ToString(profile)+" (tentative)",
+            "Profile query: "+BitConverter.ToString(profile)+" ("+ProfileColor(profile[0])+")",
             "Profile 1 backlight: "+light[2]+"/255",
             "Profile 1 lighting effect: "+snapshot.Effect,
             "Profile 1 game LED flag: "+game[2],

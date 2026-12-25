@@ -343,3 +343,9 @@ The owner observed no Synapse notification over HyperSpeed but reported white, r
 ### Blue, cyan and wraparound on HyperSpeed
 
 At 22:24:45 the receiver reported 01 twice. The owner selected blue and confirmed it on the keyboard. Two 9F / 05 / 84 queries at 22:26:47 returned 04. One Fn + right Alt tap selected cyan, which returned 05 twice at 22:27:07. The owner confirmed white after one more tap and both reads at 22:27:25 returned 01. Each pair was bracketed by successful active Joro slot checks. The starting profile was restored. These reads identify the selected slot. They do not enumerate the names or contents of stored profiles. The diagnostic made no profile writes.
+
+### Automatic profile badge and documentation review
+
+The dashboard originally showed the profile only in the full snapshot. The new badge shows the active number and color. A validated 05/84 read runs every other live sample, bracketed by active-slot checks. Failed replies clear the badge to unknown without repeated requests in the same sample. Other valid readings remain available. Unknown numeric codes and slots 2–5 hide profile 1 lighting. The older screenshot remains as an example of real hardware readings.
+
+The offline suite passed 69 protocol checks plus dashboard tests including color transitions, wraparound, invalid replies and stale data. The first live check found the remembered keyboard inactive. The earlier hardware traces validate the codes independently of the new UI. The documentation review updated the user and agent guides, the report and the machine-readable protocol examples.

@@ -208,13 +208,28 @@ static class Tests
         var frames=new Queue<byte[]>(new[]{active,legacy,saving,lit,cycle,active,
             active,legacy,normal,active,active,legacy,lit,lit,lit,lit,cycle,active});
         Func<byte[],byte[]> next=q=>frames.Dequeue();
-        var live=Protocol.TrackLive(next,true);
+        var live=Protocol.TrackLive(next,1,false);
         Check(live.Reduced && live.Light==12,"live power saving and light");
         Check(live.Effect=="Spectrum cycling","live cycling effect");
-        live=Protocol.TrackLive(next,false);
+        live=Protocol.TrackLive(next,2,false);
         Check(live.OneK && !live.Reduced && live.Light==-1,"live restore without profile 1");
-        live=Protocol.TrackLive(next,true);
+        live=Protocol.TrackLive(next,1,false);
         Check(!live.OneK && !live.Reduced && live.Light==12 && frames.Count==0,"invalid polling clears mode only");
+        string[] colors={"Unknown","White","Red","Green","Blue","Cyan"};
+        for(int n=1;n<=5;n++){
+            frames.Enqueue(active);
+            frames.Enqueue(Reply("00 02 9F 00 00 00 01 05 84 0"+n));
+            frames.Enqueue(legacy);frames.Enqueue(normal);
+            if(n==1){frames.Enqueue(lit);frames.Enqueue(cycle);}
+            frames.Enqueue(active);
+            live=Protocol.TrackLive(next,5,true);
+            Check(live.Profile==n && Protocol.ProfileColor(n)==colors[n] && live.OneK &&
+                live.Light==(n==1?12:-1) && frames.Count==0,"profile "+colors[n]);
+        }
+        frames=new Queue<byte[]>(new[]{active,Reply("00 04 9F 00 00 00 01 05 84 00"),legacy,normal,lit,cycle,active});
+        live=Protocol.TrackLive(next,4,true);
+        Check(live.Profile==-1 && live.OneK && live.Light==12 && frames.Count==0,"profile failure isolated");
+        Check(Protocol.ProfileColor(6)=="Unknown" && Protocol.ProfileColor(0)=="Unknown","unrecognized profiles");
         LightTest("one brightness step","12",active,lit,active);
         LightTest("backlight restored","0",active,Reply("00 02 9F 00 00 00 03 0F 84 01 05 00"),active);
         LightTest("inactive light guard","Wake",Reply("00 02 1F 00 00 00 31 00 BF 02 00 00 FD 00 02 DA"));

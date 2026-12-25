@@ -18,7 +18,7 @@ static class MonitorApp
     static Button Btn(string name) { return Get<Button>(name); }
     static void Text(string name,string value) { Get<TextBlock>(name).Text=value; }
     static readonly DispatcherTimer timer=new DispatcherTimer { Interval=TimeSpan.FromSeconds(1) };
-    static bool busy, closed, pending, paused;
+    static bool busy, closed, pending, paused, profileDue;
     static DateTime nextSnapshot, retryAfter;
     static Protocol.Snapshot snapshot;
 
@@ -57,6 +57,13 @@ static class MonitorApp
     }
     static void Live(Protocol.Snapshot info)
     {
+        int number=info==null?-1:info.Profile;
+        if(snapshot!=null)snapshot.Profile=number;
+        string color=Protocol.ProfileColor(number);
+        Text("ProfileLabel",info==null?"Profile --":color=="Unknown"?"Profile unknown":"Profile "+number+" / "+color);
+        Get<System.Windows.Shapes.Ellipse>("ProfileDot").Fill=number==1?Brushes.White:
+            number==2?Brushes.Tomato:number==3?Brushes.LimeGreen:number==4?Brushes.DodgerBlue:
+            number==5?Brushes.Cyan:Brushes.Gray;
         bool on=info!=null && info.Reduced;
         bool off=info!=null && info.OneK;
         Text("Rate",info==null?"--":off?"1,000 Hz":on?"Reduced":"Unknown");
@@ -64,7 +71,7 @@ static class MonitorApp
         Get<TextBlock>("Saving").Foreground=on?Brushes.Gold:off?Brushes.Aquamarine:Brushes.LightGray;
         Light(CanReadLight()?info.Light:-1);
         Text("Effect",CanReadLight() && info.Effect!=null?"Effect: "+info.Effect:"");
-        if(info!=null && !CanReadLight())Text("Raw","Only profile 1 brightness is available.");
+        if(info!=null && !CanReadLight())Text("Raw","Brightness and effect are only verified for profile 1.");
     }
     static void Display(Protocol.Snapshot info)
     {
@@ -106,12 +113,15 @@ static class MonitorApp
                 var info=await Task.Run(()=>Query<Protocol.Snapshot>(Protocol.Dashboard));
                 if(closed)return;
                 Display(info);
+                profileDue=false;
                 nextSnapshot=DateTime.UtcNow.AddMinutes(1);
                 Text("State",(info.Details.StartsWith("Partial")?"Partial snapshot at ":"Snapshot at ")+
                     DateTime.Now.ToString("T")+"    /    1532:00FD    /    Joro 02DA");
             } else {
-                bool light=CanReadLight();
-                var live=await Task.Run(()=>Query<Protocol.Snapshot>(q=>Protocol.TrackLive(q,light)));
+                int previous=snapshot.Profile;
+                bool readProfile=profileDue;
+                profileDue=!profileDue;
+                var live=await Task.Run(()=>Query<Protocol.Snapshot>(q=>Protocol.TrackLive(q,previous,readProfile)));
                 if(!closed)Live(live);
             }
             if(!closed)Link("JORO CONNECTED",Brushes.Aquamarine);
@@ -160,7 +170,7 @@ static class MonitorApp
         }
         Light(0);
         if(Get<TextBlock>("Brightness").Text!="0%")throw new Exception("Brightness update failed");
-        var live=new Protocol.Snapshot { Light=12, Effect="Spectrum cycling" };
+        var live=new Protocol.Snapshot { Light=12, Profile=1, Effect="Spectrum cycling" };
         live.DecodePolling(new byte[]{1},new byte[]{0,0x20});Live(live);
         if(Get<TextBlock>("Effect").Text!="Effect: Spectrum cycling")throw new Exception("Effect update failed");
         if(Get<TextBlock>("Rate").Text!="Reduced" || Get<TextBlock>("Saving").Text!="Power saving ON")throw new Exception("Power saving display failed");
@@ -172,6 +182,13 @@ static class MonitorApp
         if(!CanReadLight() || Get<TextBlock>("Power").Text!="--")throw new Exception("Partial dashboard failed");
         sample.Profile=2;Display(sample);
         if(CanReadLight() || Get<TextBlock>("Brightness").Text!="--")throw new Exception("Profile guard");
+        foreach(int n in new[]{2,3,4,5,1}){
+            live.Profile=n;Live(live);
+            if(Get<TextBlock>("ProfileLabel").Text!="Profile "+n+" / "+Protocol.ProfileColor(n)
+                || CanReadLight()!=(n==1))throw new Exception("Profile change failed");
+        }
+        live.Profile=99;Live(live);
+        if(Get<TextBlock>("ProfileLabel").Text!="Profile unknown" || CanReadLight())throw new Exception("Unknown profile");
         LinkError(new InactiveJoroException());
         if(CanReadLight() || !Get<TextBlock>("Link").Text.EndsWith("JORO DISCONNECTED"))throw new Exception("Stale reading");
         LinkError(new MissingReceiverException());
@@ -190,7 +207,8 @@ static class MonitorApp
             if(args.Length>0 && args[0]=="check"){
                 var s=Query<Protocol.Snapshot>(Protocol.Dashboard);Display(s);
                 Console.WriteLine(s.Details);
-                Live(Query<Protocol.Snapshot>(q=>Protocol.TrackLive(q,CanReadLight())));
+                Live(Query<Protocol.Snapshot>(q=>Protocol.TrackLive(q,s.Profile,true)));
+                Console.WriteLine(Get<TextBlock>("ProfileLabel").Text);
                 Console.WriteLine(Get<TextBlock>("Saving").Text+" / "+Get<TextBlock>("Rate").Text+" / "+Get<TextBlock>("Brightness").Text);
                 win.Close();return 0;
             }

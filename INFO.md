@@ -12,13 +12,13 @@ With one generic `1532:00FD` connected, wake the paired keyboard on 2.4 GHz and 
 | Firmware | 1.03 | The two bytes agree with the major and minor version of [Razer's Joro 1.03.00_r1 updater](https://mysupport.razer.com/app/answers/detail/a_id/19909/). They do not identify the full build or receiver firmware. |
 | Low battery threshold | 22/255 | Approximately 8.6% on a linear scale. The actual warning point and rounding are unverified. |
 | Battery | 255/255, charging flag 0 | Only this level has been verified on hardware. |
-| Profile query | 01 through 05 | [Fn + right Alt](MONITOR.md#onboard-profiles) changed the number in a follow-up trial. Hold Fn alone to check the color. |
+| Profile query | 01 through 05 | [Fn + right Alt](MONITOR.md#onboard-profiles) changed the number in a follow-up trial. Hold Fn alone to check the color. Monitor checks the slot every other live sample. The CLI prints the numeric code and color once. |
 | Game LED flag | 0 | Indicator query only. No conclusion about Snap Tap, key filtering or remaps. |
 | Device mode | 00 | Likely normal operation. This field does not identify the wireless transport or Gaming Mode. |
 | Physical keyboard layout | 01 | US English (en_US), confirmed against the owner's key legends and Enter key. |
 | Edition | 00 | Possibly black. The case is black, but a default zero would look the same on this sample. |
 
-The owner confirmed the two Bluetooth settings after the HyperSpeed reads. This is one matching configuration. To test whether changes propagate, an owner could record a baseline, change one value through Synapse on Bluetooth, return to HyperSpeed, compare and restore it. We did not change any setting for this investigation.
+The first readings matched the settings configured over Bluetooth. Later, the owner changed the sleep timer in Synapse and used physical shortcuts to switch profiles and lighting. The receiver queries remained read-only. The separate [dim timer test](MONITOR.md#dimming-and-sleep-are-separate) produced a different outcome from sleep.
 
 ## Device mode and physical layout
 
