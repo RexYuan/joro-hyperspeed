@@ -1,0 +1,49 @@
+# Razer Joro 2.4 GHz pairing FAQ
+
+## Can I pair a Razer Joro directly to a HyperSpeed dongle without a mouse?
+
+Yes. One Razer Joro (RZ03-0236) paired directly to an unprovisioned generic Razer HyperSpeed replacement USB receiver (1532:00FD). The receiver's first slot stayed inactive. No mouse was needed to set it up or to type afterward. The pairing survived receiver reconnection and keyboard power cycling. [Hardware test report](REPORT.md)
+
+## Which dongle should I look for?
+
+The tested device reported **Razer Unify Dongle** to Windows. Its casing says **2.4 HyperSpeed** and **RAZER**. There is no printed “Unify” marking. See the [front, back and end photos](README.md#which-dongle).
+
+In Windows Device Manager, look under **Properties → Details → Hardware Ids** for `VID_1532&PID_00FD`. To identify the right entry, watch which device disappears when you unplug the idle receiver and returns when reconnected. Never interrupt a firmware update. A listing or photograph alone cannot establish compatibility. This project has no verified shopping SKU.
+
+## I already have a dongle from a mouse. Can I use that?
+
+Unknown. A receiver assigned to a mouse can remain model-specific even with the mouse off. This utility accepts only the generic 00FD receiver with the observed empty slot state. A different USB PID does not prove that the radio is incompatible. See [investigating other receivers](AGENTS.md) before proposing support. Do not replace the PID in the code and try it.
+
+## Why does my Joro disappear from Synapse 4 on 2.4 GHz?
+
+The owner reproduced this after successful direct pairing on the generic 1532:00FD receiver. The Joro was absent from Synapse 4 over 2.4 GHz, appeared on Bluetooth, and disappeared again when switched back to 2.4 GHz. Normal keyboard input over the receiver had already been verified. If typing works, absence from Synapse alone is not a reason to re-pair or flash the receiver.
+
+For access to the Joro in Synapse 4, enable host Bluetooth and briefly tap the existing F1, F2 or F3 slot for that computer. To return to HyperSpeed, briefly press F1 and F3 together. Whether settings changed over Bluetooth carry over to 2.4 GHz was not tested. We do not know which Synapse rule or receiver behavior causes the visibility difference.
+
+## Why is Joro missing from the USB HyperSpeed Dongle Utility? Why is Synapse pairing greyed out?
+
+The inspected replacement utility v1.00.16_r1 had 31 model-specific profiles and no Joro entry. Selecting a different product can start a firmware workflow. The exact Synapse 4 enablement rule remains unknown. On the tested 00FD, the receiver accepted direct enrollment despite those UI limitations. [Investigation journal](JOURNAL.md)
+
+## How do I enable HyperSpeed or switch back from Bluetooth?
+
+For first pairing, leave the cable out, put the Joro in wireless mode and start the [Windows utility](README.md#quick-start). Type PAIR using another input method. When the scan begins, hold **F1 + F3 together for three seconds**. Once paired, a brief press of both keys switched the tested Joro back to HyperSpeed. Tap a single existing slot key to use Bluetooth. Avoid long-pressing a Bluetooth slot you want to keep.
+
+## Do I need Synapse, a firmware update or a paid AI account?
+
+The utility runs locally without Synapse or AI. The tested Joro already supported HyperSpeed. Neither device was flashed during the investigation. The minimum compatible firmware version is unknown. A USB revision number is not a reliable firmware version. Consult [Razer's Joro FAQ](https://www.razer.com/gaming-keyboards/razer-joro) for official support.
+
+## Will the Joro work on macOS or Linux?
+
+The owner confirmed typing on a Mac using the receiver paired on Windows. The launcher is Windows-only. Mac-side pairing and Linux operation have not been validated here.
+
+## Why does the tool say “slot occupied” or “no live Joro”?
+
+An inactive keyboard can still have a stored pairing. Wake the keyboard, tap F1 + F3 and run `Joro.cmd status` before retrying. The tool has no unpair or reset function. If the slot is empty, keep the Joro close and hold the shortcut during a fresh scan. The receiver can retain the keyboard ID after discovery expires. A cached result is insufficient evidence of live discovery.
+
+## How do I prove I'm typing over 2.4 GHz?
+
+Keep an alternate input method available. Detach the cable and temporarily disable host Bluetooth if safe. Type harmless text in a local editor. Remove the idle receiver and verify that Joro input stops. Reconnect it and confirm typing resumes without pairing again. Repeat after a keyboard power cycle and restore the host's original Bluetooth setting. The removal negative control is recommended for replication.
+
+## Is this production-ready?
+
+This is a community preview. The working enrollment used an interactive predecessor. The distributed C# build was checked against live receiver status and offline test cases. Independent fresh enrollments are still needed. [Share a sanitized result](COMPATIBILITY.md).

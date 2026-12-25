@@ -1,18 +1,18 @@
-# Joro HyperSpeed
+# Razer Joro HyperSpeed pairing without a mouse
 
-Pair a **Razer Joro (RZ03-0236)** directly to an **unprovisioned generic Razer HyperSpeed replacement dongle** on Windows. No Razer mouse, firmware flashing, Synapse installation or background service required.
+**Can I use the Razer Joro (RZ03-0236) over 2.4 GHz without owning a compatible Razer mouse?**
+
+**Yes, with the tested unprovisioned generic Razer HyperSpeed replacement USB dongle (`1532:00FD`).** Its second slot accepted the Joro while the first stayed inactive. On Windows, run [Joro.cmd](Joro.cmd), type **PAIR** when prompted, then hold **F1 + F3** together for three seconds during discovery. No firmware flash, Synapse installation or background service is required.
+
+**Synapse 4 limitation:** On the tested setup, the Joro worked for typing over 2.4 GHz but **did not appear in Synapse 4**. It appeared after switching to Bluetooth and disappeared again on returning to HyperSpeed. For Synapse access, tap an existing Bluetooth slot (F1, F2 or F3). Briefly press **F1 + F3 together** to return to 2.4 GHz. [What was tested](FAQ.md#why-does-my-joro-disappear-from-synapse-4-on-24-ghz)
+
+**Check the receiver first.** The Joro can be missing from the Razer USB HyperSpeed Dongle Utility and the Synapse 4 pairing button can be disabled. Check Device Manager for `USB\VID_1532&PID_00FD` before trying this workaround. A different PID, including a mouse-specific receiver, is **untested**. Do not pick a substitute keyboard in the official utility.
+
+[Download ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip) · [Quick start](#quick-start) · [FAQ](FAQ.md) · [HID protocol](PROTOCOL.md) · [Research other dongles](AGENTS.md)
 
 **Community preview · 0.1.0** · One keyboard and receiver pair tested. The owner also confirmed typing on a Mac after pairing on Windows. The tool itself runs on Windows only.
 
 <img src="joro-and-receiver.jpg" width="720" alt="The generic HyperSpeed USB receiver resting beside the Joro model label on the underside of the keyboard">
-
-## Investigation
-
-**14 min 20 s estimated effective AI time** to validate the hardware pairing with **GPT-6.3 Astra (medium)** in Codex. At standard API rates, the estimated token cost was **US$6.91** through the 09:20 hardware completion message. Actual billing may differ. The utility itself runs offline without AI.
-
-The investigation took 1 h 06 min 37 s elapsed, including 52 min 17 s with manual tests outstanding. The estimate subtracts those entire windows, including overlapping work. It is not metered model runtime.
-
-[Read the complete investigation journal](JOURNAL.md) · [Manual-test timing and calculation](JOURNAL.md#11-time-and-cost-ledger) · [Hardware report](REPORT.md)
 
 ## Which dongle?
 
@@ -51,10 +51,22 @@ This is an unsigned source distribution. Review the [launcher](Joro.cmd) and [co
 | No live Joro | Hold both keys during the scan, within a few inches of the receiver. Check that the keyboard supports HyperSpeed. |
 | Unconfirmed or invalid reply | Close other utilities and check status before retrying. Do not flash firmware to troubleshoot. |
 
+## Investigation
+
+**14 min 20 s estimated effective AI time** to validate the hardware pairing with **GPT-6.3 Astra (medium)** in Codex. Estimated token cost at standard API rates was **US$6.91** through the 09:20 hardware completion message. Actual billing may differ. The utility itself runs offline without AI.
+
+The investigation took 1 h 06 min 37 s elapsed, including 52 min 17 s with manual tests outstanding. The estimate subtracts those entire windows, including overlapping work. It is not metered model runtime.
+
+[Investigation journal](JOURNAL.md) · [Time and cost ledger](JOURNAL.md#11-time-and-cost-ledger) · [Hardware report](REPORT.md)
+
 ## Verify or develop
 
 From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 23 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status. Its only other mode is `pair`.
 
-[Hardware report and protocol](REPORT.md) · [Tests](Tests.cs) · [The Unlicense](LICENSE)
+The Joro appeared as **02DA** during live wireless discovery, **02CD** over USB and **02CE** over Bluetooth. The wireless ID identifies the keyboard model in the scan. It is not the USB receiver PID.
+
+For a receiver other than `1532:00FD`, start with the [agent and contributor guide](AGENTS.md). The [protocol notes](PROTOCOL.md) and [machine-readable reference](protocol.json) describe only the tested generic receiver. Share sanitized results using the [compatibility report template](COMPATIBILITY.md).
+
+[Tests](Tests.cs) · [The Unlicense](LICENSE)
 
 Independent community project. No affiliation with Razer. No vendor firmware or application binaries are included.

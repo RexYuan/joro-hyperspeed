@@ -172,6 +172,12 @@ The slot list was encouraging, but input could have been arriving over Bluetooth
 
 No operation wrote firmware to either device. The receiver stayed 1532:00FD. No custom write was directed at the Joro. The owner later explained why the receiver temporarily disappeared while we prepared the release. They were trying the paired receiver on a Mac. They reported that it worked there too. Pairing on macOS was never tested.
 
+### Follow-up observation after publication — Synapse 4 visibility
+
+The owner later checked the Joro in Synapse 4 while switching connection modes on the same setup. Over the directly paired 2.4 GHz receiver, the keyboard did not appear in Synapse. Switching to an existing Bluetooth connection made the Joro appear. Returning to 2.4 GHz made it disappear again.
+
+This is a separate issue from the disabled pairing button at the start of the investigation. We verified keyboard input and persistence over the receiver. We did not establish Synapse configuration support over that link. Bluetooth provided a way to make the device visible again. We did not test whether individual settings followed the keyboard across modes or identify the cause. This follow-up is outside the original timing and cost cutoff.
+
 ## 10. From one successful session to a public utility
 
 At 09:21:26 the owner asked whether the result was production-ready and requested a report and a low-friction public repository. The initial interactive code was tied to a particular USB port and laptop. It was useful as a lab record and unsuitable for strangers to run unchanged.

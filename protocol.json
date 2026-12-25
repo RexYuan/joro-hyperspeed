@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "scope": "Observed Windows HID workflow on one unprovisioned generic replacement receiver. Offline reference only.",
+  "receiver": {
+    "usb_id": "1532:00FD",
+    "bus_description": "Razer Unify Dongle",
+    "interface": "MI_00",
+    "usage_page_hex": "0001",
+    "usage_hex": "0002",
+    "feature_bytes_including_report_id": 91
+  },
+  "keyboard": {
+    "model": "Razer Joro RZ03-0236",
+    "wired_usb_id": "1532:02CD",
+    "bluetooth_pid_hex": "02CE",
+    "wireless_id_hex": "02DA"
+  },
+  "buffer": {
+    "offsets_zero_based": true,
+    "report_id": 0,
+    "status": 1,
+    "transaction": 2,
+    "payload_length": 6,
+    "command_class": 7,
+    "command": 8,
+    "payload_start": 9,
+    "checksum": 89,
+    "xor_inclusive": [
+      3,
+      88
+    ],
+    "success_hex": "02",
+    "class_hex": "00"
+  },
+  "operations": [
+    {
+      "name": "slots",
+      "transaction_hex": "1F",
+      "command_hex": "BF",
+      "length_bytes": 49,
+      "request_prefix_hex": "",
+      "response_prefix_hex": "02 00 00 FD 00 FF FF 00"
+    },
+    {
+      "name": "start",
+      "transaction_hex": "9F",
+      "command_hex": "46",
+      "length_bytes": 1,
+      "request_prefix_hex": "01",
+      "response_prefix_hex": "01"
+    },
+    {
+      "name": "scan",
+      "transaction_hex": "9F",
+      "command_hex": "C6",
+      "length_bytes": 16,
+      "request_prefix_hex": "",
+      "response_prefix_hex": "01 01 02 DA 01 00 00 00"
+    },
+    {
+      "name": "enroll",
+      "transaction_hex": "9F",
+      "command_hex": "41",
+      "length_bytes": 3,
+      "request_prefix_hex": "01 02 DA",
+      "response_prefix_hex": "01 02 DA"
+    },
+    {
+      "name": "verify",
+      "transaction_hex": "1F",
+      "command_hex": "BF",
+      "length_bytes": 49,
+      "request_prefix_hex": "",
+      "response_prefix_hex": "02 00 00 FD 01 02 DA 00"
+    }
+  ],
+  "request_padding": "zero",
+  "expired_scan_example_hex": "02 01 02 DA 01",
+  "other_receivers": "unverified",
+  "source": "PROTOCOL.md"
+}

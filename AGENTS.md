@@ -1,0 +1,74 @@
+# Investigating Razer Joro pairing on other HyperSpeed receivers
+
+Use this guide when someone asks whether a Razer Joro (RZ03-0236) can pair with a mouse-specific, previously provisioned or otherwise non-00FD dongle. It also applies to changes to the pairing utility. Keep the owner's existing devices usable.
+
+## What you can tell the owner now
+
+Direct, mouse-free pairing was demonstrated on one unprovisioned generic Razer HyperSpeed replacement USB receiver, 1532:00FD. The first entry stayed inactive. The Joro appeared as 02DA in the second entry. The tested keyboard still worked over Bluetooth and USB. A different receiver PID is **unverified**. The lack of a printed “Unify” label does not distinguish receiver families.
+
+Read [the test report](REPORT.md), [the failed attempts](JOURNAL.md), [the protocol](PROTOCOL.md) and [the source](Receiver.cs). Keep those observations scoped to the tested hardware. Treat [protocol.json](protocol.json) as reference data only.
+
+## 1. Define the actual question
+
+Separate these cases before designing an experiment.
+
+- Can the receiver deliver keyboard reports at all?
+- Can it add a keyboard while preserving a primary pairing?
+- Does the primary have to be awake during setup? During normal use?
+- Can a receiver that has **never** had a mouse enrolled accept a keyboard first?
+
+An owner turning a paired mouse off can answer part of the third question. It cannot establish the fourth. If a borrowed receiver once had a mouse paired, keep that history in the report.
+
+## 2. Identify the target without sending device-specific commands
+
+Ask the owner for the receiver's origin, current paired devices, acceptable changes and an alternative input method. Record the starting state in [COMPATIBILITY.md](COMPATIBILITY.md). If losing a pairing would be unacceptable, limit this run to inventory and existing evidence.
+
+On Windows, these commands enumerate present devices and HID interfaces. Filter locally before sharing output.
+
+```powershell
+pnputil /enum-devices /connected /bus USB /deviceids
+pnputil /enum-interfaces /enabled /class "{4d1e55b2-f16f-11cf-88cb-001111000030}"
+```
+
+1. With the receiver idle and no updater active, compare inventories before removal, while absent and after reinsertion. Have the owner perform physical changes. Identify the USB parent first, then its HID children. Distinguish the keyboard cable, internal keyboard, mouse and receiver.
+2. Keep the location path and instance IDs private. Record VID, PID, USB revision, bus description, interfaces, usage pages, report IDs and feature lengths. A placeholder serial cannot uniquely identify a receiver. If multiple targets match, stop until isolated.
+3. Use descriptor inspection such as HidD_GetPreparsedData and HidP_GetCaps where available. A mouse collection with a 91-byte feature report is a lead. A keyboard collection indicates an input path. Neither proves a compatible enrollment protocol.
+4. Note installed firmware only when available from a trustworthy existing source. USB REV and downloadable package versions are different facts.
+
+## 3. Collect model-specific evidence before proposing writes
+
+Start with the manufacturer's compatibility and multi-device instructions, the exact receiver PID in [OpenRazer](https://github.com/openrazer/openrazer), and existing pairing traces. The [USB research guide](https://github.com/openrazer/openrazer/wiki/Reverse-Engineering-USB-Protocol) explains differential capture. [Issue 1892](https://github.com/openrazer/openrazer/issues/1892) is useful for comparison with an already provisioned Naga V2 Pro. It does not demonstrate first-device enrollment on that receiver.
+
+If official software is available, inspect the matching product profile offline. Record how it identifies the receiver, which interface it opens, and whether model selection can initiate a bootloader or firmware workflow. Do not select a substitute model to see what happens.
+
+If the owner authorizes a capture, use only their isolated test receiver. Collect the minimum relevant USB control transfers. Avoid capturing keystrokes, unrelated traffic, radio secrets or personal identifiers. Keep raw captures local. Do not publicly attach a full bus recording.
+
+| Observation | Compare | What would distinguish the cases? |
+|---|---|---|
+| Idle vs official software open | Receiver queries and responses | Which reports repeat without user interaction? |
+| Idle vs start discovery vs expiry | Request, transaction, payload, elapsed time | Which state returns to idle? Does the last candidate remain cached? |
+| No candidate vs owner holding F1 + F3 | Changes in discovery responses | Does a stable ID appear only while that keyboard advertises? |
+| Before vs after an authorized normal enrollment | Persistent device entries and input behavior | Did a new keyboard entry appear? Did the primary remain intact? |
+| Primary awake vs asleep, if available | Same slot query and independent typing test | Is the observed dependency in the UI, enrollment or ordinary input? |
+
+Change one variable at a time. Label directions explicitly. In a Windows trace, account for whether the report ID byte is included. Compare header fields, echoed transaction, status, payload length and integrity checks against that model's own evidence. Distinguish a host request, a successful reply and a persistent state change. If a PID changes, stop and identify the new device before continuing.
+
+## 4. Implement a separate, testable receiver profile
+
+Do not broaden the shipped 00FD selector or substitute another PID in the existing enrollment request. Even a query uses a feature-report write on Windows. Require a model-specific source or observed official exchange before sending one. Do not send experimental commands to the Joro.
+
+- Keep transport selection separate from the per-model decoder. Start with an offline parser for sanitized samples. Preserve incomplete or unknown fields as unknown.
+- Define explicit rules for device selection, transactions, slot layout, discovery expiry, candidate identity, enrollment acknowledgment and verification. Keep unsupported models out of the default path.
+- Test the parser against observed positive **and** negative samples. Include a missing or duplicate receiver, occupied but sleeping primary, stale Joro result, different candidate, short reply, failed checksum, unplug mid-flow and an acknowledgment with unchanged slots.
+- Before live changes, establish ownership, acceptable risk and an empty destination slot. Maintain one verified handle. Require explicit pairing confirmation. Stop on disagreement, ambiguity, unexpected device changes or any firmware prompt. Do not erase the primary, reset pairings or flash firmware as part of this workflow.
+- If an unmodified official workflow already meets the owner's objective, document it. If the evidence is insufficient, report the missing observation instead of guessing a command.
+
+## 5. Validate and report
+
+Run `Joro.cmd test` on Windows for the existing offline suite. Add new fixture tests alongside [Tests.cs](Tests.cs) for any proposed model. Never clear a working receiver simply to rerun a test.
+
+Verify normal typing with the cable out and host Bluetooth off, using a safe fallback input method. Test receiver removal as a negative control, reconnection without repeating pairing, keyboard power cycling, wired input and Bluetooth input. Restore the owner's preferred mode and confirm any pre-existing primary still works. Report whether a mouse was ever required. Keep enrollment host and later typing hosts separate.
+
+Test Synapse visibility separately from keyboard input. On the original 00FD, the owner saw the Joro absent in Synapse 4 on 2.4 GHz, visible on Bluetooth and absent on returning to 2.4 GHz. Repeat that sequence on the same host if possible. Record the app version, whether typing still works and whether settings were actually tested. Do not infer a lost pairing or a specific software gate from a missing device tile.
+
+Submit a [compatibility report](COMPATIBILITY.md) with exact tested conditions, failures and confidence level. Add a README support claim only for physically verified outcomes. Preserve prior evidence, limitations and owner privacy. Never publish local paths, raw device serials, USB instance IDs, private logs or vendor firmware.
