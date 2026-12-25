@@ -2,151 +2,127 @@
 
 # Razer Joro HyperSpeed pairing without a mouse
 
-**Can I use the Razer Joro (RZ03-0236) over 2.4 GHz without owning a compatible Razer mouse?**
+Pair a **Razer Joro (RZ03-0236)** directly to a **generic Razer HyperSpeed replacement receiver (`1532:00FD`)** over 2.4 GHz. We verified this on one HyperSpeed-capable Joro and one unprovisioned receiver. Pairing needs no mouse, Synapse or firmware flash.
 
-**Yes, with the tested unprovisioned generic Razer HyperSpeed replacement USB dongle (`1532:00FD`).** Its second slot accepted the Joro while the first stayed inactive. On Windows, run [Joro.cmd](Joro.cmd), type **PAIR** when prompted, then hold **F1 + F3** together for three seconds during discovery. No firmware flash, Synapse installation or background service is required.
+[1. Identify the dongle](#1-identify-the-dongle) · [2. Pair the Joro](#2-pair-the-joro) · [3. Use Joro Monitor](#3-use-joro-monitor) · [Troubleshooting](#troubleshooting) · [Documentation](#documentation)
 
-**Synapse 4 limitation:** On the tested setup, the Joro worked for typing over 2.4 GHz but **did not appear in Synapse 4**. It appeared after switching to Bluetooth and disappeared again on returning to HyperSpeed. For Synapse access, tap an existing Bluetooth slot (F1, F2 or F3). Briefly press **F1 + F3 together** to return to 2.4 GHz. [What was tested](FAQ.md#why-does-my-joro-disappear-from-synapse-4-on-24-ghz)
+<a name="which-dongle"></a>
 
-**Which onboard profile is active?** Hold **Fn** alone to see the profile color across the keyboard. Hold **Fn** and tap **right Alt** to cycle. We verified [all five receiver profile codes](MONITOR.md#onboard-profiles) over HyperSpeed, including the change from cyan (05) back to white (01).
+## 1. Identify the dongle
 
-**Prefer regular F1–F12 keys?** The owner set the top row to standard function keys in Synapse over Bluetooth, closed Synapse and switched to HyperSpeed. F1–F12 still worked without holding Fn. [Which settings carry over?](FAQ.md#do-settings-from-bluetooth-carry-over-to-hyperspeed)
+The tested receiver was **unprovisioned**. It had never been configured for a specific mouse or keyboard. Its casing says **2.4 HyperSpeed** and **RAZER**. Windows may call it **Razer Unify Dongle**, even though “Unify” is nowhere on the casing.
 
-**Already paired? Get Joro Monitor for Windows**
+1. Plug the receiver into your Windows PC and open **Device Manager**.
+2. Expand **Universal Serial Bus controllers** and look for the receiver. If you're unsure which entry it is, watch which one disappears and returns when you unplug and reconnect the idle receiver. Never interrupt an update.
+3. Right-click the entry and choose **Properties → Details → Hardware Ids**. Look for `USB\VID_1532&PID_00FD`.
 
-Use this read-only dashboard on 64-bit Windows with .NET Framework 4.8. For first-time pairing, follow the [quick start](#quick-start) instead.
-
-1. Click **[Download JoroMonitor.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroMonitor.exe)** and save it to **Downloads**. If GitHub opens a file page, click the **Download raw file** arrow. You only need this one file.
-2. Plug in your paired receiver, unplug the keyboard cable and wake the Joro. If it is on Bluetooth, briefly press **F1 + F3** together.
-3. Open **File Explorer → Downloads** and double-click **JoroMonitor.exe**. Look for **JORO CONNECTED** at the top.
-
-The portable app is unsigned. [Check the file hash or build from source](MONITOR.md#open-the-dashboard). [Screenshot](monitor-preview.png) · [User guide](MONITOR.md) · [Agent guide](AGENTS.md#joro-monitor)
-
-**What polling rate does the Joro report?** In normal operation, two HyperSpeed queries both indicated **1,000 Hz** without any manual polling adjustment. With **Fn + Esc** power saving on, Monitor automatically shows **Power saving ON** and **Reduced**. The backlight setting can stay above zero while the keys are dark. [Power-saving test](MONITOR.md#power-saving-test). The receiver and wired Joro also requested a 1 ms USB interval. Actual radio cadence, switch scanning and physical keypress latency remain unmeasured. [Timing tests](REPORT.md#input-timing)
-
-**Check settings without switching to Bluetooth.** With the keyboard awake on HyperSpeed and its cable detached, run `Joro.cmd info` in Command Prompt or `.\Joro.cmd info` in PowerShell. Changing the sleep timer from 15 minutes to 1 in Synapse over Bluetooth carried over to HyperSpeed. [Timed sleep test](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling).
-
-**The keys stayed bright past the one-minute dim timer on HyperSpeed.**[^dimming] With dimming set to 1 minute and sleep set to 15 minutes, the keys stayed bright over the generic 1532:00FD receiver even with both Synapse and Monitor closed. Bluetooth dimmed with Synapse open or closed. [Test conditions and results](MONITOR.md#dimming-and-sleep-are-separate). The command also checks battery, firmware and polling. [Reading the results](INFO.md)
-
-**Check the receiver first.** The Joro can be missing from the Razer USB HyperSpeed Dongle Utility and the Synapse 4 pairing button can be disabled. Check Device Manager for `USB\VID_1532&PID_00FD` before trying this workaround. A different PID, including a mouse-specific receiver, is **untested**. Do not pick a substitute keyboard in the official utility.
-
-[Download ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip) · [Quick start](#quick-start) · [FAQ](FAQ.md) · [HID protocol](PROTOCOL.md) · [Research other dongles](AGENTS.md)
-
-**Community preview · 0.1.0** · One keyboard and receiver pair tested. The owner also confirmed typing on a Mac after pairing on Windows. The tool itself runs on Windows only.
-
-<img src="joro-and-receiver.jpg" width="720" alt="The generic HyperSpeed USB receiver resting beside the Joro model label on the underside of the keyboard">
-
-Already paired? [Check the battery without switching to Bluetooth](#check-the-joro-battery-over-hyperspeed).
-
-**Why is the tile missing?** On our installation Synapse detected the Unify dongle but found no usable device manifest for `00FD`. Its detector classified the receiver as unknown. Wired USB and Bluetooth reached the available state. HyperSpeed stayed at mode `00` and typing worked. [Log evidence and controlled comparison](SYNAPSE.md#where-discovery-fails)
-
-## Which dongle?
+**Continue only if the ID matches.** Similar-looking dongles can have different firmware. If yours has a different ID or came with a mouse, see [receiver compatibility](COMPATIBILITY.md). Don't select a substitute model in Razer's utility. It may reprogram the receiver.
 
 | Front | Back | End |
 |:---:|:---:|:---:|
 | ![Front marked 2.4 HyperSpeed](receiver-front.jpg) | ![Rear with regulatory markings](receiver-back.jpg) | ![End embossed RAZER](receiver-end.jpg) |
-| 2.4 HyperSpeed | Certification IDs | RAZER |
 
-**There is no “Unify” marking on the casing.** Windows reported **Razer Unify Dongle** as the USB product description on the test machine. Use the hardware ID **1532:00FD** to identify the receiver. Similar-looking dongles may have different firmware.
+<details>
+<summary>More photos of the tested receiver and keyboard</summary>
 
-The [receiver in use](generic-receiver.jpg) was still running generic firmware when we paired the Joro. A model-specific receiver with no mouse connected is a different starting point. Run `Joro.cmd status` from Command Prompt to check for an empty second slot. The USB ID stays the same after pairing.
+<img src="joro-and-receiver.jpg" width="360" alt="Receiver beside the model label on the underside of the Joro">
+<img src="generic-receiver.jpg" width="360" alt="Receiver plugged into a laptop">
 
-If a previously paired keyboard stops typing, start with [connection recovery](RECOVERY.md) before running the pairing workflow.
+</details>
 
-## Quick start
+<a name="quick-start"></a>
 
-1. Choose **Code → Download ZIP** on GitHub. Extract the entire ZIP to a local folder.
-2. Plug in **one** generic replacement receiver. Close other pairing utilities. Disconnect the Joro cable, switch the keyboard to wireless mode and keep it close. Keep other keyboards out of pairing mode.
-3. Double-click **Joro.cmd**. It builds the included C# source locally with the Windows .NET Framework compiler. If it reports an active Joro, you're done.
-4. For an empty receiver, type **PAIR** and press Enter using another input method, such as the laptop keyboard or Windows On-Screen Keyboard. During the scan, hold **F1 + F3 together for three seconds** on the Joro. Repeat at the next prompt if needed.
-5. When the tool reports an active Joro, try typing with the cable detached and PC Bluetooth temporarily off, if safe. Restore Bluetooth afterward. Unplug and reconnect the receiver to check persistence.
+## 2. Pair the Joro
 
-**Daily use:** Tap **F1 + F3 together** to return to HyperSpeed from Bluetooth. Tap one existing Bluetooth slot key (F1, F2 or F3) to switch back. You can close the utility.
+You’ll need **64-bit Windows with the .NET Framework 4.8 compiler**, a spare receiver you own and a second input method such as the laptop keyboard or Windows On-Screen Keyboard. If this Joro was paired before and stopped typing, try [connection recovery](RECOVERY.md) first.
 
-## Before you run it
+> **Before pairing**
+>
+> This tool uses undocumented commands and can persist on the receiver. There is no tested undo procedure. The tool refuses to overwrite an occupied or unfamiliar slot. It identifies the keyboard model without checking the serial number, so keep other Joros out of pairing mode.
 
-This unofficial tool uses undocumented receiver commands. Pairing can persist on the receiver. Use a spare generic receiver you own. The tool does not authenticate an individual keyboard by serial number. Keep other Joros away. It refuses an occupied or unfamiliar slot and contains no reset, unpair or firmware commands. There is no tested undo procedure. Avoid selecting a substitute model in the official replacement utility, which can start firmware provisioning.
+1. **[Download the project ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip)** and choose **Extract All**. Keep the files together.
+2. **Prepare the hardware.** Connect only one generic receiver. Close Monitor and other pairing utilities. Unplug the Joro's USB cable, set the keyboard to wireless and place it close to the receiver.
+3. **Double-click `Joro.cmd`** in the extracted folder. It compiles the [source](Receiver.cs) locally and checks the receiver. No administrator rights are required. If it says **Joro active**, skip to step 6.
+4. **Confirm the empty slot.** When prompted, type `PAIR` using your other keyboard and press Enter. Press Enter alone to cancel.
+5. **When the scan starts, hold F1 + F3 together on the Joro for three seconds.** Repeat only if another scan prompts you.
+6. **Verify typing.** Once the tool reports **Joro active**, leave the cable detached. If safe, temporarily turn off PC Bluetooth and type in a blank document. Restore Bluetooth afterward. You can close the tool.
 
-This is an unsigned source distribution. Review the [launcher](Joro.cmd) and [code](Receiver.cs) before running. Requires a 64-bit Windows installation with the .NET Framework 4.x compiler. No downloads, admin rights or PowerShell policy changes are part of the procedure. If your system blocks execution, stop and follow your organization's policy.
+**For everyday switching, tap the keys briefly.** Tap **F1 + F3 together** to return to HyperSpeed. Tap **F1**, **F2** or **F3** alone to use an existing Bluetooth slot. The three-second hold is for pairing.
 
-## Joro Monitor
+<a name="joro-monitor"></a>
 
-**Read-only.** Joro Monitor displays what the receiver reports. It cannot pair devices, change settings or update firmware. The backlight bar is a meter. The shortcuts shown in the window are keys you press on the keyboard.
+## 3. Use Joro Monitor
 
-With one paired `1532:00FD` receiver connected, unplug the keyboard cable and wake the Joro on HyperSpeed. **[Download JoroMonitor.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroMonitor.exe)** and run it directly on Windows. The portable build is unsigned. [Check its SHA-256](MONITOR.md#open-the-dashboard) or build locally with **[Monitor.cmd](Monitor.cmd)** in the extracted folder. The separate `Joro.cmd` launcher starts the pairing workflow.
+**Joro Monitor is optional and read-only.** It shows connection status, battery estimate, polling setting, sleep interval, profile and lighting. The keyboard works with Monitor closed.
 
-<img src="monitor-preview.png" width="720" alt="Joro Monitor connected over HyperSpeed 2.4 GHz with power saving off, Profile 1 / White, 100% battery, 1,000 Hz polling, a 15-minute sleep interval and spectrum cycling at 90% brightness">
+1. Find **JoroMonitor.exe** in the extracted folder. If you only need Monitor, [download JoroMonitor.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroMonitor.exe) to **Downloads**. If GitHub opens a file page, click **Download raw file**.
+2. Connect the paired receiver, detach the keyboard cable and wake the Joro. If it’s on Bluetooth, briefly tap **F1 + F3** together.
+3. **Double-click JoroMonitor.exe** and look for **JORO CONNECTED** at the top. The portable app is unsigned. You can [verify its SHA-256](MONITOR.md#open-the-dashboard) or run [Monitor.cmd](Monitor.cmd) from the extracted folder to build it locally.
 
-*Joro Monitor on Windows 11, connected over HyperSpeed with Profile 1 (White) and spectrum cycling at 90% brightness. The dashboard is read-only. Last updated in the footer tracks live readings. Expand Snapshot details to see when the full snapshot was taken.*
+<img src="monitor-preview.png" width="720" alt="Joro Monitor on Windows 11 showing a connected Joro, Profile 1 White, 100% battery estimate, 1,000 Hz polling, 15-minute sleep interval and spectrum cycling at 90% brightness">
 
-The [HyperSpeed 2.4 GHz connection indicator](MONITOR.md#connection-indicator), power-saving badge, polling setting, [lighting effect](MONITOR.md#lighting-effects) and brightness update automatically about once a second while monitoring is active. The active profile badge updates about every two seconds and shows both number and color. Lighting follows the selected profile. Monitor rereads the sleep timer on a profile change and at each minute refresh. On our setup [sleep behaved as a shared setting](MONITOR.md#profile-lighting-and-sleep). Red and green reported different lighting and the same timer. **Sleep interval** displays a duration even when the Synapse switch is off. The [enable state is unverified](MONITOR.md#automatic-sleep-switch). **Refresh** requests a new snapshot. Minimize the app to pause automatic reads. On the tested PC, readings recovered automatically after receiver reconnection and keyboard wake. [Idle trials and limits](MONITOR.md#recovery-and-idle-behavior). [How to interpret the readings and troubleshoot](MONITOR.md)
-
-## Check the Joro battery over HyperSpeed
-
-Leave the receiver plugged in, disconnect the keyboard cable and wake the Joro on 2.4 GHz. Double-click [Battery.cmd](Battery.cmd) or open Command Prompt in the extracted folder and run
-
-```cmd
-Joro.cmd battery
-```
-
-In PowerShell use `.\Joro.cmd battery`. The command reads once and exits. You can use it while the Joro is missing from Synapse 4. It leaves pairing and power settings alone.
-
-Our tested generic receiver returned this result.
-
-```text
-Joro battery estimate: 100% (raw 255/255), not charging.
-```
-
-**Experimental.** So far we've seen only the full-scale reading on one pair. We haven't verified whether it changes as the battery drains. If the command reports no active Joro, check that typing works over HyperSpeed, then retry. You don't need to re-pair.
-
-[Pending Bluetooth comparison and recording sheet](BATTERY.md#current-bluetooth-first-comparison) · [Troubleshooting](BATTERY.md) · [Notes for tray app developers and AI agents](BATTERY.md#building-a-tray-indicator)
+**Last updated** tracks live readings. Expand **Snapshot details** to check when the full snapshot was taken, or click **Refresh** to request a new snapshot. Automatic checks pause when minimized or after a minute of inactivity. [Monitor guide](MONITOR.md)
 
 ## Troubleshooting
 
-| Message | Next step |
+| What you see | What to do |
 |---|---|
-| Found 0 | Check Device Manager → Properties → Details → Hardware Ids for `VID_1532&PID_00FD`. Other receiver models are unsupported. |
-| Found more than one | Unplug every other matching receiver. |
-| Slot occupied or unfamiliar | Wake the Joro and tap F1 + F3. Check status. An inactive pairing can still be stored. |
-| No live Joro | Hold both keys during the scan, within a few inches of the receiver. Check that the keyboard supports HyperSpeed. |
-| Unconfirmed or invalid reply | Close other utilities and check status before retrying. Do not flash firmware to troubleshoot. |
+| No receiver or multiple receivers | Check the [hardware ID](#1-identify-the-dongle) and connect exactly one matching receiver. |
+| Slot occupied or unfamiliar | Wake the Joro, tap **F1 + F3** and follow [connection recovery](RECOVERY.md). An inactive pairing can still be stored. |
+| No live Joro found | Check that the keyboard supports HyperSpeed. Move it closer and hold **F1 + F3** during the scan. |
+| Enrollment unconfirmed or unexpected reply | Close other utilities and run `Joro.cmd status` before retrying. Avoid firmware changes. |
+| Monitor shows JORO DISCONNECTED | Check that the keyboard is awake, the cable is detached and HyperSpeed typing works. [Connection indicators](MONITOR.md#connection-indicator) |
+| Joro absent from Synapse 4 | This happened on our generic receiver even while typing worked. Use Bluetooth or wired USB to access Synapse. [Discovery findings](SYNAPSE.md) |
 
-## Investigation
+## Settings and limitations
 
-[Experiment index](EXPERIMENTS.md) · [Complete journal](JOURNAL.md) · [Connection recovery](RECOVERY.md) · [Agent instructions](AGENTS.md) · [Protocol examples](protocol.json)
+- **Profiles and function keys.** Hold **Fn** to see the profile color across the keyboard. Press **Fn + Right Alt** to cycle profiles. The regular F1–F12 preference set in Synapse over Bluetooth carried over to HyperSpeed. [Settings that carried over](FAQ.md#do-settings-from-bluetooth-carry-over-to-hyperspeed)
+- **Polling and power saving.** The keyboard reported **1,000 Hz** in normal mode. **Fn + Esc** toggled power saving, which Monitor showed as **Reduced**. The backlight went dark while the saved brightness stayed above zero. We did not measure radio cadence or keypress latency. [Timing tests](REPORT.md#input-timing)
+- **Sleep and dimming.** The sleep interval carried over from Bluetooth and appeared shared across profiles. A reported interval alone cannot confirm sleep is enabled. In the [one-minute dimming test](MONITOR.md#dimming-and-sleep-are-separate), Bluetooth dimmed while HyperSpeed stayed bright after 75 seconds.[^dimming]
 
-**14 min 20 s estimated effective AI time** to validate the hardware pairing with **GPT-6.3 Astra (medium)** in Codex. Estimated token cost at standard API rates was **US$6.91** through the 09:20 hardware completion message. Actual billing may differ. The utility itself runs offline without AI.
+<a name="check-the-joro-battery-over-hyperspeed"></a>
 
-The investigation took 1 h 06 min 37 s elapsed, including 52 min 17 s with manual tests outstanding. The estimate subtracts those entire windows, including overlapping work. It is not metered model runtime.
+## Command-line checks
 
-[Investigation journal](JOURNAL.md) · [Time and cost ledger](JOURNAL.md#11-time-and-cost-ledger) · [Hardware report](REPORT.md)
+Open Command Prompt in the extracted folder. In PowerShell, prefix each command with `.\`. These commands do not start pairing.
 
-## Verify or develop
+| Command | Result |
+|---|---|
+| `Joro.cmd status` | Check whether the Joro is active or the second slot is empty. |
+| `Joro.cmd battery` | Read the battery estimate and charging flag once. You can also double-click [Battery.cmd](Battery.cmd). |
+| `Joro.cmd info` | Read firmware, device mode, physical layout, polling and power settings. |
+| `Joro.cmd test` | Run 74 offline checks without accessing USB devices. |
+| `Monitor.cmd test` | Run the dashboard's offline checks. |
 
-From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 74 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status.
+**Battery readings are experimental.** The tested receiver reported 100% (255/255). We haven't yet verified how the estimate changes as the battery drains.
 
-`Joro.cmd info` also reports [device mode and physical layout](INFO.md#device-mode-and-physical-layout). The tested Joro reported likely normal operation (`00`) and US English keys (`01`). The second layout byte (`00`) may indicate a black edition. These fields do not determine the Windows input language or Snap Tap status.
+## Documentation
 
-The Joro appeared as **02DA** during live wireless discovery, **02CD** over USB and **02CE** over Bluetooth. The wireless ID identifies the keyboard model in the scan. It is not the USB receiver PID.
+| Guide | What you'll find |
+|---|---|
+| [FAQ](FAQ.md) | Common pairing questions, switching modes and Synapse settings. |
+| [Compatibility](COMPATIBILITY.md) | Tested receiver IDs, starting conditions and limits of the evidence. |
+| [Recovery](RECOVERY.md) | Restore typing while preserving an existing pairing. |
+| [Monitor](MONITOR.md) | Dashboard fields, shortcuts, troubleshooting, file verification and build instructions. |
+| [Battery](BATTERY.md) | Battery readings, discharge tests and notes for tray app developers. |
+| [Device information](INFO.md) | How to interpret `Joro.cmd info`, including firmware, layout and mode codes. |
+| [Synapse](SYNAPSE.md) | Why the generic receiver failed discovery and how wired and Bluetooth modes compared. |
+| [Hardware report](REPORT.md) | The pairing method, hardware validation and limits of the timing tests. |
+| [Experiment index](EXPERIMENTS.md) | A short list of what worked, what failed and what remains open. |
+| [Investigation journal](JOURNAL.md) | The chronological investigation, decisions, manual tests and cost estimates. |
+| [HID protocol](PROTOCOL.md) | Receiver commands, replies and [machine-readable examples](protocol.json). |
+| [Agent guide](AGENTS.md) | How to investigate other receivers while preserving pairings and firmware. |
 
-## Can an AI agent help with a different HyperSpeed dongle?
+<a name="investigation"></a>
 
-**Yes for investigation. Pairing is verified only on the generic `1532:00FD`.** If your receiver came with a mouse or has another PID, start with the [agent guide](AGENTS.md). Keep existing pairings intact. Changing the PID in the utility alone is unsafe because the slot layout and commands may differ.
+## Validation and project history
 
-Give your agent this prompt along with the repository:
+**Community preview 0.1.0.** One Joro and one generic receiver were paired on Windows using the interactive predecessor of this utility. The Joro occupied the second slot while the first stayed inactive. Typing survived receiver reconnection and keyboard power cycling. Wired and Bluetooth typing still worked. The owner also confirmed typing on a Mac with the paired receiver. The tools run on Windows.
 
-> Read AGENTS.md and identify my receiver using Windows device information first. Compare its interfaces and existing pairing history with the tested 00FD. Find model-specific evidence before proposing any device commands. Preserve my mouse pairing and Joro firmware. Report what is known, what is uncertain and the least invasive next test. Ask before sending any device-specific requests.
+The Joro appeared as `02DA` over HyperSpeed, `02CD` over USB and `02CE` over Bluetooth. The generic receiver stayed at `1532:00FD`. Other models may use different slot layouts and commands. Follow the [agent guide](AGENTS.md) before adapting the [source](Receiver.cs) or [tests](Tests.cs).
 
-| Research task | Available now | Proposed additions, not shipped |
-|---|---|---|
-| Identify the receiver | [Inventory steps](AGENTS.md) and [utility investigation](JOURNAL.md) | `RESEARCH.md` with the full 31-profile analysis, `receiver-profiles.json` and a descriptor-only `PROBE.cs` |
-| Compare exchanges | [Protocol tables](PROTOCOL.md), [JSON reference](protocol.json) and [offline tests](Tests.cs) | `TRACES/` with sanitized exchanges from additional hardware |
-| Adapt and validate | [Agent workflow](AGENTS.md), prompt above and [compatibility report](COMPATIBILITY.md) | A dedicated `PORTING.md` and standalone `AGENT_PROMPT.md` |
+**Estimated effective AI time to validate pairing was 14 min 20 s** using GPT-6.3 Astra (medium) in Codex. Of 1 h 06 min 37 s elapsed, the [time and cost ledger](JOURNAL.md#11-time-and-cost-ledger) excludes 52 min 17 s awaiting manual tests, including overlapping work. Estimated token cost through the 09:20 completion message was **US$6.91** at standard API rates. Actual billing may differ. The tools run offline without AI.
 
-The 31 profiles belong to the official replacement utility. They are not a list of receivers confirmed to work with the Joro.
+Independent community project. No affiliation with Razer. No vendor firmware or vendor applications are included. [The Unlicense](LICENSE)
 
-[Tests](Tests.cs) · [The Unlicense](LICENSE)
-
-Independent community project. No affiliation with Razer. No vendor firmware or application binaries are included.
-
-[^dimming]: The owner confirmed that the backlight dimmed on 2.4 GHz HyperSpeed during later use. The time to dim was not measured.
+[^dimming]: The owner later confirmed that the backlight dimmed on HyperSpeed. The time to dim was not measured.
