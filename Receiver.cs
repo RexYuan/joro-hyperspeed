@@ -193,6 +193,20 @@ static class Protocol
             throw new InvalidDataException("Wake the Joro on HyperSpeed, then refresh.");
     }
 
+    internal static Snapshot TrackLive(Func<byte[],byte[]> exchange, bool includeLight)
+    {
+        RequireActive(exchange);
+        var live=new Snapshot { Light=-1 };
+        live.DecodePolling(OptionalRead(()=>ReadInfo(exchange,0,0x85,1,1)),
+                           OptionalRead(()=>ReadInfo(exchange,0,0xc0,1,2)));
+        if(includeLight){
+            var light=OptionalRead(()=>ReadInfo(exchange,0x0f,0x84,3,3,1,5));
+            if(light!=null)live.Light=light[2];
+        }
+        RequireActive(exchange);
+        return live;
+    }
+
     internal static int TrackLight(Func<byte[],byte[]> exchange)
     {
         RequireActive(exchange);

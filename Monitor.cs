@@ -50,15 +50,23 @@ static class MonitorApp
     {
         return snapshot!=null && (snapshot.Profile==1 || snapshot.Profile==-1);
     }
+    static void Live(Protocol.Snapshot info)
+    {
+        bool on=info!=null && info.Reduced;
+        bool off=info!=null && info.OneK;
+        Text("Rate",info==null?"--":off?"1,000 Hz":on?"Reduced":"Unknown");
+        Text("Saving","Power saving "+(on?"ON":off?"OFF":"—"));
+        Get<TextBlock>("Saving").Foreground=on?Brushes.Gold:off?Brushes.Aquamarine:Brushes.LightGray;
+        Light(CanReadLight()?info.Light:-1);
+        if(info!=null && !CanReadLight())Text("Raw","Only profile 1 brightness is available.");
+    }
     static void Display(Protocol.Snapshot info)
     {
         snapshot=info;
         Text("Power",info==null || info.BatteryPercent<0?"--":info.BatteryPercent+"%"+(info.Charging?" +":""));
-        Text("Rate",info==null?"--":info.OneK?"1,000 Hz":info.Reduced?"Reduced":"Unknown");
         Text("Idle",info==null || info.IdleSeconds<0?"--":info.IdleSeconds%60==0?info.IdleSeconds/60+" min":info.IdleSeconds+" s");
         Get<TextBox>("Details").Text=info==null?"No current reading.":info.Details;
-        Light(CanReadLight()?info.Light:-1);
-        if(info!=null && !CanReadLight())Text("Raw","Only profile 1 brightness is available.");
+        Live(info);
     }
     static async void Update(bool force)
     {
@@ -72,7 +80,6 @@ static class MonitorApp
         if(!force && !paused && now<retryAfter)return;
         bool full=force || paused || snapshot==null || now>=nextSnapshot;
         paused=false;
-        if(!full && !CanReadLight())return;
         busy=true;
         try {
             if(full){
@@ -85,8 +92,9 @@ static class MonitorApp
                 Text("State",(info.Details.StartsWith("Partial")?"Partial snapshot at ":"Snapshot at ")+
                     DateTime.Now.ToString("T")+"    /    1532:00FD    /    Joro 02DA");
             } else {
-                int value=await Task.Run(()=>Query<int>(Protocol.TrackLight));
-                if(!closed)Light(value);
+                bool light=CanReadLight();
+                var live=await Task.Run(()=>Query<Protocol.Snapshot>(q=>Protocol.TrackLive(q,light)));
+                if(!closed)Live(live);
             }
             retryAfter=DateTime.MinValue;
         } catch(Exception e) {
@@ -133,10 +141,13 @@ static class MonitorApp
         }
         Light(0);
         if(Get<TextBlock>("Brightness").Text!="0%")throw new Exception("Brightness update failed");
-        sample.DecodePolling(new byte[]{1},new byte[]{0,0x20});Display(sample);
-        if(Get<TextBlock>("Rate").Text!="Reduced")throw new Exception("Power saving display failed");
-        sample.DecodePolling(null,new byte[]{0,0x20});Display(sample);
-        if(Get<TextBlock>("Rate").Text!="Unknown")throw new Exception("Missing rate display failed");
+        var live=new Protocol.Snapshot { Light=12 };
+        live.DecodePolling(new byte[]{1},new byte[]{0,0x20});Live(live);
+        if(Get<TextBlock>("Rate").Text!="Reduced" || Get<TextBlock>("Saving").Text!="Power saving ON")throw new Exception("Power saving display failed");
+        Live(sample);
+        if(Get<TextBlock>("Saving").Text!="Power saving OFF")throw new Exception("Power saving restore failed");
+        live.DecodePolling(null,new byte[]{0,0x20});Live(live);
+        if(Get<TextBlock>("Rate").Text!="Unknown" || Get<TextBlock>("Saving").Text!="Power saving —")throw new Exception("Missing rate display failed");
         sample.Profile=-1;sample.BatteryPercent=-1;Display(sample);
         if(!CanReadLight() || Get<TextBlock>("Power").Text!="--")throw new Exception("Partial dashboard failed");
         sample.Profile=2;Display(sample);
@@ -153,7 +164,8 @@ static class MonitorApp
             if(args.Length>0 && args[0]=="check"){
                 var s=Query<Protocol.Snapshot>(Protocol.Dashboard);Display(s);
                 Console.WriteLine(s.Details);
-                Console.WriteLine("Second light sample: "+Query<int>(Protocol.TrackLight));
+                Live(Query<Protocol.Snapshot>(q=>Protocol.TrackLive(q,CanReadLight())));
+                Console.WriteLine(Get<TextBlock>("Saving").Text+" / "+Get<TextBlock>("Rate").Text+" / "+Get<TextBlock>("Brightness").Text);
                 win.Close();return 0;
             }
             win.ContentRendered+=delegate { timer.Start(); Update(true); };

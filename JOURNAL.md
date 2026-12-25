@@ -274,3 +274,7 @@ The owner pointed out that the controls suggested the app could change settings.
 The owner asked whether to test power saving. The original Monitor screenshot showed Unknown polling and 5% brightness with dark keys. Typing and receiver queries continued. Two reads confirmed a change in the extended polling field alone among the two polling fields. The legacy field and USB intervals missed the transition. We confirmed the return to normal, including zero brightness after F10. See the [before and after readings](MONITOR.md#power-saving-test).
 
 The first concurrent CLI check encountered the shared lock. After closing Monitor the live check passed. The new labels were tested offline with observed values. The new build was checked live in normal mode only.
+
+## Automatic power-saving indication
+
+The owner found that Fn + Esc required a manual refresh for immediate feedback. Only brightness had been sampled every second. We added both polling queries to that loop and a badge beside Refresh. The owner confirmed OFF → ON → OFF and 1,000 Hz → Reduced → 1,000 Hz on the paired keyboard without clicking Refresh. Offline checks also covered invalid replies and operation with the brightness field hidden. Battery impact remains unmeasured.

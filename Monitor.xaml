@@ -36,6 +36,10 @@
   <StackPanel Margin="28,21,28,18">
    <DockPanel>
     <Button Name="Refresh" DockPanel.Dock="Right" Content="Refresh" VerticalAlignment="Center"/>
+    <Border DockPanel.Dock="Right" VerticalAlignment="Center" Background="#1B2529" CornerRadius="7" Padding="12,9" Margin="0,0,12,0"
+            ToolTip="Inferred from the Joro polling setting. Fn + Esc toggles power saving.">
+     <TextBlock Name="Saving" FontWeight="SemiBold" Text="Power saving —"/>
+    </Border>
     <StackPanel>
      <TextBlock Foreground="#70E5BC" FontSize="12" FontWeight="Bold" Text="HYPERSPEED    /    2.4 GHz"/>
      <TextBlock FontWeight="SemiBold" FontSize="30" Text="Joro Monitor"/>
@@ -82,7 +86,7 @@
        <TextBlock LineHeight="24" Text="Dim / brighten the keys. Use Fn if needed."/>
        <TextBlock LineHeight="24" Text="Off / static / breathing / spectrum"/>
        <TextBlock LineHeight="24" Text="Cycle onboard profiles, then refresh"/>
-       <TextBlock LineHeight="24" Text="Toggle power saving, then refresh."/>
+       <TextBlock LineHeight="24" Text="Toggle power saving. Status updates automatically."/>
       </StackPanel>
      </Grid>
     </StackPanel>

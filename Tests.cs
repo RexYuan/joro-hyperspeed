@@ -193,6 +193,18 @@ static class Tests
         InfoTest("info disconnected","disconnected",14,"00 02 1F 00 00 00 31 00 BF 02 00 00 FD 00 02 DA");
 
         var lit=Reply("00 02 9F 00 00 00 03 0F 84 01 05 0C");
+        var legacy=Reply("00 02 9F 00 00 00 01 00 85 01");
+        var saving=Reply("00 02 9F 00 00 00 02 00 C0 00 20");
+        var normal=Reply("00 02 9F 00 00 00 02 00 C0 00 08");
+        var frames=new Queue<byte[]>(new[]{active,legacy,saving,lit,active,
+            active,legacy,normal,active,active,legacy,lit,lit,lit,lit,active});
+        Func<byte[],byte[]> next=q=>frames.Dequeue();
+        var live=Protocol.TrackLive(next,true);
+        Check(live.Reduced && live.Light==12,"live power saving and light");
+        live=Protocol.TrackLive(next,false);
+        Check(live.OneK && !live.Reduced && live.Light==-1,"live restore without profile 1");
+        live=Protocol.TrackLive(next,true);
+        Check(!live.OneK && !live.Reduced && live.Light==12 && frames.Count==0,"invalid polling clears mode only");
         LightTest("one brightness step","12",active,lit,active);
         LightTest("backlight restored","0",active,Reply("00 02 9F 00 00 00 03 0F 84 01 05 00"),active);
         LightTest("inactive light guard","Wake",Reply("00 02 1F 00 00 00 31 00 BF 02 00 00 FD 00 02 DA"));

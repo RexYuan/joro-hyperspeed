@@ -18,16 +18,16 @@ For monitoring, leave `Joro.cmd` alone. Running it without arguments starts the 
 |---|---|
 | Receiver and Joro IDs | `1532:00FD` identifies the USB receiver. `02DA` identifies the wireless Joro in its second slot. |
 | Battery estimate | 100% represents a raw 255/255. The [battery test](BATTERY.md) has yet to verify a lower charge level. |
-| Polling setting | 1,000 Hz in normal operation. Reduced matches the observed power-saving pattern. Click Refresh after toggling. Actual radio cadence and keypress latency remain [unmeasured](REPORT.md#input-timing). |
+| Polling setting | 1,000 Hz in normal operation. Reduced matches the observed power-saving pattern. The badge beside Refresh switches automatically between **Power saving ON** and **Power saving OFF**. A dash means the mode is unknown. The badge is inferred from polling codes. Actual radio cadence and keypress latency remain [unmeasured](REPORT.md#input-timing). |
 | Sleep timer | 15 minutes is the keyboard's idle setting. The monitor has its own one-minute pause. |
 | Backlight setting | Profile 1 reports 76/255, rounded to 30%. The bar is a meter, with its own timestamp. Effects and idle dimming can affect the visible light. |
-| Snapshot details | Expand this section for [firmware, mode, layout and raw values](INFO.md). These belong to the last full snapshot, so the brightness here may be older than the bar. |
+| Snapshot details | Expand this section for [firmware, mode, layout and raw values](INFO.md). These belong to the last full snapshot, so the polling and brightness details can lag behind the live readings. |
 
 **On-keyboard controls** lists physical shortcuts. Use **F10** to dim and **F11** to brighten, with Fn if needed. F8 and F9 affect the screen. One step up from zero on the tested keyboard produced 12/255 (5%). A step down restored zero. See the [Joro manual](https://dl.razerzone.com/master-guides/RazerSynapse4/JORO-00000717-en.pdf#page=9) for profiles and lighting effects.
 
 ## Updates and troubleshooting
 
-Brightness updates about once per second. Other fields refresh about once a minute. **Refresh** requests a full snapshot immediately. Automatic reads pause while minimized or after one minute without PC input. Restore the window or resume activity to continue. Close the window to stop monitoring.
+The power-saving badge, polling setting and brightness update about once per second. Other fields refresh about once a minute. **Refresh** requests a full snapshot immediately. Automatic reads pause while minimized or after one minute without PC input. Restore the window or resume activity to continue. Close the window to stop monitoring.
 
 | Symptom | What to check |
 |---|---|
@@ -52,11 +52,13 @@ On one Joro reporting firmware 1.03 over HyperSpeed, the owner pressed F11 once 
 
 [Razer describes reduced polling and disabled lighting](https://www.razer.com/gaming-keyboards/razer-joro). We could still read these fields through the receiver. The original dashboard showed Unknown during the test. The updated dashboard displays **Reduced** for this exact pair of replies. This is an inference from one keyboard. We have no independent rate measurement or dedicated power-saving flag.
 
-To repeat, note the starting brightness and mode. Start in normal mode with visible lighting, press Fn + Esc once, click Refresh and compare the setting with the keys. Press Fn + Esc again, restore the starting brightness and refresh. Monitor only reads the device.
+The owner verified both transitions on the updated Windows executable without clicking Refresh. The badge went OFF → ON → OFF and polling went 1,000 Hz → Reduced → 1,000 Hz.
+
+To repeat, note the starting brightness and mode. Start in normal mode with visible lighting, press Fn + Esc once, and wait a few seconds for ON and Reduced without clicking Refresh. Compare the setting with the keys. Press Fn + Esc again, check for OFF and 1,000 Hz, then restore the starting brightness. Monitor only reads the device.
 
 ## Verification and single-file build
 
-Run `Joro.cmd test` and `Monitor.cmd test` for offline protocol and dashboard checks. Run `Monitor.cmd check` with an awake Joro for a receiver snapshot and an independent brightness sample. The latter sends feature queries and does not change settings.
+Run `Joro.cmd test` and `Monitor.cmd test` for offline protocol and dashboard checks. Run `Monitor.cmd check` with an awake Joro for a receiver snapshot and a separate live polling and brightness sample. The latter sends feature queries and does not change settings.
 
 To build a portable Windows executable, run this from the extracted folder in Command Prompt. It embeds the interface so you can move the resulting executable on its own.
 
