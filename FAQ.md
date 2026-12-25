@@ -18,7 +18,7 @@ Unknown. A receiver assigned to a mouse can remain model-specific even with the 
 
 The owner reproduced this after successful direct pairing on the generic 1532:00FD receiver. The Joro was absent from Synapse 4 over 2.4 GHz, appeared on Bluetooth, and disappeared again when switched back to 2.4 GHz. Normal keyboard input over the receiver had already been verified. If typing works, absence from Synapse alone is not a reason to re-pair or flash the receiver.
 
-For access to the Joro in Synapse 4, enable host Bluetooth and briefly tap the existing F1, F2 or F3 slot for that computer. To return to HyperSpeed, briefly press F1 and F3 together. We do not know which Synapse rule or receiver behavior causes the visibility difference.
+On this installation, [Synapse detected the USB dongle but had no usable manifest for 00FD](SYNAPSE.md#where-discovery-fails). Its detector classified the receiver as unknown. For access to the Joro in Synapse 4, enable host Bluetooth and briefly tap the existing F1, F2 or F3 slot for that computer. To return to HyperSpeed, briefly press F1 and F3 together.
 
 ## Would forcing driver mode make the Joro appear?
 

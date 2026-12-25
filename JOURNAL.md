@@ -246,3 +246,9 @@ The owner asked about the remaining `00` and `01 00` codes. The [route compariso
 ## 15. Does Synapse need driver mode first?
 
 The owner exited and reopened Synapse with the Joro wired, then repeated the startup test over HyperSpeed. The [mode comparison](SYNAPSE.md) showed that a wired Joro starting at `00` became visible and reached `03`. The generic receiver remained usable but absent from the dashboard at `00`. We did not force driver mode. The experiment ended on working HyperSpeed with Synapse open.
+
+## 16. Following the missing receiver tile through Synapse discovery
+
+The next goal was to manage the Joro inside Synapse while it typed over 2.4 GHz. Direct access to per-user logs remained restricted. The owner ran local diagnostics that exported only predefined terms, device IDs and counts. The first summary contained both supported and unsupported terms for the receiver. Substring matching could count the word supported inside unsupported. The second pass separated the words and preserved their order around each ID.
+
+An initial manifest miss also appeared for the wired and Bluetooth Joro. The decisive difference was the [final detector classification](SYNAPSE.md#where-discovery-fails). The receiver lacked usable manifest data and appeared as unknown. Wired and Bluetooth had database entries and appeared as available. No stock registration command was identified in the inspected application command list. The owner chose to retain the working generic firmware and pairing. No receiver provisioning, app edits or driver installation followed from this finding.

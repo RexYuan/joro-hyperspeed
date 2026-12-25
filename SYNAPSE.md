@@ -15,10 +15,24 @@ The initial HyperSpeed observation preceded the wired test. We exited Synapse wh
 
 The Razer wired driver entries remained present after Synapse exited. Accordingly, a loaded Windows filter driver alone does not imply mode `03`. Bluetooth visibility was previously verified separately. We did not read Bluetooth device mode.
 
+## Where discovery fails
+
+The owner ran two local log summaries after the restart experiment. The first scanned 58 Synapse logs and counted allowlisted terms near product IDs. The second retained the order of selected terms in detector and manifest messages. The summaries omitted full lines, paths, serial numbers and user identifiers. They represent historical records, not a timestamped trace of a single startup.
+
+| Device | Manifest evidence | Connection classification |
+|---|---|---|
+| Generic receiver `00FD` | Missing manifest for the Unify dongle, failed cache lookup, no manifest data | Unknown, with an unsupported type entry |
+| Wired Joro `02CD` | Manifest data present in the database | Available |
+| Bluetooth Joro `02CE` | Manifest data present in the database | Available |
+
+Two log groups contained nine and three matches respectively for each of three `00FD` patterns — detector start, no manifest data and unsupported type unknown. These are counts of retained matches, not necessarily unique events. Some disconnect records included the word supported. We used the connect and detector records for classification. An initial manifest miss occurred for working IDs too, so that message by itself is inconclusive.
+
+**Synapse sees the USB receiver but lacks a usable device description for it on this installation.** This identifies a discovery blocker before normal management can be established. We did not observe an HTTP response code, prove the file is absent from every Razer server, or establish whether an inactive primary would be a second blocker. The summaries did not show a separate detection result for wireless slot ID `02DA`.
+
 ## What might explain the difference?
 
 - Windows had Joro-specific Razer driver packages for USB `02CD` and Bluetooth `02CE`. The 19 present `00FD` device entries inspected used inbox Windows driver packages. The slot identifier `02DA` did not appear as a separate connected Windows PID. The receiver still carried working input and configuration queries.
-- The installed RazerAppEngine bundle tracks device mode commands and includes a path named `addUsbDeviceWithoutFilterDriver`. This means the missing model-specific driver is a clue, insufficient to prove a requirement. We could not access the per-user Razer directory or verify the actual Synapse selection rule.
+- The installed RazerAppEngine bundle tracks device mode commands and includes a path named `addUsbDeviceWithoutFilterDriver`. The absence of a model-specific driver alone cannot prove a driver requirement.
 - A plausible explanation is that Synapse must recognize a supported receiver or primary-device profile before it manages a secondary keyboard. The generic PID and inactive primary were both constant. This experiment cannot distinguish those factors or rule out other eligibility conditions.
 
 [OpenRazer's mode definitions](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L35-L48) support the normal and driver labels. [Its keyboard driver](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L5760-L5765) describes a separate discovery and driver-mode sequence. That is an example from another implementation. [Razer's Joro FAQ](https://www.razer.com/gaming-keyboards/razer-joro) describes using a compatible dongle in Synapse without specifying its internal discovery rules.
@@ -43,4 +57,10 @@ The wired experiment used a temporary Windows HID reader. [WiredMode.cs](WiredMo
 
 Both use the [91-byte feature buffer](PROTOCOL.md#feature-buffer-used-by-receivercs), class `00`, command `84`, request payload `00 00`. Windows SetFeature submits the getter and GetFeature reads the reply. This is an active query. Neither diagnostic sends a mode setter. Normal Synapse startup and exit can themselves change how the keyboard operates.
 
-The most informative next comparison would be an existing owner report from a supported receiver with a known primary pairing. Compare Windows identity, visibility and mode with that primary awake and asleep. Such a test would still differ from a never-provisioned receiver. Preserve the working generic pairing.
+## Software-only options
+
+The owner chose to preserve the generic pairing and avoid additional drivers. We found no supported registration command for a generic receiver in the inspected app command list. [Razer's multi-device instructions](https://mysupport.razer.com/app/answers/detail/a_id/6188/) start from a recognized device profile. We did not edit the Synapse database, substitute another product's manifest, change the receiver identity or install a virtual controller.
+
+For a future Synapse release, check whether the detector now reports a usable manifest for `00FD`. If so, verify whether the Joro appears and opens its settings while USB is detached, Bluetooth is off and typing works over HyperSpeed. A tile alone is insufficient if the settings page cannot reach the keyboard.
+
+Another useful comparison would be an existing owner report from a supported receiver with a known primary pairing. Compare Windows identity, visibility and mode with that primary awake and asleep. Such a test would still differ from a never-provisioned receiver. Preserve the working generic pairing.

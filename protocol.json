@@ -98,7 +98,15 @@
     },
     "bluetooth": {"visible_in_separate_test": true, "mode_measured": false},
     "forced_mode_tested": false,
-    "cause_of_missing_tile": "unknown"
+    "detector_observations": {
+      "source": "SYNAPSE.md#where-discovery-fails",
+      "scope": "Local summaries of historical Synapse logs, RazerAppEngine 4.0.896",
+      "00FD": {"manifest": "no usable data", "connected": "unknown", "unsupported_type_observed": true},
+      "02CD": {"manifest": "database entry observed", "connected": "available"},
+      "02CE": {"manifest": "database entry observed", "connected": "available"},
+      "02DA": {"separate_detection_observed": false}
+    },
+    "cause_of_missing_tile": "No usable 00FD manifest observed. Additional eligibility checks unknown."
   },
   "request_padding": "zero",
   "expired_scan_example_hex": "02 01 02 DA 01",

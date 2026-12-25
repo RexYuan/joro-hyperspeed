@@ -20,7 +20,7 @@
 
 Already paired? [Check the battery without switching to Bluetooth](#check-the-joro-battery-over-hyperspeed).
 
-**Does driver mode explain the missing Synapse tile?** The wired Joro switched from `03` to `00` on Synapse exit and back to `03` on restart. HyperSpeed stayed at `00` and typing worked. No mode change is needed for typing. [Controlled comparison and diagnostic](SYNAPSE.md)
+**Why is the tile missing?** On our installation Synapse detected the Unify dongle but found no usable device manifest for `00FD`. Its detector classified the receiver as unknown. Wired USB and Bluetooth reached the available state. HyperSpeed stayed at mode `00` and typing worked. [Log evidence and controlled comparison](SYNAPSE.md#where-discovery-fails)
 
 ## Which dongle?
 

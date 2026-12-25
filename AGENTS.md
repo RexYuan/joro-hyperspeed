@@ -6,6 +6,8 @@ Use this guide when someone asks whether a Razer Joro (RZ03-0236) can pair with 
 
 Start with the [controlled restart test](SYNAPSE.md) and [machine-readable observations](protocol.json). Treat typing, dashboard visibility, Windows driver binding and device mode as separate observations.
 
+Review the [manifest comparison](SYNAPSE.md#where-discovery-fails) before suggesting a mode change. On the tested installation the detector had no manifest data for `00FD` and classified it as unknown. Compare final availability against `02CD` and `02CE`. Initial cache misses alone also occurred for those two working IDs. Keep raw application logs private.
+
 - Wired USB `02CD` was visible at `03`, changed to `00` on normal Synapse exit and returned to `03` on relaunch. The Windows driver entries remained present.
 - Generic `00FD` with active secondary `02DA` stayed at `00` and typed normally. Synapse omitted it both before and after the restart. Bluetooth visibility was confirmed separately. Bluetooth mode was never measured.
 - Use `Joro.cmd info` for HyperSpeed. For wired research with the receiver removed, see [WiredMode.cmd](WiredMode.cmd) and its [validation limits](SYNAPSE.md#diagnostic-details). Both paths use active getter requests. Discard failed or mismatched replies, including during startup.
