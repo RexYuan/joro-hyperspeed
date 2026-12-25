@@ -91,7 +91,7 @@ The investigation took 1 h 06 min 37 s elapsed, including 52 min 17 s with manua
 
 ## Verify or develop
 
-From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 49 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status.
+From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 51 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status.
 
 `Joro.cmd info` also reports [device mode and physical layout](INFO.md#device-mode-and-physical-layout). The tested Joro reported likely normal operation (`00`) and US English keys (`01`). The second layout byte (`00`) may indicate a black edition. These fields do not determine the Windows input language or Snap Tap status.
 

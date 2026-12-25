@@ -163,16 +163,64 @@ static class Protocol
         internal string Details;
     }
 
-    internal static int LightOnly(Func<byte[],byte[]> exchange)
+    // Only dashboard getters use retries. Never resend a pairing transaction.
+    static T RetryRead<T>(Func<T> read)
     {
-        if (!Active(Ask(exchange,Slots)))
+        for(int i=0;;i++) {
+            try { return read(); }
+            catch(InvalidDataException) {
+                if(i>=2)throw;
+                Thread.Sleep(110);
+            }
+        }
+    }
+
+    static byte[] OptionalRead(Func<byte[]> read)
+    {
+        try { return RetryRead(read); }
+        catch(InvalidDataException) { return null; }
+    }
+
+    static void RequireActive(Func<byte[],byte[]> exchange)
+    {
+        if(!Active(RetryRead(()=>Ask(exchange,Slots))))
             throw new InvalidDataException("Wake the Joro on HyperSpeed, then refresh.");
-        if (ReadInfo(exchange,5,0x84,1,1)[0]!=1)
-            throw new InvalidDataException("Select profile 1 on the Joro, then refresh.");
-        var light=ReadInfo(exchange,0x0f,0x84,3,3,1,5);
-        if (!Active(Ask(exchange,Slots)))
-            throw new InvalidDataException("Joro disconnected during brightness check.");
+    }
+
+    internal static int TrackLight(Func<byte[],byte[]> exchange)
+    {
+        RequireActive(exchange);
+        // The backlight getter explicitly selects profile 1. Keep the optional
+        // profile-detection request out of the tracking loop.
+        var light=RetryRead(()=>ReadInfo(exchange,0x0f,0x84,3,3,1,5));
+        RequireActive(exchange);
         return light[2];
+    }
+
+    internal static Snapshot Dashboard(Func<byte[],byte[]> exchange)
+    {
+        RequireActive(exchange);
+        try { return ReadSnapshot(exchange); }
+        catch(InvalidDataException) { RequireActive(exchange); }
+        // A rejected optional field must never invalidate unrelated readings.
+        var s=new Snapshot { BatteryPercent=-1, IdleSeconds=-1, Light=-1, Profile=-1 };
+        var battery=OptionalRead(()=>Ask(exchange,Level));
+        var charging=OptionalRead(()=>Ask(exchange,Charging));
+        if(battery!=null && battery[0]==0)s.BatteryPercent=(battery[1]*100+127)/255;
+        s.Charging=charging!=null && charging[0]==0 && charging[1]==1;
+        var rate=OptionalRead(()=>ReadInfo(exchange,0,0x85,1,1));
+        var rate2=OptionalRead(()=>ReadInfo(exchange,0,0xc0,1,2));
+        s.OneK=rate!=null && rate2!=null && rate[0]==1 && rate2[0]==0 && rate2[1]==8;
+        var idle=OptionalRead(()=>ReadInfo(exchange,7,0x83,2,2));
+        if(idle!=null)s.IdleSeconds=idle[0]*256+idle[1];
+        var light=OptionalRead(()=>ReadInfo(exchange,0x0f,0x84,3,3,1,5));
+        if(light!=null)s.Light=light[2];
+        var profile=OptionalRead(()=>ReadInfo(exchange,5,0x84,1,1));
+        if(profile!=null)s.Profile=profile[0];
+        RequireActive(exchange);
+        s.Details="Partial snapshot. Some queries failed validation. Only verified fields are displayed. "+
+            "Refresh to retry all details. Active profile: "+(s.Profile<0?"unknown":s.Profile.ToString());
+        return s;
     }
 
     internal static string Info(Func<byte[],byte[]> exchange)

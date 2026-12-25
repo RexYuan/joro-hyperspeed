@@ -45,7 +45,7 @@ static class ControlApp
     }
     static void Buttons()
     {
-        bool ready=snapshot!=null && snapshot.Profile==1 && !busy && !tracking;
+        bool ready=snapshot!=null && current>=0 && !busy && !tracking;
         Btn("Track").Content=tracking?"Stop tracking":"Track for 30 s";
         Btn("Track").IsEnabled=ready || tracking;
         Btn("Save").IsEnabled=ready;
@@ -65,12 +65,14 @@ static class ControlApp
     static void Display(Protocol.Snapshot info)
     {
         snapshot=info;
-        Text("Power",info==null?"--":info.BatteryPercent+"%"+(info.Charging?" +":""));
+        Text("Power",info==null || info.BatteryPercent<0?"--":info.BatteryPercent+"%"+(info.Charging?" +":""));
         Text("Rate",info==null?"--":info.OneK?"1,000 Hz":"Unknown");
-        Text("Idle",info==null?"--":info.IdleSeconds%60==0?info.IdleSeconds/60+" min":info.IdleSeconds+" s");
+        Text("Idle",info==null || info.IdleSeconds<0?"--":info.IdleSeconds%60==0?info.IdleSeconds/60+" min":info.IdleSeconds+" s");
         Get<TextBox>("Details").Text=info==null?"No current reading.":info.Details;
-        Light(info==null || info.Profile!=1?-1:info.Light);
+        Light(info==null || (info.Profile!=-1 && info.Profile!=1)?-1:info.Light);
         Text("Guide",info==null?"Check the receiver, wake the Joro and refresh.":
+            info.Light<0?"Backlight unavailable. Wake the keyboard and refresh.":
+            info.Profile==-1?"Active profile unknown. Tracking reads profile 1 only (white).":
             info.Profile!=1?"Profile 1 required. Cycle to the white profile using Fn + Right Alt, then refresh.":
             "Start tracking, then use F10 or F11 on the Joro. The bar shows the reported level.");
         Buttons();
@@ -89,11 +91,11 @@ static class ControlApp
         if(busy || tracking)return;
         busy=true;Display(null);Text("State","Reading the Joro through 1532:00FD...");
         try{
-            var value=await Task.Run(()=>Query<Protocol.Snapshot>(Protocol.ReadSnapshot));
+            var value=await Task.Run(()=>Query<Protocol.Snapshot>(Protocol.Dashboard));
             if(closed)return;
             sampled=DateTime.Now;
             Display(value);
-            Text("State","Snapshot at "+sampled.ToString("T")+"    /    1532:00FD    /    Joro 02DA");
+            Text("State",(value.Details.StartsWith("Partial")?"Partial snapshot at ":"Snapshot at ")+sampled.ToString("T")+"    /    1532:00FD    /    Joro 02DA");
         }catch(Exception e){if(!closed)Fail(e);}
         finally{busy=false;if(!closed)Buttons();}
     }
@@ -104,7 +106,7 @@ static class ControlApp
         int generation=session;
         busy=true;Buttons();
         try{
-            int value=await Task.Run(()=>Query<int>(Protocol.LightOnly));
+            int value=await Task.Run(()=>Query<int>(Protocol.TrackLight));
             if(closed || generation!=session)return;
             Light(value);
             string guidance=Instruction(value,target);
@@ -116,7 +118,7 @@ static class ControlApp
     static void Start(int goal)
     {
         if(tracking){Stop();Text("Guide","Tracking stopped. Last level shown.");return;}
-        if(busy || snapshot==null || snapshot.Profile!=1)return;
+        if(busy || snapshot==null || current<0)return;
         target=goal;session++;tracking=true;elapsed.Restart();timer.Start();Tick();
     }
     static void Save()
@@ -159,6 +161,8 @@ static class ControlApp
             var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(image));
             using(var f=File.Create(output))png.Save(f);
         }
+        sample.Profile=-1;sample.BatteryPercent=-1;Display(sample);
+        if(!Btn("Track").IsEnabled || Get<TextBlock>("Power").Text!="--")throw new Exception("Partial dashboard failed");
         sample.Profile=2;Display(sample);
         if(current!=-1 || Btn("Track").IsEnabled)throw new Exception("Profile guard");
         Display(null);
@@ -171,9 +175,9 @@ static class ControlApp
             Build();
             if(args.Length>0 && args[0]=="test"){Test(args.Length>1?args[1]:null);return 0;}
             if(args.Length>0 && args[0]=="check"){
-                var s=Query<Protocol.Snapshot>(Protocol.ReadSnapshot);Display(s);
+                var s=Query<Protocol.Snapshot>(Protocol.Dashboard);Display(s);
                 Console.WriteLine(s.Details);
-                Console.WriteLine("Second light sample: "+Query<int>(Protocol.LightOnly));
+                Console.WriteLine("Second light sample: "+Query<int>(Protocol.TrackLight));
                 win.Close();return 0;
             }
             win.ContentRendered+=delegate { Refresh(); };

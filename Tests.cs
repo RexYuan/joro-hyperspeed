@@ -97,12 +97,33 @@ static class Tests
         } catch(InvalidDataException e) { result=e.Message; }
         Check(result.Contains(expected),name);
     }
+    static void DashboardFailureTest()
+    {
+        int profileAttempts=0;
+        var s=Protocol.Dashboard(q=>{
+            if(q[8]<0x80)throw new Exception("Unexpected write");
+            if(q[8]==0xbf)return active;
+            var r=(byte[])q.Clone();
+            r[1]=2;
+            if(q[7]==5 && q[8]==0x84){r[1]=4;profileAttempts++;}
+            if(q[7]==7 && q[8]==0x80)r[10]=255;
+            if(q[7]==7 && q[8]==0x83){r[9]=3;r[10]=132;}
+            if(q[8]==0x85)r[9]=1;
+            if(q[8]==0xc0){r[6]=2;r[10]=8;}
+            if(q[7]==15 && q[8]==0x84)r[11]=12;
+            r[89]=Protocol.Checksum(r);
+            return r;
+        });
+        Check(s.Profile==-1 && profileAttempts==4,"05/84 failure is bounded and marked unknown");
+        Check(s.Light==12 && s.IdleSeconds==900 && s.OneK && s.BatteryPercent==100,
+              "05/84 failure preserves validated dashboard readings");
+    }
     static void LightTest(string name,string expected,params byte[][] frames)
     {
         int index=0;
         string result;
         try {
-            result=Protocol.LightOnly(q=>{
+            result=Protocol.TrackLight(q=>{
                 var reply=frames[index++];
                 if(q[89]!=Protocol.Checksum(q) || !q.Skip(2).Take(7).SequenceEqual(reply.Skip(2).Take(7)) ||
                    q[8]<0x80 || (q[7]==15 && (q[9]!=1 || q[10]!=5)) || q[11]!=0)
@@ -169,14 +190,16 @@ static class Tests
         InfoTest("wrong LED","Invalid info",10,"00 02 9F 00 00 00 03 0F 84 01 08 00");
         InfoTest("info checksum","Invalid info",7,null);
         InfoTest("info disconnected","disconnected",14,"00 02 1F 00 00 00 31 00 BF 02 00 00 FD 00 02 DA");
-        var profile1=Reply("00 02 9F 00 00 00 01 05 84 01");
+
         var lit=Reply("00 02 9F 00 00 00 03 0F 84 01 05 0C");
-        LightTest("one brightness step","12",active,profile1,lit,active);
-        LightTest("backlight restored","0",active,profile1,Reply("00 02 9F 00 00 00 03 0F 84 01 05 00"),active);
+        LightTest("one brightness step","12",active,lit,active);
+        LightTest("backlight restored","0",active,Reply("00 02 9F 00 00 00 03 0F 84 01 05 00"),active);
         LightTest("inactive light guard","Wake",Reply("00 02 1F 00 00 00 31 00 BF 02 00 00 FD 00 02 DA"));
-        LightTest("profile guard","Select profile",active,Reply("00 02 9F 00 00 00 01 05 84 02"));
-        LightTest("light interrupted","Joro disconnected",active,profile1,lit,empty);
-        LightTest("light wrong selector","Invalid info",active,profile1,Reply("00 02 9F 00 00 00 03 0F 84 01 08 0C"));
+        DashboardFailureTest();
+        LightTest("light interrupted","Wake",active,lit,empty);
+        var wrong=Reply("00 02 9F 00 00 00 03 0F 84 01 08 0C");
+        LightTest("light wrong selector","Invalid info",active,wrong,wrong,wrong);
+        LightTest("light retry","12",active,wrong,lit,active);
         Console.WriteLine(count+" checks passed. No USB access.");
     }
 }

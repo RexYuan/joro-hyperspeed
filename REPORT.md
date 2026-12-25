@@ -106,7 +106,7 @@ On the active 2.4 GHz Joro we recorded profile 1 brightness at 0/255. The owner 
 
 ## Release readiness
 
-The portable C# implementation passed a live status check on the paired receiver and a missing-receiver check. The original 23 offline assertions grew to 49 with battery, information and backlight tracking checks. Tests use synthesized full frames based on observed prefixes. The separate wired diagnostic has its own [test coverage and limits](SYNAPSE.md#diagnostic-details). The working hardware pairing was preserved, so the distributed build has not performed a second fresh enrollment. Before a stable release, repeat from empty receivers on independent Windows hosts and record the hardware revisions, discovery outcome and reconnection tests. Do not publish serial numbers or raw input logs.
+The portable C# implementation passed a live status check on the paired receiver and a missing-receiver check. The original 23 offline assertions grew to 51 with battery, information and backlight tracking checks. Tests use synthesized full frames based on observed prefixes. The separate wired diagnostic has its own [test coverage and limits](SYNAPSE.md#diagnostic-details). The working hardware pairing was preserved, so the distributed build has not performed a second fresh enrollment. Before a stable release, repeat from empty receivers on independent Windows hosts and record the hardware revisions, discovery outcome and reconnection tests. Do not publish serial numbers or raw input logs.
 
 ## References
 

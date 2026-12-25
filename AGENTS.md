@@ -15,7 +15,7 @@ Review the [manifest comparison](SYNAPSE.md#where-discovery-fails) before sugges
 
 ## Battery status and tray apps
 
-For a standalone Windows dashboard, see [Joro Control](CONTROL.md). The verified physical F11/F10 sequence returned 0, 12, 0 on profile 1. Reuse `Protocol.ReadSnapshot` and `Protocol.LightOnly` for receiver reads. A successful getter and a documented wired setter do not establish a safe wireless write.
+For a standalone Windows dashboard, see [Joro Control](CONTROL.md). The verified physical F11/F10 sequence returned 0, 12, 0 on profile 1. Reuse `Protocol.ReadSnapshot` and `Protocol.TrackLight` for receiver reads. A successful getter and a documented wired setter do not establish a safe wireless write.
 
 For a manual snapshot of firmware, polling, idle time and other fields, use `Joro.cmd info` and read [INFO.md](INFO.md). Keep the shorter battery query for battery-only use. Preserve the two command-specific reply lengths and the stricter pairing checks.
 
