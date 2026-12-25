@@ -12,7 +12,7 @@ For monitoring, leave `Joro.cmd` alone. Running it without arguments starts the 
 
 This Windows 11 screenshot shows live readings from the paired Joro. The header shows the connection, active profile and power-saving state. **Last updated** in the footer marks the latest successful dashboard refresh. Expand **Snapshot details** for the separate time of the last full or partial snapshot. Battery and other snapshot fields can be older than the live readings.
 
-![Joro Monitor showing HyperSpeed connected, power saving off, Profile 1 / White and static lighting at 100%](monitor-preview.png)
+![Joro Monitor showing HyperSpeed connected, power saving off, Profile 1 / White and spectrum cycling at 90% brightness](monitor-preview.png)
 
 ## Connection indicator
 
@@ -33,7 +33,7 @@ The **HyperSpeed 2.4 GHz** header shows the connection status.
 | Battery estimate | 100% represents a raw 255/255. The [battery test](BATTERY.md) has yet to verify a lower charge level. |
 | Polling setting | 1,000 Hz in normal operation. Reduced matches the observed power-saving pattern. The indicator in the header switches automatically between **Power saving ON** and **Power saving OFF**. A dash means the mode is unknown. The badge is inferred from polling codes. Actual radio cadence and keypress latency remain [unmeasured](REPORT.md#input-timing). |
 | Sleep interval | In the screenshot the receiver reported 15 minutes. A duration alone cannot confirm whether automatic sleep is enabled. The monitor has its own one-minute pause. A change to 1 minute in Synapse over Bluetooth carried over to HyperSpeed. [One-minute experiment](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling). |
-| Backlight setting | Profile 1 shows Static at 255/255 (100%). The bar shows the reported level. The screenshot predates the move of the update time to the footer. Effects and idle dimming can affect the visible light. |
+| Backlight setting | Profile 1 shows Spectrum cycling at 230/255 (90%). The separate battery estimate is 100%. Effects and idle dimming can affect the visible light. |
 | Snapshot details | Expand this section for [firmware, mode, layout and raw values](INFO.md). These belong to the last full snapshot, so the profile, polling and lighting details can lag behind the live readings. |
 
 **On-keyboard controls** lists physical shortcuts. Use **F10** to dim and **F11** to brighten, holding Fn for those shortcuts if the top row defaults to standard F1–F12. The [function-key preference](FAQ.md#do-settings-from-bluetooth-carry-over-to-hyperspeed) persisted in this test. Monitor does not read that preference. F8 and F9 affect the screen. One step up from zero on the tested keyboard produced 12/255 (5%). A step down restored zero. See the [Joro manual](https://dl.razerzone.com/master-guides/RazerSynapse4/JORO-00000717-en.pdf#page=9) for profiles and lighting effects.
