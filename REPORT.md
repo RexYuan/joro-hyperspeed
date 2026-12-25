@@ -1,5 +1,7 @@
 # A dedicated 2.4 GHz receiver for the Razer Joro
 
+[README](README.md) · [All guides](README.md#documentation) · [Test setup and outcome](#test-setup-and-outcome) · [Input timing](#input-timing) · [Reproduction](#reproduction-and-evidence) · [Release readiness](#release-readiness)
+
 **Hardware report · 25 December 2026 · Community preview 0.1.0**
 
 **14 min 20 s estimated effective AI time** through hardware validation using GPT-6.3 Astra (medium) in Codex. Estimated API-equivalent token cost was US$6.91 through the 09:20 hardware completion message. Actual billing is unknown. Elapsed time was 1 h 06 min 37 s. The estimate excludes 52 min 17 s of outstanding manual-test requests, some overlapping other work. It does not measure model runtime. See the [full investigation journal](JOURNAL.md) and [timing ledger](JOURNAL.md#11-time-and-cost-ledger).

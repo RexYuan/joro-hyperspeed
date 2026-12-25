@@ -1,5 +1,7 @@
 # Joro HyperSpeed experiment index
 
+[README](README.md) · [All guides](README.md#documentation) · [Pairing and persistence](#pairing-and-persistence) · [Follow-up checks](#follow-up-checks) · [Offline tests](#recheck-a-release-without-hardware)
+
 This is a results index for one Joro and one generic replacement receiver on Windows. The [chronological journal](JOURNAL.md) records the original request, failed attempts, manual checks and [time and cost cutoff](JOURNAL.md#11-time-and-cost-ledger). Use the [quick start](README.md#quick-start) to reproduce pairing. Historical experiments include operations omitted from the release.
 
 ## Pairing and persistence
@@ -31,7 +33,8 @@ From the extracted folder in Windows Command Prompt, run each command separately
 ```cmd
 Joro.cmd test
 Monitor.cmd test
+start "" /wait JoroMonitor.exe test
 WiredMode.cmd test
 ```
 
-These tests use fixtures and do not establish a new physical pairing. For a live check, follow [Monitor verification](MONITOR.md#verification-and-single-file-build). If a connection fails, start with [recovery](RECOVERY.md). For implementation work, consult [AGENTS.md](AGENTS.md), the [query table](INFO.md#query-reference) and [machine-readable examples](protocol.json).
+The standalone start "" /wait JoroMonitor.exe test exits silently. Run `echo %ERRORLEVEL%` immediately afterward in Command Prompt. A result of 0 means it passed. These tests use fixtures and do not establish a new physical pairing. For a live check, follow [Monitor verification](MONITOR.md#verification-and-single-file-build). If a connection fails, start with [recovery](RECOVERY.md). For implementation work, consult [AGENTS.md](AGENTS.md), the [query table](INFO.md#query-reference) and [machine-readable examples](protocol.json).

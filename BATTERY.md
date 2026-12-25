@@ -1,5 +1,7 @@
 # Razer Joro battery over 2.4 GHz HyperSpeed
 
+[README](README.md) · [All guides](README.md#documentation) · [Read the battery once](#read-the-battery-once) · [Discharge test](#how-to-validate-a-changing-level) · [Building a tray indicator](#building-a-tray-indicator)
+
 **Tested on Windows with one Joro (RZ03-0236) paired directly to an unprovisioned generic Razer replacement receiver (`1532:00FD`).** No mouse was paired. The Joro was missing from Synapse 4 over HyperSpeed, but the receiver answered battery queries.
 
 ## Read the battery once

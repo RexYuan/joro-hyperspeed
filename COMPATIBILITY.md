@@ -1,5 +1,7 @@
 # Receiver compatibility and test report
 
+[README](README.md) · [All guides](README.md#documentation) · [Report a test](#copyable-test-template)
+
 | USB receiver | Starting state | Verified outcome |
 |---|---|---|
 | 1532:00FD generic replacement | No model provisioning, inactive first entry, empty second entry | One mouse-free enrollment using the interactive predecessor on Windows. Reconnection, power cycle, wired and Bluetooth typing passed. Owner also reported typing on a Mac. |

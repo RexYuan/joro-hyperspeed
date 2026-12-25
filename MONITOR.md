@@ -1,12 +1,14 @@
 # Joro Monitor for Windows
 
+[README](README.md) · [All guides](README.md#documentation) · [Open the dashboard](#open-the-dashboard) · [Troubleshooting](#updates-and-troubleshooting) · [Onboard profiles](#onboard-profiles) · [Build and test](#verification-and-single-file-build)
+
 **Joro Monitor is read-only.** It displays information from an already paired Joro over 2.4 GHz. It cannot adjust brightness, apply a profile, change power settings, pair or reset devices, or update firmware. It works independently of Synapse and does not add a Synapse tile.
 
 ## Open the dashboard
 
-1. On 64-bit Windows with .NET Framework 4.8, [Download JoroMonitor.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroMonitor.exe). Save it to **Downloads**. If GitHub shows the file page, click **Download raw file**. The portable executable is unsigned. To check the file, run `Get-FileHash .\JoroMonitor.exe` in PowerShell and compare the SHA-256 with `C7B66DDD5D67B15C7D3B84874C78F18A59BEC8B570A8669A5A70F4E705F4D752`.
+1. Use 64-bit Windows with .NET Framework 4.8. Open the extracted project folder or [download JoroMonitor.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroMonitor.exe) to **Downloads**. If GitHub opens a file page, click **Download raw file**. The executable is unsigned. [Check the file hash](#check-the-file-hash) before opening it.
 2. Plug in exactly one paired generic HyperSpeed receiver (`1532:00FD`). Disconnect the Joro data cable and wake the keyboard. Briefly tap **F1 + F3 together** to return from Bluetooth to HyperSpeed.
-3. Open **File Explorer → Downloads**, double-click **JoroMonitor.exe** and look for **JORO CONNECTED**.
+3. Double-click **JoroMonitor.exe** in the folder you chose. Look for **JORO CONNECTED**.
 
 **Optional local build.** To build from source instead, extract the full [project ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip) and double-click **[Monitor.cmd](Monitor.cmd)**. It compiles a temporary executable locally and removes it on normal exit. No administrator access, cloud account, additional driver or background service is required.
 
@@ -134,6 +136,14 @@ On one Joro reporting firmware 1.03 over HyperSpeed, the owner pressed F11 once 
 The owner verified both transitions on the updated Windows executable without clicking Refresh. The badge went OFF → ON → OFF and polling went 1,000 Hz → Reduced → 1,000 Hz.
 
 To repeat, note the starting brightness and mode. Start in normal mode with visible lighting, press Fn + Esc once, and wait a few seconds for ON and Reduced without clicking Refresh. Compare the setting with the keys. Press Fn + Esc again, check for OFF and 1,000 Hz, then restore the starting brightness. Monitor only reads the device.
+
+## Check the file hash
+
+Open PowerShell in the folder containing the downloaded executable and run `Get-FileHash .\JoroMonitor.exe`. Compare the SHA-256 value with the one below for this revision. A locally compiled copy can have a different hash.
+
+```text
+C7B66DDD5D67B15C7D3B84874C78F18A59BEC8B570A8669A5A70F4E705F4D752
+```
 
 ## Verification and single-file build
 

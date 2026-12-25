@@ -1,5 +1,7 @@
 # Razer Joro 2.4 GHz pairing FAQ
 
+[README](README.md) · [All guides](README.md#documentation) · [Dongles](#which-dongle-should-i-look-for) · [Settings](#do-settings-from-bluetooth-carry-over-to-hyperspeed) · [Release status](#is-this-production-ready)
+
 ## Can I pair a Razer Joro directly to a HyperSpeed dongle without a mouse?
 
 Yes. One Razer Joro (RZ03-0236) paired directly to an unprovisioned generic Razer HyperSpeed replacement USB receiver (1532:00FD). The receiver's first slot stayed inactive. No mouse was needed to set it up or to type afterward. The pairing survived receiver reconnection and keyboard power cycling. [Hardware test report](REPORT.md)
@@ -63,4 +65,4 @@ Keep an alternate input method available. Detach the cable and temporarily disab
 
 ## Is this production-ready?
 
-This is a community preview. The working enrollment used an interactive predecessor. The distributed C# build was checked against live receiver status and offline test cases. Independent fresh enrollments are still needed. [Share a sanitized result](COMPATIBILITY.md).
+This is a community preview. An earlier tool completed the one verified pairing. The published build passed offline checks and read the paired receiver’s status. A fresh pairing with the published build remains unverified. [Share a sanitized result](COMPATIBILITY.md).

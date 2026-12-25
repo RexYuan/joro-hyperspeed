@@ -1,5 +1,7 @@
 # Restore a Joro connection without losing the pairing
 
+[README](README.md) · [All guides](README.md#documentation) · [Typing stopped](#typing-stopped) · [Recovery limits](#recovery-limits)
+
 These steps apply to the tested generic receiver `1532:00FD`. If a firmware update or profile transfer is underway, let it finish before changing the connection. No firmware update is part of this project.
 
 ## Typing stopped

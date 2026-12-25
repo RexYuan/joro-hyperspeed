@@ -1,5 +1,7 @@
 # Razer Joro pairing protocol for 1532:00FD
 
+[README](README.md) · [All guides](README.md#documentation) · [Identities and evidence](#identities-and-evidence) · [Observed workflow](#observed-workflow) · [Reproduce the evidence](#reproduce-the-evidence)
+
 This document describes the tested generic HyperSpeed receiver. It is an interoperability record, not an official specification. For regular use follow the [quick start](README.md#quick-start). For other PIDs start with [AGENTS.md](AGENTS.md).
 
 ## Identities and evidence

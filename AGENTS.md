@@ -1,5 +1,7 @@
 # Investigating Razer Joro pairing on other HyperSpeed receivers
 
+[README](README.md) · [All guides](README.md#documentation) · [Start here](#start-with-the-current-task) · [Joro Monitor](#joro-monitor) · [Other receivers](#1-define-the-actual-question) · [Validation](#5-validate-and-report)
+
 Use this guide when someone asks whether a Razer Joro (RZ03-0236) can pair with a mouse-specific, previously provisioned or otherwise non-00FD dongle. It also applies to changes to the pairing utility. Keep the owner's existing devices usable.
 
 ## Start with the current task
