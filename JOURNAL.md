@@ -331,3 +331,11 @@ While a separate diagnostic was querying the receiver, the owner saw Status unkn
 ### Standard function keys across transports
 
 The owner selected regular function keys for the top row in Synapse over Bluetooth, closed Synapse, switched to 2.4 GHz and reported that the preference persisted. This supports onboard retention across a transport switch. The earlier keyboard power-cycle test concerned pairing only. We did not separately verify this preference after a power cycle, on another host or through a receiver query.
+
+### Bluetooth notifications and the onboard memory panel
+
+Two Bluetooth screenshots taken 21 seconds apart showed the default profile name and four loading indicators in the On-Board Memory panel. On USB the owner could open the red slot dropdown. The visible choices included None and the active profile. This did not establish the contents of every slot. The owner subsequently confirmed that the Bluetooth panel continued spinning while Fn + right Alt produced different profile names in Synapse notifications. No profile colors were seen on screen or on the keyboard. These are separate observations about the panel and the notification. The names alone cannot distinguish switching Synapse profiles from changing onboard slots.
+
+### Profile cycling on HyperSpeed
+
+The owner observed no Synapse notification over HyperSpeed but reported white, red and green across the whole keyboard. Holding Fn alone reveals the current profile. Fn plus right Alt cycles it. With the receiver active, 9F / 05 / 84 initially returned 01 twice. Later pairs of reads returned 02, then 01. During a requested red, green, white sequence the receiver briefly went inactive before the timed sequence. We discarded non-success replies and inactive samples. Repeated pairs of valid responses showed 02 from 22:23:09 through 22:23:21, 03 from 22:23:23 through 22:23:35, then 01 from 22:23:37 through 22:23:44. This supersedes the earlier inconclusive white-only test. We did not verify why only white appeared earlier, inspect profile names on the receiver or test blue and cyan. No profile writes were sent by the diagnostic.

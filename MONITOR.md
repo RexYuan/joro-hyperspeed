@@ -58,7 +58,13 @@ With power saving off, Monitor visible and the PC untouched, the 15-minute timer
 
 With power saving on, the receiver still reported the slot active at 16 and 17 minutes. This single difference does not establish whether the keyboard slept or how much power it used. [Battery observations](BATTERY.md#two-short-idle-trials).
 
-The owner also tried Fn + right Alt. The key looked white with lighting and dark without it. The profile response stayed at 01. The test did not establish a second profile or validate switching. No profiles were overwritten.
+## Onboard profiles
+
+Hold **Fn** alone to see the current profile color without changing profiles. On the tested Joro the whole keyboard lit up. Hold **Fn** and tap **right Alt** to cycle. The owner observed white, red and green. The receiver returned 01, 02 and 03 during cycling, then returned to 01. The first white-only trial was inconclusive. We did not verify the contents of the slots at that time.
+
+For a number, click Refresh and expand Snapshot details. The profile query runs with the full snapshot. The live lighting fields are specific to profile 1. The receiver query does not return Synapse profile names.
+
+On Bluetooth, Synapse displayed different profile names even while the On-Board Memory panel showed four loading indicators. The wired USB panel allowed the owner to open a profile dropdown. If the panel stalls, try a USB data cable. On HyperSpeed, the owner observed profile switching without a Synapse notification.
 
 ## Lighting effects
 
