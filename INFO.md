@@ -12,7 +12,7 @@ With one generic `1532:00FD` connected, wake the paired keyboard on 2.4 GHz and 
 | Firmware | 1.03 | The two bytes agree with the major and minor version of [Razer's Joro 1.03.00_r1 updater](https://mysupport.razer.com/app/answers/detail/a_id/19909/). They do not identify the full build or receiver firmware. |
 | Low battery threshold | 22/255 | Approximately 8.6% on a linear scale. The actual warning point and rounding are unverified. |
 | Battery | 255/255, charging flag 0 | Only this level has been verified on hardware. |
-| Profile query | 01, 02, 03 | [Fn + right Alt](MONITOR.md#onboard-profiles) changed the number in a follow-up trial. Hold Fn alone to check the color. |
+| Profile query | 01 through 05 | [Fn + right Alt](MONITOR.md#onboard-profiles) changed the number in a follow-up trial. Hold Fn alone to check the color. |
 | Game LED flag | 0 | Indicator query only. No conclusion about Snap Tap, key filtering or remaps. |
 | Device mode | 00 | Likely normal operation. This field does not identify the wireless transport or Gaming Mode. |
 | Physical keyboard layout | 01 | US English (en_US), confirmed against the owner's key legends and Enter key. |
@@ -41,7 +41,7 @@ Use [Receiver.cs](Receiver.cs) and the [91-byte frame layout](PROTOCOL.md#featur
 | Extended polling | 00 / C0 | 00 | 00 08 |
 | Idle seconds, big endian | 07 / 83 | 00 00 | 03 84 |
 | Low battery threshold | 07 / 81 | 00 | 16 |
-| Profile | 05 / 84 | 00 | 01 |
+| Profile | 05 / 84 | 00 | One byte, 01 through 05 observed |
 | Profile 1 effect | 0F / 82 | 01 05 00 | 01 05 01 00 00 01 00 FF 00 (static) |
 | Backlight | 0F / 84 | 01 05 00 | 01 05 00 |
 | Game LED | 03 / 80 | 01 08 00 | 01 08 00 |

@@ -339,3 +339,7 @@ Two Bluetooth screenshots taken 21 seconds apart showed the default profile name
 ### Profile cycling on HyperSpeed
 
 The owner observed no Synapse notification over HyperSpeed but reported white, red and green across the whole keyboard. Holding Fn alone reveals the current profile. Fn plus right Alt cycles it. With the receiver active, 9F / 05 / 84 initially returned 01 twice. Later pairs of reads returned 02, then 01. During a requested red, green, white sequence the receiver briefly went inactive before the timed sequence. We discarded non-success replies and inactive samples. Repeated pairs of valid responses showed 02 from 22:23:09 through 22:23:21, 03 from 22:23:23 through 22:23:35, then 01 from 22:23:37 through 22:23:44. This supersedes the earlier inconclusive white-only test. We did not verify why only white appeared earlier, inspect profile names on the receiver or test blue and cyan. No profile writes were sent by the diagnostic.
+
+### Blue, cyan and wraparound on HyperSpeed
+
+At 22:24:45 the receiver reported 01 twice. The owner selected blue and confirmed it on the keyboard. Two 9F / 05 / 84 queries at 22:26:47 returned 04. One Fn + right Alt tap selected cyan, which returned 05 twice at 22:27:07. The owner confirmed white after one more tap and both reads at 22:27:25 returned 01. Each pair was bracketed by successful active Joro slot checks. The starting profile was restored. These reads identify the selected slot. They do not enumerate the names or contents of stored profiles. The diagnostic made no profile writes.

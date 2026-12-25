@@ -6,7 +6,7 @@
 
 **Synapse 4 limitation:** On the tested setup, the Joro worked for typing over 2.4 GHz but **did not appear in Synapse 4**. It appeared after switching to Bluetooth and disappeared again on returning to HyperSpeed. For Synapse access, tap an existing Bluetooth slot (F1, F2 or F3). Briefly press **F1 + F3 together** to return to 2.4 GHz. [What was tested](FAQ.md#why-does-my-joro-disappear-from-synapse-4-on-24-ghz)
 
-**Which onboard profile is active?** Hold **Fn** alone to see the profile color across the keyboard. Hold **Fn** and tap **right Alt** to cycle. On our Joro, the [receiver profile number](MONITOR.md#onboard-profiles) changed even without a Synapse notification on HyperSpeed.
+**Which onboard profile is active?** Hold **Fn** alone to see the profile color across the keyboard. Hold **Fn** and tap **right Alt** to cycle. We verified [all five receiver profile codes](MONITOR.md#onboard-profiles) over HyperSpeed, including the change from cyan (05) back to white (01).
 
 **Prefer regular F1–F12 keys?** The owner set the top row to standard function keys in Synapse over Bluetooth, closed Synapse and switched to HyperSpeed. F1–F12 still worked without holding Fn. [Which settings carry over?](FAQ.md#do-settings-from-bluetooth-carry-over-to-hyperspeed)
 
