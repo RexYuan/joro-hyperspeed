@@ -20,6 +20,7 @@ Windows reported the USB product description **Razer Unify Dongle**. The [front]
 | Firmware | Joro route returned `01 03`, consistent with 1.03. Exact builds and receiver firmware remain unknown. |
 | Typing | Owner confirmed input with Bluetooth disabled on the PC and Joro USB cable detached. |
 | Persistence | Owner confirmed automatic typing recovery after receiver removal and reconnection, then after keyboard power cycling. |
+| Top row | The owner selected regular F1–F12 over Bluetooth, closed Synapse and confirmed the same behavior over HyperSpeed. No receiver field was identified for this setting. |
 | Other modes | With the receiver out, owner confirmed wired typing and typing via an existing Bluetooth slot. A brief F1 + F3 restored HyperSpeed after reconnecting the receiver. |
 | Synapse 4 visibility | After pairing, the owner observed absent on 2.4 GHz → visible on Bluetooth → absent again on 2.4 GHz. The [detector logs](SYNAPSE.md#where-discovery-fails) showed no usable manifest for the generic receiver. The [settings readout](INFO.md) matched the owner's Bluetooth configuration for idle time and brightness. |
 | Mac | Owner reported that the already-paired receiver also worked on a Mac. No Mac-side pairing test or independent OS instrumentation. |

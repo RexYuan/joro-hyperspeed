@@ -327,3 +327,7 @@ The owner started with solid green, selected spectrum cycling, then breathing, t
 ### Simultaneous reads
 
 While a separate diagnostic was querying the receiver, the owner saw Status unknown briefly during effect changes. The symptom disappeared on retest without the other reader. The previous dashboard did not wait for the shared lock. Monitor now waits up to 2.5 seconds in the worker and distinguishes Receiver busy from an unknown link. A controlled test held the lock for 1.6 seconds while launching the standalone check. It was still waiting at release and completed successfully afterward. The live check reported spectrum cycling, 255/255, 900 seconds and normal polling. This supports contention as the likely cause. No device setting was written.
+
+### Standard function keys across transports
+
+The owner selected regular function keys for the top row in Synapse over Bluetooth, closed Synapse, switched to 2.4 GHz and reported that the preference persisted. This supports onboard retention across a transport switch. The earlier keyboard power-cycle test concerned pairing only. We did not separately verify this preference after a power cycle, on another host or through a receiver query.

@@ -34,7 +34,7 @@ The header above the title shows the last validated 2.4 GHz connection. The orig
 | Backlight setting | Profile 1 reports 76/255, rounded to 30%. The bar is a meter, with its own timestamp. Effects and idle dimming can affect the visible light. |
 | Snapshot details | Expand this section for [firmware, mode, layout and raw values](INFO.md). These belong to the last full snapshot, so the polling and brightness details can lag behind the live readings. |
 
-**On-keyboard controls** lists physical shortcuts. Use **F10** to dim and **F11** to brighten, with Fn if needed. F8 and F9 affect the screen. One step up from zero on the tested keyboard produced 12/255 (5%). A step down restored zero. See the [Joro manual](https://dl.razerzone.com/master-guides/RazerSynapse4/JORO-00000717-en.pdf#page=9) for profiles and lighting effects.
+**On-keyboard controls** lists physical shortcuts. Use **F10** to dim and **F11** to brighten, holding Fn for those shortcuts if the top row defaults to standard F1–F12. The [function-key preference](FAQ.md#do-settings-from-bluetooth-carry-over-to-hyperspeed) persisted in this test. Monitor does not read that preference. F8 and F9 affect the screen. One step up from zero on the tested keyboard produced 12/255 (5%). A step down restored zero. See the [Joro manual](https://dl.razerzone.com/master-guides/RazerSynapse4/JORO-00000717-en.pdf#page=9) for profiles and lighting effects.
 
 ## Updates and troubleshooting
 

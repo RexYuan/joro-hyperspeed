@@ -26,7 +26,12 @@ We have no evidence it would. A wired Joro starting in normal mode became visibl
 
 ## Do settings from Bluetooth carry over to HyperSpeed?
 
-Two values matched on this Joro. [Joro.cmd info](INFO.md) reported a 900-second idle timer and zero brightness, exactly what the owner had configured over Bluetooth. We did not vary either setting or time actual sleep. The game LED flag cannot establish Snap Tap status.
+Some settings carried over on the tested Joro and generic receiver.
+
+- **Standard function keys.** The owner selected regular F1–F12 in Synapse over Bluetooth, closed Synapse and switched to HyperSpeed. The top row still acted as function keys without Fn. This is consistent with onboard retention. Persistence of this preference after a keyboard power cycle remains untested.
+- **Sleep timer.** The receiver tracked changes from 15 minutes to 1 and back to 15. The [timed test](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling) was consistent with one minute in normal mode.
+- **Lighting.** The initial brightness matched. The [one-minute dim timer](MONITOR.md#dimming-and-sleep-are-separate) worked on Bluetooth but had no visible effect on this HyperSpeed setup.
+- **Snap Tap.** Unverified. Neither the game LED flag nor the function-key preference establishes Snap Tap status.
 
 ## Can I see the Joro battery without Synapse on 2.4 GHz?
 

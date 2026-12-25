@@ -6,6 +6,8 @@
 
 **Synapse 4 limitation:** On the tested setup, the Joro worked for typing over 2.4 GHz but **did not appear in Synapse 4**. It appeared after switching to Bluetooth and disappeared again on returning to HyperSpeed. For Synapse access, tap an existing Bluetooth slot (F1, F2 or F3). Briefly press **F1 + F3 together** to return to 2.4 GHz. [What was tested](FAQ.md#why-does-my-joro-disappear-from-synapse-4-on-24-ghz)
 
+**Prefer regular F1–F12 keys?** The owner set the top row to standard function keys in Synapse over Bluetooth, closed Synapse and switched to HyperSpeed. F1–F12 still worked without holding Fn. [Which settings carry over?](FAQ.md#do-settings-from-bluetooth-carry-over-to-hyperspeed)
+
 **Already paired?** Open [Joro Monitor](#joro-monitor) for a **read-only** Windows dashboard. [View the screenshot](monitor-preview.png) · [User guide](MONITOR.md) · [Agent guide](AGENTS.md#joro-monitor)
 
 **What polling rate does the Joro report?** In normal operation, two HyperSpeed queries both indicated **1,000 Hz** without any manual polling adjustment. With **Fn + Esc** power saving on, Monitor automatically shows **Power saving ON** and **Reduced**. The backlight setting can stay above zero while the keys are dark. [Power-saving test](MONITOR.md#power-saving-test). The receiver and wired Joro also requested a 1 ms USB interval. Actual radio cadence, switch scanning and physical keypress latency remain unmeasured. [Timing tests](REPORT.md#input-timing)
