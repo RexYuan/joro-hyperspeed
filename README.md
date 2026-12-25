@@ -26,7 +26,7 @@ The portable app is unsigned. [Check the file hash or build from source](MONITOR
 
 **Check settings without switching to Bluetooth.** With the keyboard awake on HyperSpeed and its cable detached, run `Joro.cmd info` in Command Prompt or `.\Joro.cmd info` in PowerShell. Changing the sleep timer from 15 minutes to 1 in Synapse over Bluetooth carried over to HyperSpeed. [Timed sleep test](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling).
 
-**Known limitation — HyperSpeed ignored the dim timer on our setup.** With dimming set to 1 minute and sleep set to 15 minutes, the keys stayed bright over the generic 1532:00FD receiver even with both Synapse and Monitor closed. Bluetooth dimmed with Synapse open or closed. [Test conditions and results](MONITOR.md#dimming-and-sleep-are-separate). The command also checks battery, firmware and polling. [Reading the results](INFO.md)
+**The keys stayed bright past the one-minute dim timer on HyperSpeed.**[^dimming] With dimming set to 1 minute and sleep set to 15 minutes, the keys stayed bright over the generic 1532:00FD receiver even with both Synapse and Monitor closed. Bluetooth dimmed with Synapse open or closed. [Test conditions and results](MONITOR.md#dimming-and-sleep-are-separate). The command also checks battery, firmware and polling. [Reading the results](INFO.md)
 
 **Check the receiver first.** The Joro can be missing from the Razer USB HyperSpeed Dongle Utility and the Synapse 4 pairing button can be disabled. Check Device Manager for `USB\VID_1532&PID_00FD` before trying this workaround. A different PID, including a mouse-specific receiver, is **untested**. Do not pick a substitute keyboard in the official utility.
 
@@ -148,3 +148,5 @@ The 31 profiles belong to the official replacement utility. They are not a list 
 [Tests](Tests.cs) · [The Unlicense](LICENSE)
 
 Independent community project. No affiliation with Razer. No vendor firmware or application binaries are included.
+
+[^dimming]: The owner later saw the keys dim on 2.4 GHz. The time to dim was not measured, and we do not know whether a built-in timer caused it.
