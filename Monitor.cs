@@ -31,10 +31,15 @@ static class MonitorApp
         var input=new LastInput { Size=(uint)Marshal.SizeOf(typeof(LastInput)) };
         return GetLastInputInfo(ref input) && unchecked((uint)Environment.TickCount-input.Time)>=60000;
     }
+    sealed class BusyException : IOException
+    {
+        internal BusyException():base("Another Joro operation is running.") {}
+    }
     static T Query<T>(Func<Func<byte[],byte[]>,T> read)
     {
         using(var gate=new Mutex(false,@"Local\JoroHyperSpeed00FD")){
-            if(!gate.WaitOne(0))throw new IOException("Another Joro operation is running. Refresh when it finishes.");
+            // Called on a worker. Let a short status or info read complete first.
+            if(!gate.WaitOne(2500))throw new BusyException();
             try { using(var receiver=new Receiver())return read(receiver.Exchange); }
             finally { gate.ReleaseMutex(); }
         }
@@ -77,7 +82,7 @@ static class MonitorApp
     static void LinkError(Exception error)
     {
         Display(null);
-        Link(error is MissingReceiverException?"NO RECEIVER":
+        Link(error is BusyException?"RECEIVER BUSY":error is MissingReceiverException?"NO RECEIVER":
             error is InactiveJoroException?"JORO DISCONNECTED":"STATUS UNKNOWN",Brushes.Salmon);
     }
     static async void Update(bool force)
@@ -171,6 +176,8 @@ static class MonitorApp
         if(CanReadLight() || !Get<TextBlock>("Link").Text.EndsWith("JORO DISCONNECTED"))throw new Exception("Stale reading");
         LinkError(new MissingReceiverException());
         if(!Get<TextBlock>("Link").Text.EndsWith("NO RECEIVER"))throw new Exception("Missing receiver label");
+        LinkError(new BusyException());
+        if(!Get<TextBlock>("Link").Text.EndsWith("RECEIVER BUSY"))throw new Exception("Busy receiver label");
         LinkError(new IOException());
         if(!Get<TextBlock>("Link").Text.EndsWith("STATUS UNKNOWN"))throw new Exception("Ambiguous connection label");
         win.Close();Console.WriteLine("Dashboard offline checks passed.");

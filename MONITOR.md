@@ -19,7 +19,8 @@ The header above the title shows the last validated 2.4 GHz connection. The orig
 - **JORO CONNECTED** means the receiver reports the Joro active.
 - **JORO DISCONNECTED** means the receiver is present but its secondary slot is empty or the remembered Joro is inactive. Bluetooth, sleep and power-off can look the same.
 - **NO RECEIVER** means Windows found no matching receiver interface.
-- **STATUS UNKNOWN** covers ambiguous devices, a connected cable, busy tools or failed communication. The explanation appears below the title.
+- **RECEIVER BUSY** means another tool held the shared lock for over 2.5 seconds. Monitor waits in the background for shorter operations.
+- **STATUS UNKNOWN** covers ambiguous devices, a connected cable or failed communication. The explanation appears below the title.
 - **CHECKS PAUSED** means idle monitoring stopped. Resume PC activity to check again. Minimized windows also pause and refresh on restore.
 
 ## Read the display
@@ -45,7 +46,7 @@ The power-saving badge, polling setting, lighting effect and brightness update a
 | Missing or duplicate receiver | Connect only one generic `1532:00FD`. Mouse-specific receivers are unverified. |
 | Partial snapshot or dashes | An optional query failed validation. Other verified fields remain available. Wait for the connection to settle and press **Refresh**. |
 | Brightness unavailable | A different detected profile hides the profile 1 reading. Refresh after switching profiles. If detection fails, the bar still reads profile 1 explicitly. |
-| Another operation is running | Let the other Joro tool finish. Avoid running simultaneous copies. |
+| Receiver busy | Let the other Joro tool finish. Avoid running simultaneous copies. |
 
 Read-only monitoring uses active USB feature queries. It checks Windows idle time without recording keys, saves no brightness preferences and runs no tray process. The effect of regular reads on battery life is unmeasured. See [agent and developer notes](AGENTS.md#joro-monitor) for query validation and fallback behavior.
 

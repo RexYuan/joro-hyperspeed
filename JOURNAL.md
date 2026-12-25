@@ -323,3 +323,7 @@ The owner observed physical dimming on Bluetooth and no dimming over HyperSpeed.
 ### Lighting effects with Synapse closed
 
 The owner started with solid green, selected spectrum cycling, then breathing, then Off. Two validated 0F/82 replies per effect showed 01 05 XX 00 00 01 00 FF 00 with XX equal to 01, 03, 02 and 00 respectively. The last three bytes stayed green, and 0F/84 stayed at FF throughout, including with dark keys. The separate 0F/80 value 05 19 03 06 16 did not track the effect. Monitor and the CLI now use only the [verified effect query](INFO.md#lighting-effect-readout). The live dashboard check returned Off at 255/255, and 62 offline checks passed.
+
+### Simultaneous reads
+
+While a separate diagnostic was querying the receiver, the owner saw Status unknown briefly during effect changes. The symptom disappeared on retest without the other reader. The previous dashboard did not wait for the shared lock. Monitor now waits up to 2.5 seconds in the worker and distinguishes Receiver busy from an unknown link. A controlled test held the lock for 1.6 seconds while launching the standalone check. It was still waiting at release and completed successfully afterward. The live check reported spectrum cycling, 255/255, 900 seconds and normal polling. This supports contention as the likely cause. No device setting was written.
