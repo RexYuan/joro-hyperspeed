@@ -6,7 +6,9 @@
 
 **Synapse 4 limitation:** On the tested setup, the Joro worked for typing over 2.4 GHz but **did not appear in Synapse 4**. It appeared after switching to Bluetooth and disappeared again on returning to HyperSpeed. For Synapse access, tap an existing Bluetooth slot (F1, F2 or F3). Briefly press **F1 + F3 together** to return to 2.4 GHz. [What was tested](FAQ.md#why-does-my-joro-disappear-from-synapse-4-on-24-ghz)
 
-**Does 1,000 Hz require Synapse?** The tested HyperSpeed receiver and wired Joro both requested a **1 ms USB polling interval (1,000 Hz)** without any manual Synapse setting. We also compared Windows input timing over HyperSpeed, USB and Bluetooth. Those tests cannot establish the wireless report rate, switch scan rate or physical keypress latency. [Results and test instructions](REPORT.md#input-timing)
+**What polling rate does the Joro report?** Two HyperSpeed queries both indicated **1,000 Hz** without any manual polling adjustment. The receiver and wired Joro also requested a 1 ms USB interval. Actual radio cadence, switch scanning and physical keypress latency remain unmeasured. [Timing tests](REPORT.md#input-timing)
+
+**Check settings without switching to Bluetooth.** With the keyboard awake on HyperSpeed and its cable detached, run `Joro.cmd info` in Command Prompt or `.\Joro.cmd info` in PowerShell. The 15-minute idle timer and zero brightness matched what the owner set in Synapse over Bluetooth. The command also checks battery, firmware and polling. [Reading the results](INFO.md)
 
 **Check the receiver first.** The Joro can be missing from the Razer USB HyperSpeed Dongle Utility and the Synapse 4 pairing button can be disabled. Check Device Manager for `USB\VID_1532&PID_00FD` before trying this workaround. A different PID, including a mouse-specific receiver, is **untested**. Do not pick a substitute keyboard in the official utility.
 
@@ -85,7 +87,7 @@ The investigation took 1 h 06 min 37 s elapsed, including 52 min 17 s with manua
 
 ## Verify or develop
 
-From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 29 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status.
+From Command Prompt in the extracted folder, run `Joro.cmd status` to query the receiver without pairing, or `Joro.cmd test` for 35 offline checks. The launcher compiles into a temporary directory and removes its build after normal exit. The compiled program defaults to status.
 
 The Joro appeared as **02DA** during live wireless discovery, **02CD** over USB and **02CE** over Bluetooth. The wireless ID identifies the keyboard model in the scan. It is not the USB receiver PID.
 

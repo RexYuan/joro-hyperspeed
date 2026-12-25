@@ -132,6 +132,55 @@ static class Protocol
                (charging[1]==1 ? "charging." : "not charging.");
     }
 
+    // Separate from Ask: two observed getters return a different length from the request.
+    static byte[] ReadInfo(Func<byte[],byte[]> exchange, byte cls, byte cmd,
+                           byte requestLength, byte responseLength, params byte[] selector)
+    {
+        var q=new byte[91];
+        q[2]=0x9f; q[6]=requestLength; q[7]=cls; q[8]=cmd;
+        selector.CopyTo(q,9);
+        q[89]=Checksum(q);
+        var r=exchange((byte[])q.Clone());
+        q[6]=responseLength;
+        if (r==null || r.Length!=91 || r[0]!=0 || r[1]!=2 || r[89]!=Checksum(r) ||
+            !r.Skip(2).Take(7+selector.Length).SequenceEqual(q.Skip(2).Take(7+selector.Length)))
+            throw new InvalidDataException("Invalid info reply for "+cls.ToString("X2")+"/"+cmd.ToString("X2")+".");
+        return r.Skip(9).Take(responseLength).ToArray();
+    }
+
+    internal static string Info(Func<byte[],byte[]> exchange)
+    {
+        string battery=Battery(exchange);
+        var fw=ReadInfo(exchange,0,0x81,2,2);
+        var rate=ReadInfo(exchange,0,0x85,1,1);
+        var rate2=ReadInfo(exchange,0,0xc0,1,2);
+        var idle=ReadInfo(exchange,7,0x83,2,2);
+        var threshold=ReadInfo(exchange,7,0x81,1,1);
+        var profile=ReadInfo(exchange,5,0x84,1,1);
+        var light=ReadInfo(exchange,0x0f,0x84,3,3,1,5);
+        var game=ReadInfo(exchange,3,0x80,3,3,1,8);
+        var mode=ReadInfo(exchange,0,0x84,2,1);
+        var layout=ReadInfo(exchange,0,0x86,2,2);
+        if (!Active(Ask(exchange,Slots)))
+            throw new InvalidDataException("Joro disconnected during query.");
+        int seconds=idle[0]*256+idle[1];
+        bool oneK=rate[0]==1 && rate2[0]==0 && rate2[1]==8;
+        return string.Join(Environment.NewLine,new[]{
+            "Joro 02DA on 1532:00FD (experimental readout)",
+            battery,
+            "Firmware response: "+fw[0]+"."+fw[1].ToString("D2")+" (major.minor)",
+            "Reported polling setting: "+(oneK?"1000 Hz":"unverified")+" (codes "+
+                BitConverter.ToString(rate)+" / "+BitConverter.ToString(rate2)+")",
+            "Idle timer: "+seconds+" seconds"+(seconds%60==0?" ("+seconds/60+" min)":""),
+            "Low battery threshold: raw "+threshold[0]+"/255",
+            "Profile query: "+BitConverter.ToString(profile)+" (tentative)",
+            "Profile 1 backlight: "+light[2]+"/255",
+            "Profile 1 game LED flag: "+game[2],
+            "Device mode code: "+BitConverter.ToString(mode),
+            "Layout code: "+BitConverter.ToString(layout)
+        });
+    }
+
     internal static string Run(Func<byte[],byte[]> exchange, bool pair, Func<bool> confirm,
                                Action<int> wait, Action<string> log)
     {
@@ -179,13 +228,14 @@ static class Program
     static int Main(string[] args)
     {
         try {
-            if (args.Length>1 || (args.Length==1 && args[0]!="status" && args[0]!="pair" && args[0]!="battery"))
-                throw new ArgumentException("Use status, battery or pair.");
+            if (args.Length>1 || (args.Length==1 && args[0]!="status" && args[0]!="pair" && args[0]!="battery" && args[0]!="info"))
+                throw new ArgumentException("Use status, battery, info or pair.");
             using (var gate=new Mutex(false, @"Local\JoroHyperSpeed00FD")) {
                 if (!gate.WaitOne(0)) throw new IOException("Another copy is running.");
                 try {
                     using (var r=new Receiver())
-                        Console.WriteLine(args.Length==1 && args[0]=="battery" ? Protocol.Battery(r.Exchange) :
+                        Console.WriteLine(args.Length==1 && args[0]=="info" ? Protocol.Info(r.Exchange) :
+                                          args.Length==1 && args[0]=="battery" ? Protocol.Battery(r.Exchange) :
                                           Protocol.Run(r.Exchange,args.Length==1 && args[0]=="pair",
                                                       Confirm,Thread.Sleep,Console.WriteLine));
                 } finally { gate.ReleaseMutex(); }

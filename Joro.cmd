@@ -11,10 +11,15 @@ if /i "%~1"=="test" goto test
 if errorlevel 1 goto failed
 if /i "%~1"=="status" goto status
 if /i "%~1"=="battery" goto battery
+if /i "%~1"=="info" goto info
 if not "%~1"=="" goto failed
 "%OUT%\Joro.exe" pair
 set "RESULT=%ERRORLEVEL%"
 pause
+goto cleanup
+:info
+"%OUT%\Joro.exe" info
+set "RESULT=%ERRORLEVEL%"
 goto cleanup
 :battery
 "%OUT%\Joro.exe" battery

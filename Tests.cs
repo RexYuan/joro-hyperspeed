@@ -61,6 +61,42 @@ static class Tests
         catch (IOException) { Check(true,name); return; }
         throw new Exception(name);
     }
+    static void InfoTest(string name, string expected, int change, string replacement)
+    {
+        var frames=new[]{
+            active, Reply("00 02 9F 00 00 00 02 07 80 00 FF"),
+            Reply("00 02 9F 00 00 00 02 07 84 00 00"),active,
+            Reply("00 02 9F 00 00 00 02 00 81 01 03"),
+            Reply("00 02 9F 00 00 00 01 00 85 01"),
+            Reply("00 02 9F 00 00 00 02 00 C0 00 08"),
+            Reply("00 02 9F 00 00 00 02 07 83 03 84"),
+            Reply("00 02 9F 00 00 00 01 07 81 16"),
+            Reply("00 02 9F 00 00 00 01 05 84 01"),
+            Reply("00 02 9F 00 00 00 03 0F 84 01 05 00"),
+            Reply("00 02 9F 00 00 00 03 03 80 01 08 00"),
+            Reply("00 02 9F 00 00 00 01 00 84 00"),
+            Reply("00 02 9F 00 00 00 02 00 86 01 00"),active
+        };
+        int i=0;
+        string result;
+        try {
+            result=Protocol.Info(q=>{
+                int index=i++;
+                var r=frames[index];
+                int length=index==6?1:index==12?2:r[6];
+                if(q[2]!=r[2] || q[6]!=length || q[7]!=r[7] || q[8]!=r[8] ||
+                   q[89]!=Protocol.Checksum(q) || q[9]!=(index==10||index==11?1:0) ||
+                   q[10]!=(index==10?5:index==11?8:0) || q.Skip(11).Take(78).Any(x=>x!=0))
+                    throw new Exception("Unexpected info query at "+index);
+                if(index!=change)return r;
+                if(replacement!=null)return Reply(replacement);
+                var corrupt=(byte[])r.Clone(); corrupt[89]^=1; return corrupt;
+            });
+            if(i!=frames.Length || !result.Contains("900 seconds (15 min)") || !result.Contains("1.03"))
+                throw new Exception("Incomplete info result");
+        } catch(InvalidDataException e) { result=e.Message; }
+        Check(result.Contains(expected),name);
+    }
     static void Main()
     {
         string path=@"\\?\hid#vid_1532&pid_00fd&mi_00#example";
@@ -104,6 +140,12 @@ static class Tests
         Battery("lost connection","disconnected",active,full,unplugged,empty);
         Battery("invalid flag","Unrecognized",active,full,Reply("00 02 9F 00 00 00 02 07 84 00 02"));
         Battery("battery error","Invalid reply",active,Reply("00 04 9F 00 00 00 02 07 80"));
+        InfoTest("info snapshot","1000 Hz",-1,null);
+        InfoTest("poll disagreement","unverified",6,"00 02 9F 00 00 00 02 00 C0 00 10");
+        InfoTest("poll reply length","Invalid info",6,"00 02 9F 00 00 00 01 00 C0 00 08");
+        InfoTest("wrong LED","Invalid info",10,"00 02 9F 00 00 00 03 0F 84 01 08 00");
+        InfoTest("info checksum","Invalid info",7,null);
+        InfoTest("info disconnected","disconnected",14,"00 02 1F 00 00 00 31 00 BF 02 00 00 FD 00 02 DA");
         Console.WriteLine(count+" checks passed. No USB access.");
     }
 }

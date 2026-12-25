@@ -18,7 +18,11 @@ Unknown. A receiver assigned to a mouse can remain model-specific even with the 
 
 The owner reproduced this after successful direct pairing on the generic 1532:00FD receiver. The Joro was absent from Synapse 4 over 2.4 GHz, appeared on Bluetooth, and disappeared again when switched back to 2.4 GHz. Normal keyboard input over the receiver had already been verified. If typing works, absence from Synapse alone is not a reason to re-pair or flash the receiver.
 
-For access to the Joro in Synapse 4, enable host Bluetooth and briefly tap the existing F1, F2 or F3 slot for that computer. To return to HyperSpeed, briefly press F1 and F3 together. Whether settings changed over Bluetooth carry over to 2.4 GHz was not tested. We do not know which Synapse rule or receiver behavior causes the visibility difference.
+For access to the Joro in Synapse 4, enable host Bluetooth and briefly tap the existing F1, F2 or F3 slot for that computer. To return to HyperSpeed, briefly press F1 and F3 together. We do not know which Synapse rule or receiver behavior causes the visibility difference.
+
+## Do settings from Bluetooth carry over to HyperSpeed?
+
+Two values matched on this Joro. [Joro.cmd info](INFO.md) reported a 900-second idle timer and zero brightness, exactly what the owner had configured over Bluetooth. We did not vary either setting or time actual sleep. The game LED flag cannot establish Snap Tap status.
 
 ## Can I see the Joro battery without Synapse on 2.4 GHz?
 

@@ -17,11 +17,11 @@ Windows reported the USB product description **Razer Unify Dongle**. The [front]
 | Receiver | Windows USB description “Razer Unify Dongle”, USB 1532:00FD, device revision 0100 before pairing. PID remained 00FD. |
 | Keyboard | Joro RZ03-0236, wired 1532:02CD, Bluetooth PID 02CE, wireless discovery ID 02DA |
 | Host | Windows laptop with integrated keyboard. No Razer mouse used during enrollment or verification. |
-| Firmware | Exact builds unknown. USB device revisions do not establish firmware versions. |
+| Firmware | Joro route returned `01 03`, consistent with 1.03. Exact builds and receiver firmware remain unknown. |
 | Typing | Owner confirmed input with Bluetooth disabled on the PC and Joro USB cable detached. |
 | Persistence | Owner confirmed automatic typing recovery after receiver removal and reconnection, then after keyboard power cycling. |
 | Other modes | With the receiver out, owner confirmed wired typing and typing via an existing Bluetooth slot. A brief F1 + F3 restored HyperSpeed after reconnecting the receiver. |
-| Synapse 4 visibility | After pairing, the owner observed absent on 2.4 GHz → visible on Bluetooth → absent again on 2.4 GHz. Keyboard input and Synapse recognition are separate outcomes. The cause and settings persistence were not tested. |
+| Synapse 4 visibility | After pairing, the owner observed absent on 2.4 GHz → visible on Bluetooth → absent again on 2.4 GHz. Cause unknown. The [settings readout](INFO.md) matched the owner's Bluetooth configuration for idle time and brightness. |
 | Mac | Owner reported that the already-paired receiver also worked on a Mac. No Mac-side pairing test or independent OS instrumentation. |
 
 ## Battery readout
@@ -29,6 +29,8 @@ Windows reported the USB product description **Razer Unify Dongle**. The [front]
 With the Joro active in slot two and the first slot inactive, repeated HyperSpeed queries returned level `FF` and charging flag `00`. The utility displays this as **100%, not charging**. Windows also had a stored 100% value for the Joro. Its freshness was unknown. These observations verify a response at one level. Discharge tracking, charging transitions and idle power consumption remain untested. See the [battery investigation and validation plan](BATTERY.md).
 
 ## Input timing
+
+Two polling getters returned `01` and `00 08` through transaction `9F`. Both decode to a 1,000 Hz setting under [OpenRazer's two polling encodings](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L998-L1053). This is a configuration readout. The USB and Windows observations below measure different parts of the input path.
 
 With the paired Joro active, the Windows hub reported full speed on `1532:00FD` and five interrupt IN endpoints (`0x81` through `0x85`). Each had a 64-byte maximum packet and `bInterval=1`. For example, endpoint 0x81 returned `07 05 81 03 40 00 01`. At full speed that specifies one USB frame, **1 ms (1,000 Hz)**, per polling opportunity. No Synapse setting was applied for this test. We did not uninstall Synapse or capture bus traffic. See [Microsoft's endpoint interval table](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/usbspec/ns-usbspec-_usb_endpoint_descriptor).
 

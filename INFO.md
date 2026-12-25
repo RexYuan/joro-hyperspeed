@@ -1,0 +1,46 @@
+# Reading Joro settings over HyperSpeed
+
+With one generic `1532:00FD` connected, wake the paired keyboard on 2.4 GHz and leave its cable detached. From the extracted directory run `Joro.cmd info` in Command Prompt or `.\Joro.cmd info` in PowerShell. This Windows command takes a single snapshot. It sends feature queries through the receiver without changing settings, firmware or pairing. For battery alone use [Joro.cmd battery](BATTERY.md).
+
+## What we found on one pair
+
+| Field | Reading | Interpretation |
+|---|---|---|
+| Polling setting | 1,000 Hz | Two distinct getters agree. The [USB interval](REPORT.md#input-timing) is also 1 ms. Neither measures RF traffic or end-to-end latency. |
+| Idle timer | 900 seconds | Matches the owner's Synapse setting of 15 minutes over Bluetooth. Actual sleep timing was not measured. |
+| Profile 1 brightness | 0/255 | Matches the owner's zero brightness setting over Bluetooth. |
+| Firmware | 1.03 | The two bytes agree with the major and minor version of [Razer's Joro 1.03.00_r1 updater](https://mysupport.razer.com/app/answers/detail/a_id/19909/). They do not identify the full build or receiver firmware. |
+| Low battery threshold | 22/255 | Approximately 8.6% on a linear scale. The actual warning point and rounding are unverified. |
+| Battery | 255/255, charging flag 0 | Only this level has been verified on hardware. |
+| Profile query | 01 | Consistent with profile 1. The reference implementation uses this command on other models. |
+| Game LED flag | 0 | Indicator query only. No conclusion about Snap Tap, key filtering or remaps. |
+| Mode and layout | 00 and 01-00 | Raw identifiers. We have no model-specific mapping for these values. |
+
+The owner confirmed the two Bluetooth settings after the HyperSpeed reads. This is one matching configuration. To test whether changes propagate, an owner could record a baseline, change one value through Synapse on Bluetooth, return to HyperSpeed, compare and restore it. We did not change any setting for this investigation.
+
+## Query reference
+
+Use [Receiver.cs](Receiver.cs) and the [91-byte frame layout](PROTOCOL.md#feature-buffer-used-by-receivercs). All rows use transaction `9F`. Class, command and payload are hexadecimal. A successful reply has status `02`. These are observed payloads on this pair, not defaults.
+
+| Field | Class / command | Request | Reply |
+|---|---|---|---|
+| Firmware | 00 / 81 | 00 00 | 01 03 |
+| Polling | 00 / 85 | 00 | 01 |
+| Extended polling | 00 / C0 | 00 | 00 08 |
+| Idle seconds, big endian | 07 / 83 | 00 00 | 03 84 |
+| Low battery threshold | 07 / 81 | 00 | 16 |
+| Profile | 05 / 84 | 00 | 01 |
+| Backlight | 0F / 84 | 01 05 00 | 01 05 00 |
+| Game LED | 03 / 80 | 01 08 00 | 01 08 00 |
+| Device mode | 00 / 84 | 00 00 | 00 |
+| Keyboard layout | 00 / 86 | 00 00 | 01 00 |
+
+The first attempt rejected the extended polling and mode replies because their lengths differed from the requests. Both replies had valid checksums. Repeated reads confirmed the two specific lengths. `ReadInfo` checks each expected response length and both LED selectors. Pairing and battery commands retain their original header checks. Transaction `1F` returned status `04` for firmware and both polling getters. No serial number query or arbitrary command scan was needed.
+
+The command first requires [a successful battery read](PROTOCOL.md#battery-queries) with the Joro active in slot two and the first slot inactive. It checks the slots again at the end. A failed exchange or invalid frame stops the snapshot. Disagreement or an unfamiliar polling code displays **unverified**. If the keyboard is asleep, wake it and retry. Avoid using this multi-query snapshot for periodic battery checks.
+
+## Evidence for developers
+
+- OpenRazer documents the [firmware getter](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L60-L63), [polling encodings](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L998-L1053) and [idle and threshold fields](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L1227-L1273).
+- Its keyboard driver provides context for [layout](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L485-L503), [profile](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L665-L695), [game LED](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L1000-L1095) and [brightness](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L4166-L4186). The generic receiver route and payloads above come from our hardware tests.
+- Run `Joro.cmd test` for synthetic checks including command order, mismatched rate codes, response lengths, selectors, checksums and disconnects. No other receiver PID is verified.

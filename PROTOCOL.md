@@ -24,13 +24,17 @@ Offsets are zero-based and include the Windows report ID. Values and payloads ar
 | 2 | Transaction 1F for slots, 9F for the secondary workflow |
 | 3–5 | Zero in requests, must match in replies |
 | 6 | Payload length |
-| 7 | Class 00 for pairing and slots, 07 for battery queries |
+| 7 | Class 00 for pairing and slots, 07 for battery, other classes per [info query](INFO.md#query-reference) |
 | 8 | Command |
 | 9–88 | Payload area, unused request bytes initialized to zero |
 | 89 | XOR of bytes 3 through 88 inclusive |
 | 90 | Zero in generated requests |
 
 The utility waits 80 ms between SetFeature and GetFeature. Even status queries send a request to the device. Status mode does not start discovery or enrollment. Validate length, report ID, status, echoed bytes 2–8 and checksum before interpreting a payload.
+
+## Additional information queries
+
+[INFO.md](INFO.md#query-reference) lists the additional classes, payloads, selectors and expected reply lengths for `Joro.cmd info`. The class and length conventions below for pairing are specific to that workflow.
 
 ## Battery queries
 

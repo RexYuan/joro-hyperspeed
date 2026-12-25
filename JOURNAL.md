@@ -234,3 +234,7 @@ Using [OpenAI's GPT-6.3 Astra API prices](https://openai.com/index/introducing-g
 **Still open:** the exact Synapse gate, installed firmware versions, compatibility across receiver batches, whether every earlier exploratory operation was irrelevant, the detailed timing limits and a verified undo procedure. There was no latency, interference, battery, rollover or long-duration reliability study. There was no test on a mouse-specific receiver.
 
 The most valuable next experiment is a fresh enrollment using the published build on an independent, previously untouched 00FD. Record its initial slot state, the live discovery prefix, the verified post-pairing state and physical test results. Stop on a mismatch. Do not reset a working pair merely to collect another data point.
+
+## 13. Follow-up after pairing validation
+
+The owner asked what else could be read while the Joro was absent from Synapse. With the Joro stored but inactive, the receiver showed slot bytes `00 02 DA` and returned status `04` for both battery queries. After waking, the slot returned to `01 02 DA` and [battery queries](BATTERY.md) succeeded. The [info investigation](INFO.md) then recovered a firmware response, two matching polling settings, an idle timer and lighting fields. The owner independently confirmed that 15 minutes and zero brightness were exactly the settings selected over Bluetooth. No settings were changed to obtain those results. These follow-ups are outside the original time and cost ledger.
