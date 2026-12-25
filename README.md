@@ -1,8 +1,8 @@
-<img align="right" width="48" height="48" src="joro-hyperspeed.svg" alt="Joro Monitor receiver">
+# Pair the Razer Joro with a 2.4 GHz HyperSpeed USB dongle
 
-# Razer Joro HyperSpeed pairing without a mouse
+<img src="joro-and-receiver.jpg" width="100%" alt="A 2.4 HyperSpeed USB dongle beside the Razer Joro name and RZ03-0236 model number on the underside of the keyboard">
 
-Use a **Razer Joro (RZ03-0236)** over 2.4 GHz with a **generic HyperSpeed replacement receiver (`1532:00FD`)**. The Joro must already support HyperSpeed. Setup runs on Windows without a mouse, Synapse or firmware flashing.
+This Windows tool pairs a HyperSpeed-capable **Razer Joro (RZ03-0236)** directly with a **generic Razer HyperSpeed replacement dongle (`1532:00FD`)**. The dongle can be dedicated to the keyboard. You don’t need a compatible Razer mouse, Synapse or a firmware flash.
 
 **Community preview 0.1.0.** An earlier tool paired one Joro with one unprovisioned receiver. The published tool passed offline tests and read the paired receiver’s status. **A fresh pairing with this build remains unverified.** [Test evidence](REPORT.md#release-readiness) · [Report your results](COMPATIBILITY.md#copyable-test-template)
 
@@ -25,9 +25,8 @@ The tested receiver was **unprovisioned**, meaning it was still running generic 
 | ![Front marked 2.4 HyperSpeed](receiver-front.jpg) | ![Rear with regulatory markings](receiver-back.jpg) | ![End embossed RAZER](receiver-end.jpg) |
 
 <details>
-<summary>More photos of the tested receiver and keyboard</summary>
+<summary>See the dongle plugged into a laptop</summary>
 
-<img src="joro-and-receiver.jpg" width="360" alt="Receiver beside the model label on the underside of the Joro">
 <img src="generic-receiver.jpg" width="360" alt="Receiver plugged into a laptop">
 
 </details>
@@ -54,6 +53,8 @@ You’ll need **64-bit Windows with the .NET Framework 4.8 compiler**, a spare r
 <a name="joro-monitor"></a>
 
 ## 3. Use Joro Monitor
+
+<img align="right" width="48" height="48" src="joro-hyperspeed.svg" alt="Joro Monitor receiver">
 
 **Joro Monitor is optional and read-only.** It requires 64-bit Windows with .NET Framework 4.8. It shows connection status, battery estimate, polling setting, sleep interval, profile and lighting. The keyboard works with Monitor closed.
 
