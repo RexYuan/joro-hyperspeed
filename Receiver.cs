@@ -1,0 +1,177 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Runtime.InteropServices;
+using Microsoft.Win32.SafeHandles;
+
+// Windows HID. Keep one verified handle throughout, even if the USB topology changes.
+sealed class Receiver : IDisposable
+{
+    [DllImport("cfgmgr32.dll", CharSet=CharSet.Unicode)]
+    static extern int CM_Get_Device_Interface_List_SizeW(out int size, ref Guid cls, string id, int flags);
+    [DllImport("cfgmgr32.dll", CharSet=CharSet.Unicode)]
+    static extern int CM_Get_Device_Interface_ListW(ref Guid cls, string id, [Out] char[] list, int size, int flags);
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)]
+    static extern SafeFileHandle CreateFile(string path, uint access, int share, IntPtr sa, int mode, int flags, IntPtr template);
+    [DllImport("hid.dll")] static extern bool HidD_GetPreparsedData(SafeFileHandle h, out IntPtr p);
+    [DllImport("hid.dll")] static extern bool HidD_FreePreparsedData(IntPtr p);
+    [DllImport("hid.dll")] static extern int HidP_GetCaps(IntPtr p, [Out] ushort[] caps);
+    [DllImport("hid.dll")] static extern bool HidD_GetAttributes(SafeFileHandle h, [In,Out] byte[] attr);
+    [DllImport("hid.dll", SetLastError=true)] static extern bool HidD_GetFeature(SafeFileHandle h, [In,Out] byte[] b, int size);
+    [DllImport("hid.dll", SetLastError=true)] static extern bool HidD_SetFeature(SafeFileHandle h, byte[] b, int size);
+
+    readonly SafeFileHandle handle;
+    public void Dispose() { handle.Dispose(); }
+
+    internal static string SelectPath(string[] paths)
+    {
+        const string prefix = @"\\?\HID#VID_1532&PID_";
+        if (paths.Any(s => s.StartsWith(prefix+"02CD&", StringComparison.OrdinalIgnoreCase)))
+            throw new IOException("Disconnect the Joro USB cable and try again.");
+        var found = paths.Where(s => s.StartsWith(prefix+"00FD&MI_00#", StringComparison.OrdinalIgnoreCase)).ToArray();
+        if (found.Length != 1)
+            throw new IOException("Expected exactly one generic 1532:00FD receiver. Found " + found.Length + ".");
+        return found[0];
+    }
+
+    public Receiver()
+    {
+        var cls = new Guid("4d1e55b2-f16f-11cf-88cb-001111000030");
+        int size;
+        if (CM_Get_Device_Interface_List_SizeW(out size, ref cls, null, 0) != 0 || size < 1)
+            throw new IOException("Cannot enumerate present HID interfaces.");
+        var list = new char[size];
+        if (CM_Get_Device_Interface_ListW(ref cls, null, list, size, 0) != 0)
+            throw new IOException("USB device list changed. Retry.");
+        var path = SelectPath(new string(list).Split('\0'));
+        handle = CreateFile(path, 0, 3, IntPtr.Zero, 3, 0, IntPtr.Zero);
+        try {
+            var attr = new byte[12];
+            attr[0] = 12;
+            if (handle.IsInvalid || !HidD_GetAttributes(handle, attr) ||
+                BitConverter.ToUInt16(attr,4) != 0x1532 || BitConverter.ToUInt16(attr,6) != 0x00fd)
+                throw new IOException("Could not verify the receiver identity.");
+            IntPtr p;
+            if (!HidD_GetPreparsedData(handle, out p)) throw new IOException("No HID descriptor.");
+            try {
+                var caps = new ushort[32];
+                if (HidP_GetCaps(p,caps) != 0x110000 || caps[0] != 2 || caps[1] != 1 || caps[4] != 91)
+                    throw new IOException("Unexpected receiver interface or feature length.");
+            } finally { HidD_FreePreparsedData(p); }
+        } catch { handle.Dispose(); throw; }
+    }
+
+    public byte[] Exchange(byte[] request)
+    {
+        if (!HidD_SetFeature(handle, request, 91)) throw new IOException("HID request failed. Close other pairing utilities.");
+        Thread.Sleep(80);
+        var response = new byte[91];
+        if (!HidD_GetFeature(handle, response, 91)) throw new IOException("No HID response. Check receiver status before retrying.");
+        return response;
+    }
+}
+
+static class Protocol
+{
+    internal const byte Slots=0xbf, Start=0x46, Scan=0xc6, Enroll=0x41;
+    internal static byte Checksum(byte[] b)
+    {
+        byte sum=0;
+        for (int i=3; i<=88; i++) sum ^= b[i];
+        return sum;
+    }
+
+    internal static byte[] Request(byte cmd)
+    {
+        var b = new byte[91];
+        b[2] = (byte)(cmd == Slots ? 0x1f : 0x9f);
+        b[8] = cmd;
+        switch (cmd) {
+            case Slots: b[6]=49; break;
+            case Start: b[6]=1; b[9]=1; break;
+            case Scan: b[6]=16; break;
+            case Enroll: b[6]=3; b[9]=1; b[10]=2; b[11]=0xda; break;
+            default: throw new InvalidDataException("Unsupported command.");
+        }
+        b[89]=Checksum(b);
+        return b;
+    }
+
+    static byte[] Ask(Func<byte[],byte[]> exchange, byte cmd)
+    {
+        byte[] q=Request(cmd), r=exchange((byte[])q.Clone());
+        if (r==null || r.Length!=91 || r[0]!=0 || r[1]!=2 || r[89]!=Checksum(r) ||
+            !r.Skip(2).Take(7).SequenceEqual(q.Skip(2).Take(7)))
+            throw new InvalidDataException("Invalid reply for command "+cmd.ToString("X2")+". Stop and check status.");
+        return r.Skip(9).Take(q[6]).ToArray();
+    }
+
+    static bool Begins(byte[] data, params byte[] prefix)
+    {
+        return data.Take(prefix.Length).SequenceEqual(prefix);
+    }
+    static bool Active(byte[] s) { return Begins(s,2,0,0,0xfd,1,2,0xda,0); }
+    static bool Empty(byte[] s) { return Begins(s,2,0,0,0xfd,0,255,255,0); }
+
+    internal static string Run(Func<byte[],byte[]> exchange, bool pair, Func<bool> confirm,
+                               Action<int> wait, Action<string> log)
+    {
+        byte[] s=Ask(exchange,Slots);
+        if (Active(s)) return "Joro active on 1532:00FD. No changes needed.";
+        if (!Empty(s)) throw new InvalidDataException("Slot occupied or unfamiliar. Wake the keyboard and check its mode. No overwrite.");
+        if (!pair) return "Generic receiver found. Second slot empty.";
+        if (!confirm()) return "Cancelled.";
+        if (!Empty(Ask(exchange,Slots))) throw new InvalidDataException("Receiver state changed.");
+        for (int round=1; round<=4; round++) {
+            if (!Begins(Ask(exchange,Start),1)) throw new InvalidDataException("Discovery refused.");
+            log("Scan "+round+"/4. Hold F1 + F3 together for 3 seconds NOW.");
+            for (int i=0;i<32;i++) {
+                byte[] d=Ask(exchange,Scan);
+                if (d[0]==2) break; // The last candidate can remain cached after expiry.
+                if (Begins(d,1,1,2,0xda,1,0,0,0)) {
+                    if (!Begins(Ask(exchange,Enroll),1,2,0xda))
+                        throw new InvalidDataException("Unexpected enrollment reply. Check status.");
+                    for (int j=0;j<10;j++) {
+                        wait(500);
+                        s=Ask(exchange,Slots);
+                        if (Active(s)) return "Joro active. Verify typing with PC Bluetooth off and USB cable detached.";
+                        if (!Empty(s)) break;
+                    }
+                    throw new IOException("Enrollment unconfirmed. Check status before retrying.");
+                }
+                if (!Begins(d,1,0)) throw new InvalidDataException("Unexpected wireless candidate. Stopped.");
+                wait(300);
+            }
+        }
+        throw new IOException("No live Joro found. Move it closer and retry.");
+    }
+}
+
+static class Program
+{
+    static bool Confirm()
+    {
+        Console.WriteLine("Empty slot on 1532:00FD. Pairing stores a wireless connection.");
+        Console.WriteLine("Keep only your Joro nearby in wireless mode. Leave its cable out.");
+        Console.Write("Type PAIR and press Enter to begin, or press Enter to cancel: ");
+        return Console.ReadLine()=="PAIR";
+    }
+
+    static int Main(string[] args)
+    {
+        try {
+            if (args.Length>1 || (args.Length==1 && args[0]!="status" && args[0]!="pair"))
+                throw new ArgumentException("Use status or pair.");
+            using (var gate=new Mutex(false, @"Local\JoroHyperSpeed00FD")) {
+                if (!gate.WaitOne(0)) throw new IOException("Another copy is running.");
+                try {
+                    using (var r=new Receiver())
+                        Console.WriteLine(Protocol.Run(r.Exchange,args.Length==1 && args[0]=="pair",
+                                                      Confirm,Thread.Sleep,Console.WriteLine));
+                } finally { gate.ReleaseMutex(); }
+            }
+            return 0;
+        } catch (Exception e) { Console.Error.WriteLine("Stopped. "+e.Message); return 1; }
+    }
+}
