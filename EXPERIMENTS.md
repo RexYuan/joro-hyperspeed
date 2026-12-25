@@ -2,6 +2,8 @@
 
 [README](README.md) · [All guides](README.md#documentation) · [Pairing and persistence](#pairing-and-persistence) · [Follow-up checks](#follow-up-checks) · [Offline tests](#offline-checks)
 
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+
 This is a results index for one Joro and one generic replacement receiver on Windows. The [chronological journal](JOURNAL.md) records the original request, failed attempts, manual checks and [time and cost cutoff](JOURNAL.md#11-time-and-cost-ledger). Use the [quick start](README.md#quick-start) to reproduce pairing. Historical experiments include operations omitted from the release.
 
 ## Pairing and persistence
@@ -11,7 +13,7 @@ This is a results index for one Joro and one generic replacement receiver on Win
 | Was model-specific provisioning required? | The generic receiver accepted a secondary keyboard with the primary inactive. No mouse, firmware change or extra driver was needed. | [Hardware and compatibility](COMPATIBILITY.md) |
 | Was an acknowledgment enough? | No. Early attempts left the second slot empty. The successful run detected a live wireless ID 02DA and then verified the active slot. | [Discovery and enrollment](PROTOCOL.md) |
 | Could it type independently? | The owner confirmed typing with PC Bluetooth off and the cable detached, automatic recovery after reconnecting the receiver and cycling keyboard power, and working wired and Bluetooth input afterward. | [Results](REPORT.md) |
-| Was pairing reproduced on a second unit? | No. The initial enrollment used the predecessor tool. The public tool has offline tests and live read checks. Mac typing was reported with the already paired receiver. | [Replication template](COMPATIBILITY.md#copyable-test-template) |
+| Was pairing reproduced on a second unit? | No. The initial enrollment used the predecessor tool. The public tool has offline tests and live read checks. Mac typing was reported with the already paired receiver. | [Independent testing](COMPATIBILITY.md#independent-testing) |
 
 ## Follow-up checks
 

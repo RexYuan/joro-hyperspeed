@@ -2,7 +2,9 @@
 
 [README](README.md) · [All guides](README.md#documentation) · [Start here](#start-with-the-current-task) · [Joro Monitor](#joro-monitor) · [Other receivers](#1-define-the-actual-question) · [Validation](#5-validate-and-report)
 
-The original repository is an unmaintained record of a completed investigation. Work in your own copy or fork. Keep results there. The author welcomes independent forks and does not accept contributions to the original repository. Issues and pull requests are closed.
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+
+Work in your own copy or fork. Keep your notes and changes there. Issues and pull requests are closed on the original repository.
 
 Use this guide when someone asks whether a Razer Joro (RZ03-0236) can pair with a mouse-specific, previously provisioned or otherwise non-00FD dongle. It also applies to changes to the pairing utility. Keep the owner's existing devices usable.
 
@@ -66,7 +68,7 @@ An owner turning a paired mouse off can answer part of the third question. It ca
 
 ## 2. Identify the target without sending device-specific commands
 
-Ask the owner for the receiver's origin, current paired devices, acceptable changes and an alternative input method. Record the starting state in [COMPATIBILITY.md](COMPATIBILITY.md). If losing a pairing would be unacceptable, limit this run to inventory and existing evidence.
+Ask the owner for the receiver's origin, current paired devices, acceptable changes and an alternative input method. Record the starting state in your own notes using the [compatibility checklist](COMPATIBILITY.md#independent-testing). If losing a pairing would be unacceptable, limit this run to inventory and existing evidence.
 
 On Windows, these commands enumerate present devices and HID interfaces. Filter locally before sharing output.
 

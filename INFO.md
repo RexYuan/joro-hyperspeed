@@ -2,6 +2,8 @@
 
 [README](README.md) · [All guides](README.md#documentation) · [Readings](#what-we-found-on-one-pair) · [Query reference](#query-reference) · [Lighting effect readout](#lighting-effect-readout)
 
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+
 With one generic `1532:00FD` connected, wake the paired keyboard on 2.4 GHz and leave its cable detached. From the extracted directory run `Joro.cmd info` in Command Prompt or `.\Joro.cmd info` in PowerShell. This Windows command takes a single snapshot. It sends feature queries through the receiver without changing settings, firmware or pairing. For battery alone use [Joro.cmd battery](BATTERY.md).
 
 ## What we found on one pair

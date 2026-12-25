@@ -2,6 +2,8 @@
 
 [README](README.md) · [All guides](README.md#documentation) · [Open the dashboard](#open-the-dashboard) · [Troubleshooting](#updates-and-troubleshooting) · [Onboard profiles](#onboard-profiles) · [Build and test](#verification-and-single-file-build)
 
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+
 **Joro Monitor is read-only.** It displays information from an already paired Joro over 2.4 GHz. It cannot adjust brightness, apply a profile, change power settings, pair or reset devices, or update firmware. It works independently of Synapse and does not add a Synapse tile.
 
 ## Open the dashboard

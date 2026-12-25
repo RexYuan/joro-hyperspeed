@@ -1,6 +1,8 @@
-# Receiver compatibility and test report
+# Receiver compatibility
 
-[README](README.md) · [All guides](README.md#documentation) · [Test template for forks](#copyable-test-template)
+[README](README.md) · [All guides](README.md#documentation) · [Independent testing](#independent-testing)
+
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
 
 | USB receiver | Starting state | Verified outcome |
 |---|---|---|
@@ -9,33 +11,12 @@
 
 **Synapse 4 on the tested 00FD:** The owner saw the Joro disappear on 2.4 GHz, appear on Bluetooth and disappear again on 2.4 GHz. Record input and app visibility separately.
 
-If you investigate another receiver in your own fork, see the [research guide](AGENTS.md). The template below is for your own records. Mark anything you could not verify as `unknown`.
+## Independent testing
 
-## Copyable test template
+If you want to build on these findings, use the [research guide](AGENTS.md) in your own fork. Keep your results there. The original repository does not collect test reports.
 
-```text
-Title: [VID:PID] product name — observed result
-Evidence level: inventory / observed official workflow / discovery / enrollment / persistence
-Receiver origin and printed markings:
-USB bus description, VID:PID and REV:
-Known model provisioning and pairing history:
-Receiver firmware version and source, if known:
-Joro model and firmware version, if known:
-Host OS, tool version or commit:
-Interface, usage page, usage and report lengths:
-Existing primary device and whether present, paired, awake or absent:
-Initial slot state and evidence:
-Actions in order, including timing of F1 + F3:
-Expected result and actual result:
-Sanitized response prefixes and direction, if available:
-Was a mouse required at any point, including initial setup?
-Input with keyboard cable detached and host Bluetooth off:
-Did removing the receiver stop input?
-Automatic recovery after reconnect and keyboard power cycle:
-Wired, Bluetooth and existing primary rechecked:
-Synapse version and visibility on 2.4 GHz / Bluetooth / 2.4 GHz again:
-Other host tested after pairing:
-What remains uncertain:
-```
+- **Before testing**, note the receiver ID, firmware, pairing history, existing devices and host OS. Preserve any working pairings.
+- **During testing**, distinguish discovery, enrollment and actual typing. Record failures and uncertainties alongside successful results.
+- **After pairing**, check reconnection, keyboard power cycling, wired and Bluetooth operation, and any previously paired device. Check Synapse visibility separately.
 
-Include only observations you are comfortable making public. Omit serial numbers, device instance paths, personal information, typed content, raw captures and proprietary binaries.
+If you publish your own findings, omit serial numbers, device instance paths, personal information, typed content, raw captures and proprietary binaries.

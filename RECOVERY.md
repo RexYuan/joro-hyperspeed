@@ -2,6 +2,8 @@
 
 [README](README.md) · [All guides](README.md#documentation) · [Typing stopped](#typing-stopped) · [Recovery limits](#recovery-limits)
 
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+
 These steps apply to the tested generic receiver `1532:00FD`. If a firmware update or profile transfer is underway, let it finish before changing the connection. No firmware update is part of this project.
 
 ## Typing stopped

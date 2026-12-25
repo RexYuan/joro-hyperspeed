@@ -2,6 +2,8 @@
 
 [README](README.md) · [All guides](README.md#documentation) · [Identities and evidence](#identities-and-evidence) · [Observed workflow](#observed-workflow) · [Reproduce the evidence](#reproduce-the-evidence)
 
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+
 This document describes the tested generic HyperSpeed receiver. It is an interoperability record, not an official specification. For regular use follow the [quick start](README.md#quick-start). For other PIDs start with [AGENTS.md](AGENTS.md).
 
 ## Identities and evidence

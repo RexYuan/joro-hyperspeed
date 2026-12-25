@@ -2,6 +2,8 @@
 
 [README](README.md) · [All guides](README.md#documentation) · [First pairing](#8-the-minute-that-settled-the-question) · [Validation](#9-proving-the-keyboard-was-actually-working) · [Time and cost](#11-time-and-cost-ledger) · [Monitor](#18-building-a-standalone-dashboard) · [Profiles](#profile-cycling-on-hyperspeed)
 
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+
 **Estimated effective AI time through hardware validation: 14 min 20 s.** The investigation ran for 1 h 06 min 37 s from the first hardware question to the owner's last confirmation. Eight manual-test windows accounted for 52 min 17 s of that span. The subtraction is a project timing estimate, not a measure of inference time.
 
 **25 December 2026 · Codex with GPT-6.3 Astra, medium reasoning effort · US$6.91 estimated through the 09:20 hardware completion message.** This is a standard API equivalent calculated from recorded token counts. Running the utility requires no AI service.

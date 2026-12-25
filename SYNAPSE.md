@@ -2,6 +2,8 @@
 
 [README](README.md) · [All guides](README.md#documentation) · [Controlled comparison](#controlled-comparison) · [Where discovery fails](#where-discovery-fails) · [Software-only options](#software-only-options)
 
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+
 **The wired Joro entered driver mode after Synapse launched. The generic HyperSpeed connection stayed in normal mode.** The wired keyboard started at `00` and still appeared when Synapse opened. This makes `03` a useful sign of software management on this setup. We have no evidence that forcing it would make the receiver appear.
 
 ## Controlled comparison

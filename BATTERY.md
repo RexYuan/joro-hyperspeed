@@ -2,6 +2,8 @@
 
 [README](README.md) · [All guides](README.md#documentation) · [Read the battery once](#read-the-battery-once) · [Discharge test](#how-to-validate-a-changing-level) · [Building a tray indicator](#building-a-tray-indicator)
 
+> **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](LICENSE).
+
 **Tested on Windows with one Joro (RZ03-0236) paired directly to an unprovisioned generic Razer replacement receiver (`1532:00FD`).** No mouse was paired. The Joro was missing from Synapse 4 over HyperSpeed, but the receiver answered battery queries.
 
 ## Read the battery once
@@ -52,6 +54,8 @@ The investigation ended with a single observed level of 255/255 and charging off
 2. Around 90% or lower, record the time, displayed percentage and source (Windows or Synapse) while typing works on Bluetooth. This target gives some separation from full charge. Any confirmed lower reading is useful. Mark uncertain freshness instead of assuming a cached value is current.
 3. Leave the cable out. Briefly tap F1 + F3 together, verify HyperSpeed typing and run `Joro.cmd battery` from Command Prompt. Record the time, raw level, percentage and charging flag. Open Monitor, click Refresh and record the displayed estimate. Avoid running two queries simultaneously.
 4. Repeat at a second lower level. If the receiver stays at 255, recheck after a short delay and confirm Bluetooth has updated. After the comparison, restore the lighting and power preferences you normally use.
+
+Use this table for your own notes if you run the comparison in a fork.
 
 | Time with zone | Connection and source | Raw /255 | Percent | Charging flag | Notes |
 |---|---|---|---|---|---|
