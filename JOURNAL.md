@@ -278,3 +278,23 @@ The first concurrent CLI check encountered the shared lock. After closing Monito
 ## Automatic power-saving indication
 
 The owner found that Fn + Esc required a manual refresh for immediate feedback. Only brightness had been sampled every second. We added both polling queries to that loop and a badge beside Refresh. The owner confirmed OFF → ON → OFF and 1,000 Hz → Reduced → 1,000 Hz on the paired keyboard without clicking Refresh. Offline checks also covered invalid replies and operation with the brightness field hidden. Battery impact remains unmeasured.
+
+## Receiver removal and recovery with Monitor running
+
+The initial snapshot on 25 December 2026 at 20:29 Taipei time showed an active Joro, 255/255 with charging off, 900 seconds, profile response 01, brightness zero and normal polling. Windows found zero matching receivers at 20:30:16 and 20:30:23 while the owner tested removal. After a session interruption the same Monitor process was running and the receiver reported active slot two at 20:39:46. The owner confirmed the display cleared and returned automatically and typing resumed. These timestamps bracket an interruption and do not measure reconnect latency. No pairing command was used.
+
+## Profile shortcut and idle trial
+
+The owner tried Fn + right Alt. The key appeared white when backlit and dark without lighting. The profile query (05/84) returned 01 before and twice after. No second profile was demonstrated. No onboard profile was created or edited. Profile 1 brightness was A6 during the lighting check and 00 again before the idle trial.
+
+At 20:43:09 Taipei time the owner left the PC and Joro idle with the dashboard visible. The receiver reported active slot two, normal polling, 0/255 brightness, battery FF and a 900-second idle timer. The experiment made no additional diagnostic reads over the next 16 minutes. The app normally pauses after one minute of PC inactivity. Receiver-only slot checks at 20:59:16 and 20:59:25 returned 02 00 00 FD 00 02 DA 00. The active byte dropped to zero and the Joro ID remained stored. The same Monitor process was still running. This is consistent with automatic sleep. It does not measure current draw or the precise transition time.
+
+The slot was still inactive at 21:01:13. The owner woke the keyboard and confirmed typing and live readings returned without Refresh. At 21:01:36 a full snapshot again showed an active Joro, battery FF with charging off, profile 01, brightness zero, a 900-second timer and normal polling. The battery endpoint was sampled after wake, not at the instant of sleep.
+
+### Power-saving comparison
+
+At 21:02:43 the owner started a second idle trial. The same device returned 01 / 00 20, brightness 00, level FF and a 900-second timer. The same Monitor process remained open. No separate diagnostic reads ran until the receiver slot checks at 21:18:51, 21:18:55 and 21:20:04. All three returned 02 00 00 FD 01 02 DA 00 (active). At 21:20:08 the keyboard route answered the same polling, brightness, level and timer queries with unchanged values. That last query could itself affect an idle device. The first slot check is the comparable endpoint.
+
+A stored active flag cannot establish whether the keyboard entered a lower-power radio state, slept earlier and reconnected, or stayed awake. The trial did not log key activity or the dashboard's actual polling history. No conclusion about the cost of monitoring or the relative runtime of the two modes follows from the flag.
+
+The owner confirmed both devices were untouched during the wait, typing worked and power saving was restored to OFF. The slot also read active at 21:33:01, but intervening queries (including the full snapshot at 21:22:16) preclude calling this an uninterrupted 30-minute test. At 21:37:14 a final snapshot showed 01 / 00 08, profile 01, brightness 00, battery FF with charging off and a 900-second timer. All 55 offline protocol checks and the offline dashboard suite passed.

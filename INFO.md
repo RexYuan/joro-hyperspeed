@@ -12,7 +12,7 @@ With one generic `1532:00FD` connected, wake the paired keyboard on 2.4 GHz and 
 | Firmware | 1.03 | The two bytes agree with the major and minor version of [Razer's Joro 1.03.00_r1 updater](https://mysupport.razer.com/app/answers/detail/a_id/19909/). They do not identify the full build or receiver firmware. |
 | Low battery threshold | 22/255 | Approximately 8.6% on a linear scale. The actual warning point and rounding are unverified. |
 | Battery | 255/255, charging flag 0 | Only this level has been verified on hardware. |
-| Profile query | 01 | Consistent with profile 1. The reference implementation uses this command on other models. |
+| Profile query | 01 | Consistent with profile 1. [Fn + right Alt](MONITOR.md#recovery-and-idle-behavior) produced no observed code change. The reference implementation uses this command on other models. |
 | Game LED flag | 0 | Indicator query only. No conclusion about Snap Tap, key filtering or remaps. |
 | Device mode | 00 | Likely normal operation. This field does not identify the wireless transport or Gaming Mode. |
 | Physical keyboard layout | 01 | US English (en_US), confirmed against the owner's key legends and Enter key. |

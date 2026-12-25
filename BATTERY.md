@@ -27,6 +27,19 @@ Both battery commands returned status `04` on transaction `1F`. On `9F`, both re
 
 **Still unverified** are readings below full, the charging flag changing to 1, response freshness, behavior during sleep and the effect of periodic queries on battery life. The utility's offline tests include simulated values. Those tests establish parser behavior only.
 
+## Two short idle trials
+
+The owner left Joro Monitor open on the same PC with the keyboard cable detached, profile 1 lighting at zero and a 900-second timer. Each trial started at raw 255. The first diagnostic after each wait queried the receiver slot only.
+
+| Power saving | First slot check | Slot state | Next valid battery sample |
+| --- | --- | --- | --- |
+| Off | 16 min 7 s | Inactive, Joro remembered | 255 after waking |
+| On | 16 min 8 s | Active, still active at 17 min | 255 at 17 min 25 s |
+
+These samples show no detectable change. The battery was at the top of its reported range. The samples were taken at different times relative to wake. Neither a flat reading nor the active flag establishes energy use. See the [trial log](JOURNAL.md#profile-shortcut-and-idle-trial).
+
+For a runtime comparison, first establish that the raw level changes below full. Compare equal periods of similar typing with the same lighting, host, monitoring schedule and starting charge. Repeat in reverse order and record charging, idle periods and interruptions. Require a drop of several raw units before comparing rates. If the receiver stays at 255 as a fresh Bluetooth reading falls, investigate the telemetry before estimating runtime.
+
 ## How to validate a changing level
 
 1. Run the command while typing works over HyperSpeed. Record time, raw level, percentage and flag.

@@ -39,6 +39,16 @@ The power-saving badge, polling setting and brightness update about once per sec
 
 Read-only monitoring uses active USB feature queries. It checks Windows idle time without recording keys, saves no brightness preferences and runs no tray process. The effect of regular reads on battery life is unmeasured. See [agent and developer notes](AGENTS.md#joro-monitor) for query validation and fallback behavior.
 
+## Recovery and idle behavior
+
+On the tested Windows PC, unplugging the receiver cleared the dashboard. Plugging it back in restored both typing and readings without Refresh or re-pairing.
+
+With power saving off, Monitor visible and the PC untouched, the 15-minute timer was followed by an inactive receiver slot at the 16-minute check. The Joro ID was still present. Waking the keyboard restored typing and readings automatically. Monitor pauses after one minute without PC input, so this test leaves open what happens if the mouse keeps Monitor active. See the [test log](JOURNAL.md#profile-shortcut-and-idle-trial).
+
+With power saving on, the receiver still reported the slot active at 16 and 17 minutes. This single difference does not establish whether the keyboard slept or how much power it used. [Battery observations](BATTERY.md#two-short-idle-trials).
+
+The owner also tried Fn + right Alt. The key looked white with lighting and dark without it. The profile response stayed at 01. The test did not establish a second profile or validate switching. No profiles were overwritten.
+
 ## Power saving test
 
 On one Joro reporting firmware 1.03 over HyperSpeed, the owner pressed F11 once from zero, then Fn + Esc. Typing continued. The keys went dark while the profile 1 setting still read 12/255 (5%). Fn + Esc brought the light back. F10 restored zero. The timer stayed at 15 minutes and the battery estimate at 100%. This short test cannot establish battery life.

@@ -30,7 +30,7 @@ The [controlled comparison](SYNAPSE.md) found wired mode `03 → 00 → 03` acro
 
 ## Battery readout
 
-With the Joro active in slot two and the first slot inactive, repeated HyperSpeed queries returned level `FF` and charging flag `00`. The utility displays this as **100%, not charging**. Windows also had a stored 100% value for the Joro. Its freshness was unknown. These observations verify a response at one level. Discharge tracking, charging transitions and idle power consumption remain untested. See the [battery investigation and validation plan](BATTERY.md).
+With the Joro active in slot two and the first slot inactive, repeated HyperSpeed queries returned level `FF` and charging flag `00`. The utility displays this as **100%, not charging**. Windows also had a stored 100% value for the Joro. Its freshness was unknown. These observations verify a response at one level. In [two short idle trials](BATTERY.md#two-short-idle-trials), battery readings stayed at 255. The slot was inactive at the first 16-minute check with power saving off and active with it on. Discharge tracking, charging transitions and idle power consumption remain unverified. See the [battery investigation and validation plan](BATTERY.md).
 
 ## Input timing
 

@@ -61,7 +61,7 @@ With one paired `1532:00FD` receiver connected, unplug the keyboard cable and wa
 
 *Screenshot from the tested Joro. The backlight reading of 76/255 rounds to 30%. The values shown belong to this keyboard.*
 
-The power-saving badge, polling setting and brightness update automatically about once a second while monitoring is active. The other readings refresh every minute. **Refresh** requests a new snapshot. Minimize the app to pause automatic reads. [How to interpret the readings and troubleshoot](MONITOR.md)
+The power-saving badge, polling setting and brightness update automatically about once a second while monitoring is active. The other readings refresh every minute. **Refresh** requests a new snapshot. Minimize the app to pause automatic reads. On the tested PC, readings recovered automatically after receiver reconnection and keyboard wake. [Idle trials and limits](MONITOR.md#recovery-and-idle-behavior). [How to interpret the readings and troubleshoot](MONITOR.md)
 
 ## Check the Joro battery over HyperSpeed
 
