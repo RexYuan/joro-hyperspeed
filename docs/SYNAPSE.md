@@ -47,7 +47,7 @@ Use a fallback input device. Skip this test if an update or pairing is underway 
 
 1. With the receiver unplugged, connect the Joro by USB in wired mode. Run `tools\WiredMode.cmd test` for the offline checks. Then run `tools\WiredMode.cmd read` in Command Prompt. Record the result and dashboard visibility.
 2. Exit Synapse normally through its tray menu. Repeat the read. Reopen Synapse with the same cable attached and repeat after startup.
-3. Exit Synapse again. Detach the cable, reconnect the paired receiver and wake the Joro on HyperSpeed. Run `Joro.cmd info` before and after reopening Synapse. Verify typing separately.
+3. Exit Synapse again. Detach the cable, reconnect the paired receiver and wake the Joro on HyperSpeed. Run `JoroPair.exe info` before and after reopening Synapse. Verify typing separately.
 4. If a reply fails validation, let the app settle and retry manually. An error is never a mode value. Leave the keyboard on the desired transport.
 
 ### Diagnostic details

@@ -11,7 +11,7 @@ These steps apply to the tested generic receiver `1532:00FD`. If a firmware upda
 1. Keep a laptop keyboard or another input method available. Confirm that only the intended generic receiver is attached. Disconnect the Joro data cable and put the keyboard in wireless mode.
 2. Tap Shift to wake it. If it is on Bluetooth, **briefly press F1 + F3 together** to return to HyperSpeed. A three-second hold starts pairing mode. Save that for the [initial pairing procedure](../README.md#quick-start).
 3. If necessary, reconnect the idle receiver to the same port. Wait for Windows to recognize it. We verified reconnection and keyboard power cycling on one pair.
-4. Close Monitor and run `Joro.cmd status` from Command Prompt in the extracted folder. This sends a receiver query without starting pairing. In PowerShell use `.\Joro.cmd status`.
+4. Close Monitor and run `JoroPair.exe status` from Command Prompt in the folder containing JoroPair.exe. This sends a receiver query without starting pairing. In PowerShell use `.\JoroPair.exe status`.
 
 | Result | What to do |
 |---|---|

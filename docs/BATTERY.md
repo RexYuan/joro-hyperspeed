@@ -8,7 +8,7 @@
 
 ## Read the battery once
 
-Keep the Joro awake on HyperSpeed with its cable detached. Double-click [Battery.cmd](../Battery.cmd) or run `Joro.cmd battery` from Command Prompt in the extracted folder. In PowerShell use `.\Joro.cmd battery`. Keep the files together. The launcher compiles [Receiver.cs](../src/Receiver.cs) locally.
+Keep the Joro awake on HyperSpeed with its cable detached. Use [Joro Monitor](MONITOR.md) or run `JoroPair.exe battery` in Command Prompt from the folder containing the [standalone app](../README.md#command-line-checks). In PowerShell use `.\JoroPair.exe battery`.
 
 ```text
 Joro battery estimate: 100% (raw 255/255), not charging.
@@ -52,7 +52,7 @@ The investigation ended with a single observed level of 255/255 and charging off
 
 1. Use the keyboard on battery. For this trial the suggested settings are static lighting at 100%, dimming off, automatic sleep off and Fn + Esc power saving off. Record the actual settings and any idle periods. The [sleep interval](MONITOR.md#automatic-sleep-switch) alone cannot tell you whether the switch is enabled.
 2. Around 90% or lower, record the time, displayed percentage and source (Windows or Synapse) while typing works on Bluetooth. This target gives some separation from full charge. Any confirmed lower reading is useful. Mark uncertain freshness instead of assuming a cached value is current.
-3. Leave the cable out. Briefly tap F1 + F3 together, verify HyperSpeed typing and run `Joro.cmd battery` from Command Prompt. Record the time, raw level, percentage and charging flag. Open Monitor, click Refresh and record the displayed estimate. Avoid running two queries simultaneously.
+3. Leave the cable out. Briefly tap F1 + F3 together, verify HyperSpeed typing and run `JoroPair.exe battery` from Command Prompt. Record the time, raw level, percentage and charging flag. Open Monitor, click Refresh and record the displayed estimate. Avoid running two queries simultaneously.
 4. Repeat at a second lower level. If the receiver stays at 255, recheck after a short delay and confirm Bluetooth has updated. After the comparison, restore the lighting and power preferences you normally use.
 
 Use this table for your own notes if you run the comparison in a fork.
@@ -80,8 +80,8 @@ This section describes a possible integration. The repository ships a one-shot r
 
 ### Choose an integration
 
-- **Manual check** — use `Joro.cmd battery`. The launcher prints a banner and recompiles on each call. [Battery.cmd](../Battery.cmd) pauses for a keypress. Bare `Joro.cmd` starts the pairing workflow. Neither launcher is designed for unattended polling.
-- **Prototype** — build [Receiver.cs](../src/Receiver.cs) once and invoke the compiled executable with the explicit argument `battery`. Exit code 0 indicates a validated sample. Treat any other exit code, timeout or unexpected output as unavailable. Console text is human-readable and may change.
+- **Manual check** — use `JoroPair.exe battery`. Bare `JoroPair.exe` opens the pairing workflow.
+- **Prototype** — invoke `JoroPair.exe` with the explicit argument `battery`. Exit code 0 indicates a validated sample. Treat any other exit code, timeout or unexpected output as unavailable. Console text is human-readable and may change.
 - **Maintainable integration** — extract the checked reads from `Protocol.Battery` into a typed result shared with the CLI. Keep raw level, charging flag and sample time separate from display formatting. Preserve the current CLI output and tests. Never call the pairing path as a fallback.
 
 ### Preserve the receiver checks
@@ -99,4 +99,4 @@ Start with manual refresh. If adding automatic refresh, make it optional and tes
 
 Pause when the receiver disappears or the host suspends. Revalidate on resume or reconnection. Back off after errors. Display **Unavailable** or a clearly dated last reading instead of treating an error as 0% or continuing to show stale data as live. Before enabling low-battery alerts, verify changing values and compare sleep behavior with monitoring on and off.
 
-Run `Joro.cmd test` for the offline suite. [Tests.cs](../src/Tests.cs) covers full and simulated half charge, an empty slot, loss of connection during a sample, an invalid flag and a device error. For a tray app, add tests for stale data, suspension, busy mutex, unplug and reconnect, and duplicate notifications.
+Run `JoroPair.exe test` for the offline suite. [Tests.cs](../src/Tests.cs) covers full and simulated half charge, an empty slot, loss of connection during a sample, an invalid flag and a device error. For a tray app, add tests for stale data, suspension, busy mutex, unplug and reconnect, and duplicate notifications.

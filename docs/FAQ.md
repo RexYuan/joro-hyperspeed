@@ -39,7 +39,7 @@ Some settings carried over on the tested Joro and generic receiver.
 
 ## Can I see the Joro battery without Synapse on 2.4 GHz?
 
-Yes, on the tested generic `1532:00FD`. Run `Joro.cmd battery` for a single estimate or double-click [Battery.cmd](../Battery.cmd). The receiver returned 255/255 and a zero charging flag. We still need a lower reading to verify that the level updates. [Battery guide](BATTERY.md)
+Yes, on the tested generic `1532:00FD`. Run `JoroPair.exe battery` for a single estimate or open [Joro Monitor](MONITOR.md). The receiver returned 255/255 and a zero charging flag. Lower readings were not verified. [Battery guide](BATTERY.md)
 
 ## Why is Joro missing from the USB HyperSpeed Dongle Utility? Why is Synapse pairing greyed out?
 
@@ -55,11 +55,11 @@ The utility runs locally without Synapse or AI. The tested Joro already supporte
 
 ## Will the Joro work on macOS or Linux?
 
-The owner confirmed typing on a Mac using the receiver paired on Windows. The launcher is Windows-only. Mac-side pairing and Linux operation have not been validated here.
+The owner confirmed typing on a Mac using the receiver paired on Windows. Both tools run on Windows. Mac-side pairing and Linux operation have not been validated here.
 
 ## Why does the tool say “slot occupied” or “no live Joro”?
 
-An inactive keyboard can still have a stored pairing. Wake the keyboard, tap F1 + F3 and run `Joro.cmd status` before retrying. The tool has no unpair or reset function. If the slot is empty, keep the Joro close and hold the shortcut during a fresh scan. The receiver can retain the keyboard ID after discovery expires. A cached result is insufficient evidence of live discovery.
+An inactive keyboard can still have a stored pairing. Wake the keyboard, tap F1 + F3 and run `JoroPair.exe status` before retrying. The tool has no unpair or reset function. If the slot is empty, keep the Joro close and hold the shortcut during a fresh scan. The receiver can retain the keyboard ID after discovery expires. A cached result is insufficient evidence of live discovery.
 
 ## How do I prove I'm typing over 2.4 GHz?
 
@@ -71,4 +71,4 @@ No. This is a one-time publication of the investigation and tools. The author do
 
 ## Is this production-ready?
 
-The tools are experimental and provided as-is. An earlier tool completed the one verified pairing. The published build passed offline checks and read the paired receiver’s status. A fresh pairing with the published build remains unverified. [What was tested](REPORT.md#validation-limits).
+The tools are experimental and provided as-is. An earlier tool completed the one verified pairing. The standalone build passed offline checks. A fresh pairing with the published build remains unverified. [What was tested](REPORT.md#validation-limits).

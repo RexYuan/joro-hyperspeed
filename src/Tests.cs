@@ -124,18 +124,21 @@ static class Tests
         int index=0;
         string result;
         try {
-            result=Protocol.TrackLight(q=>{
+            result=Protocol.TrackLive(q=>{
+                if(q[7]==0 && q[8]==0x85)return Reply("00 02 9F 00 00 00 01 00 85 01");
+                if(q[7]==0 && q[8]==0xc0)return Reply("00 02 9F 00 00 00 02 00 C0 00 08");
+                if(q[7]==15 && q[8]==0x82)return Reply("00 02 9F 00 00 00 09 0F 82 01 05 00");
                 var reply=frames[index++];
                 if(q[89]!=Protocol.Checksum(q) || !q.Skip(2).Take(7).SequenceEqual(reply.Skip(2).Take(7)) ||
                    q[8]<0x80 || (q[7]==15 && (q[9]!=1 || q[10]!=5)) || q[11]!=0)
                     throw new Exception("Unexpected light request");
                 return reply;
-            }).ToString();
+            },1,false).Light.ToString();
         } catch(InvalidDataException e) { result=e.Message; }
         catch(InactiveJoroException e) { result=e.Message; }
         Check(index==frames.Length && result.StartsWith(expected),name);
     }
-    static int Main()
+    internal static int RunOffline()
     {
         try { RunTests(); return 0; }
         catch(Exception e) {
@@ -261,7 +264,7 @@ static class Tests
         DashboardFailureTest();
         LightTest("light interrupted","Wake",active,lit,empty);
         var wrong=Reply("00 02 9F 00 00 00 03 0F 84 01 08 0C");
-        LightTest("light wrong selector","Invalid info",active,wrong,wrong,wrong);
+        LightTest("light wrong selector","-1",active,wrong,wrong,wrong,active);
         LightTest("light retry","12",active,wrong,lit,active);
         Console.WriteLine(count+" checks passed. No USB access.");
     }

@@ -13,7 +13,7 @@ This is a results index for one Joro and one generic replacement receiver on Win
 | Was model-specific provisioning required? | The generic receiver accepted a secondary keyboard with the primary inactive. No mouse, firmware change or extra driver was needed. | [Hardware and compatibility](COMPATIBILITY.md) |
 | Was an acknowledgment enough? | No. Early attempts left the second slot empty. The successful run detected a live wireless ID 02DA and then verified the active slot. | [Discovery and enrollment](PROTOCOL.md) |
 | Could it type independently? | The owner confirmed typing with PC Bluetooth off and the cable detached, automatic recovery after reconnecting the receiver and cycling keyboard power, and working wired and Bluetooth input afterward. | [Results](REPORT.md) |
-| Was pairing reproduced on a second unit? | No. The initial enrollment used the predecessor tool. The public tool has offline tests and live read checks. Mac typing was reported with the already paired receiver. | [Independent testing](COMPATIBILITY.md#independent-testing) |
+| Was pairing reproduced on a second unit? | No. The initial enrollment used the predecessor tool. The standalone pairing app was tested offline. Mac typing was reported with the already paired receiver. | [Independent testing](COMPATIBILITY.md#independent-testing) |
 
 ## Follow-up checks
 
@@ -30,13 +30,14 @@ This is a results index for one Joro and one generic replacement receiver on Win
 
 ## Offline checks
 
-From the extracted folder in Windows Command Prompt, run each command separately.
+For the full suite, open Command Prompt at the root of the source archive. Run each command separately. The two standalone EXE tests also work without the archive.
 
 ```cmd
-Joro.cmd test
-tools\Monitor.cmd test
+JoroPair.exe test
+tools\Build.cmd
 start "" /wait JoroMonitor.exe test
 tools\WiredMode.cmd test
+tools\Timing.cmd test
 ```
 
-The standalone start "" /wait JoroMonitor.exe test exits silently. Run `echo %ERRORLEVEL%` immediately afterward in Command Prompt. A result of 0 means it passed. These tests use fixtures and do not establish a new physical pairing. For a live check, follow [Monitor verification](MONITOR.md#verification-and-single-file-build). If a connection fails, start with [recovery](RECOVERY.md). For implementation work, consult [AGENTS.md](AGENTS.md), the [query table](INFO.md#query-reference) and [machine-readable examples](protocol.json).
+The standalone Monitor test exits silently. Run `echo %ERRORLEVEL%` immediately afterward in Command Prompt. A result of 0 means it passed. These tests use fixtures and do not establish a new physical pairing. For a live check, follow [Monitor verification](MONITOR.md#verification-and-single-file-build). If a connection fails, start with [recovery](RECOVERY.md). For implementation work, consult [AGENTS.md](AGENTS.md), the [query table](INFO.md#query-reference) and [machine-readable examples](protocol.json).

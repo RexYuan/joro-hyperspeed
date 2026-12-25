@@ -267,16 +267,6 @@ static class Protocol
         s.Effect=ReadEffect(exchange,selector);
     }
 
-    internal static int TrackLight(Func<byte[],byte[]> exchange)
-    {
-        RequireActive(exchange);
-        // This standalone check uses profile 1. Keep the optional
-        // profile-detection request out of the tracking loop.
-        var light=RetryRead(()=>ReadInfo(exchange,0x0f,0x84,3,3,1,5));
-        RequireActive(exchange);
-        return light[2];
-    }
-
     internal static Snapshot Dashboard(Func<byte[],byte[]> exchange)
     {
         RequireActive(exchange);
@@ -384,35 +374,5 @@ static class Protocol
             }
         }
         throw new IOException("No live Joro found. Move it closer and retry.");
-    }
-}
-
-static class Program
-{
-    static bool Confirm()
-    {
-        Console.WriteLine("Empty slot on 1532:00FD. Pairing stores a wireless connection.");
-        Console.WriteLine("Keep only your Joro nearby in wireless mode. Leave its cable out.");
-        Console.Write("Type PAIR and press Enter to begin, or press Enter to cancel: ");
-        return Console.ReadLine()=="PAIR";
-    }
-
-    static int Main(string[] args)
-    {
-        try {
-            if (args.Length>1 || (args.Length==1 && args[0]!="status" && args[0]!="pair" && args[0]!="battery" && args[0]!="info"))
-                throw new ArgumentException("Use status, battery, info or pair.");
-            using (var gate=new Mutex(false, @"Local\JoroHyperSpeed00FD")) {
-                if (!gate.WaitOne(0)) throw new IOException("Another copy is running.");
-                try {
-                    using (var r=new Receiver())
-                        Console.WriteLine(args.Length==1 && args[0]=="info" ? Protocol.Info(r.Exchange) :
-                                          args.Length==1 && args[0]=="battery" ? Protocol.Battery(r.Exchange) :
-                                          Protocol.Run(r.Exchange,args.Length==1 && args[0]=="pair",
-                                                      Confirm,Thread.Sleep,Console.WriteLine));
-                } finally { gate.ReleaseMutex(); }
-            }
-            return 0;
-        } catch (Exception e) { Console.Error.WriteLine("Stopped. "+e.Message); return 1; }
     }
 }

@@ -10,7 +10,11 @@ We paired a **Razer Joro (RZ03-0236)** directly with a **generic Razer HyperSpee
 >
 > **Forks are welcome.** Feel free to build on this work and publish your own version under [The Unlicense](LICENSE). [Start here for forks and AI agents](#building-on-this-work).
 
-**What was tested.** An earlier tool paired one Joro with one unprovisioned receiver. The published build (0.1.0) passed offline tests and read the status of the paired receiver. **A fresh pairing with this build remains unverified.** [Test evidence](docs/REPORT.md#validation-limits)
+**What was tested.** An earlier tool paired one Joro with one unprovisioned receiver. The standalone pairing app passed offline tests. **A fresh pairing with this build remains unverified.** [Test evidence](docs/REPORT.md#validation-limits)
+
+**Windows downloads** · [Download JoroPair.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroPair.exe) · [Download JoroMonitor.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroMonitor.exe) (optional)
+
+Each EXE runs on its own. No ZIP, installer or compiler is needed. Both files are unsigned. [Check the file hashes](#verify-the-downloads).
 
 [1. Identify the dongle](#1-identify-the-dongle) · [2. Pair the Joro](#2-pair-the-joro) · [3. Use Joro Monitor](#3-use-joro-monitor) · [Troubleshooting](#troubleshooting) · [Documentation](#documentation)
 
@@ -39,15 +43,15 @@ Windows 11 listed this receiver as **Razer Unify Dongle** under **Settings → B
 
 ## 2. Pair the Joro
 
-You’ll need **64-bit Windows with the .NET Framework 4.8 compiler**, a spare receiver you own and a second input method such as the laptop keyboard or Windows On-Screen Keyboard. If this Joro was paired before and stopped typing, try [connection recovery](docs/RECOVERY.md) first.
+You’ll need **64-bit Windows with .NET Framework 4.8**, a spare receiver you own and a second input method such as the laptop keyboard or Windows On-Screen Keyboard. If this Joro was paired before and stopped typing, try [connection recovery](docs/RECOVERY.md) first.
 
 > **Before pairing**
 >
 > **Pairing is stored on the receiver. There is no tested way to undo it.** The tool uses undocumented commands and refuses to overwrite an occupied or unfamiliar slot. Keep other Joros out of pairing mode. The tool checks the model but cannot distinguish individual keyboards by serial number.
 
-1. **[Download the project ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip)** and choose **Extract All**. Open the extracted folder and keep its files together. Use `Joro.cmd` for pairing and `JoroMonitor.exe` for monitoring.
+1. **[Download JoroPair.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroPair.exe)** and save it to **Downloads**. If GitHub opens a file page, click **Download raw file**.
 2. **Prepare the hardware.** Connect only one generic receiver. Close Monitor and other pairing utilities. Unplug the Joro's USB cable, set the keyboard to wireless and place it close to the receiver.
-3. **Double-click `Joro.cmd`** in the extracted folder. It compiles the [source](src/Receiver.cs) locally and checks the receiver. No administrator rights are required. If it says **Joro active**, skip to step 6. For any error, stop and check [troubleshooting](#troubleshooting).
+3. **Double-click JoroPair.exe** in Downloads. It checks the receiver first. If it says **Joro active**, skip to step 6. For any error, stop and check [troubleshooting](#troubleshooting).
 4. **Confirm the empty slot.** When prompted, type `PAIR` using your other keyboard and press Enter. Press Enter alone to cancel.
 5. **When the scan starts, hold F1 + F3 together on the Joro for three seconds.** Repeat only if another scan prompts you.
 6. **Verify typing.** Once the tool reports **Joro active**, leave the cable detached. If safe, temporarily turn off PC Bluetooth and type in a blank document. Restore Bluetooth afterward. You can close the tool.
@@ -62,10 +66,9 @@ You’ll need **64-bit Windows with the .NET Framework 4.8 compiler**, a spare r
 
 **Joro Monitor is optional and read-only.** It requires 64-bit Windows with .NET Framework 4.8. It shows connection status, battery estimate, polling setting, sleep interval, profile and lighting. The keyboard works with Monitor closed.
 
-1. Find **JoroMonitor.exe** in the extracted folder. If you only need Monitor, [download JoroMonitor.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroMonitor.exe) to **Downloads**. If GitHub opens a file page, click **Download raw file**.
+1. **[Download JoroMonitor.exe](https://github.com/RexYuan/joro-hyperspeed/raw/refs/heads/main/JoroMonitor.exe)** and save it to **Downloads**. You can skip the pairing app if your Joro is already paired.
 2. Connect the paired receiver, detach the keyboard cable and wake the Joro. If it’s on Bluetooth, briefly tap **F1 + F3** together.
-3. The portable app is unsigned. You can [check its SHA-256](docs/MONITOR.md#check-the-file-hash) before opening it.
-4. **Double-click JoroMonitor.exe** and look for **JORO CONNECTED**. To build from source instead, run `tools\Monitor.cmd` in the extracted folder.
+3. **Double-click JoroMonitor.exe** and look for **JORO CONNECTED** at the top.
 
 <img src="assets/monitor-preview.png" width="720" alt="Joro Monitor on Windows 11 showing a connected Joro, Profile 1 White, 100% battery estimate, 1,000 Hz polling, 15-minute sleep interval and spectrum cycling at 90% brightness">
 
@@ -75,11 +78,11 @@ You’ll need **64-bit Windows with the .NET Framework 4.8 compiler**, a spare r
 
 | What you see | What to do |
 |---|---|
-| Could not start or compiler unavailable | Extract the entire ZIP. Check that the `src` folder sits beside `Joro.cmd` and the .NET Framework compiler is available. |
+| Download opens a GitHub file page | Click **Download raw file** for the EXE you want. [Verify the download](#verify-the-downloads) before running it. |
 | No receiver or multiple receivers | Check the [hardware ID](#1-identify-the-dongle) and connect exactly one matching receiver. |
 | Slot occupied or unfamiliar | Wake the Joro, tap **F1 + F3** and follow [connection recovery](docs/RECOVERY.md). An inactive pairing can still be stored. |
 | No live Joro found | Check that the keyboard supports HyperSpeed. Move it closer and hold **F1 + F3** during the scan. |
-| Enrollment unconfirmed or unexpected reply | Close other utilities. Run `Joro.cmd status` in Command Prompt from the extracted folder. [Interpret the result](docs/RECOVERY.md#typing-stopped) before retrying. |
+| Enrollment unconfirmed or unexpected reply | Close other utilities. Run `JoroPair.exe status` in Command Prompt from the folder containing the EXE. [Interpret the result](docs/RECOVERY.md#typing-stopped) before retrying. |
 | Monitor shows JORO DISCONNECTED | Check that the keyboard is awake, the cable is detached and HyperSpeed typing works. [Connection indicators](docs/MONITOR.md#connection-indicator) |
 | Joro absent from Synapse 4 | This happened on our generic receiver even while typing worked. Use Bluetooth or wired USB to access Synapse. [Discovery findings](docs/SYNAPSE.md) |
 
@@ -93,32 +96,34 @@ You’ll need **64-bit Windows with the .NET Framework 4.8 compiler**, a spare r
 
 ## Command-line checks
 
-Open Command Prompt in the extracted folder. In PowerShell, prefix each command with `.\`. These commands do not start pairing.
+Open Command Prompt in the folder containing the EXE. For PowerShell, use `.\JoroPair.exe` followed by the command name. These commands do not start pairing.
 
 | Command | Result |
 |---|---|
-| `Joro.cmd status` | Check whether the Joro is active or the second slot is empty. |
-| `Joro.cmd battery` | Read the battery estimate and charging flag once. You can also double-click [Battery.cmd](Battery.cmd). |
-| `Joro.cmd info` | Read firmware, device mode, physical layout, polling and power settings. |
-| `Joro.cmd test` | Run 74 offline checks without accessing USB devices. |
-| `tools\Monitor.cmd test` | Run the dashboard's offline checks. |
+| `JoroPair.exe status` | Check whether the Joro is active or the second slot is empty. |
+| `JoroPair.exe battery` | Read the battery estimate and charging flag once. |
+| `JoroPair.exe info` | Read firmware, device mode, physical layout, polling and power settings. |
+| `JoroPair.exe test` | Run 74 offline checks without accessing USB devices. |
+| `start "" /wait JoroMonitor.exe test` | Test the dashboard offline in Command Prompt. Run `echo %ERRORLEVEL%` next. Zero means success. |
 
 **Battery readings are experimental.** The tested receiver reported 100% (255/255). The investigation did not establish whether the estimate tracks discharge.
 
-## Building on this work
+## Verify the downloads
 
-Fork the repository on GitHub and clone your fork. Start with [docs/AGENTS.md](docs/AGENTS.md) for agent instructions. The [source and tests](src/) are separate from the [build and diagnostic scripts](tools/) and [images and icons](assets/). On 64-bit Windows, open Command Prompt in the folder containing `Joro.cmd`. Run both offline checks before making changes and again afterward. No dongle is needed.
+In PowerShell, open the download folder and run `Get-FileHash .\JoroPair.exe` or `Get-FileHash .\JoroMonitor.exe`. Compare the SHA-256 value with the matching file below.
 
-```cmd
-Joro.cmd test
-tools\Monitor.cmd test
+```text
+JoroPair.exe     E1551B444E37A2ACE1245B3F9542AEF66904809DBF465D1B94791F61CD594B41
+JoroMonitor.exe  998600EB25B1EAEBC8766CE39AB53FCA8DCDE8E2195FFB140143954FECCF6AAF
 ```
 
-Keep the `test` argument. Running `Joro.cmd` alone starts the pairing workflow.
+## Building on this work
+
+Clone your fork or extract the [source ZIP](https://github.com/RexYuan/joro-hyperspeed/archive/refs/heads/main.zip). From the repository root on 64-bit Windows, run [`tools\Build.cmd`](tools/Build.cmd) in Command Prompt. It uses the .NET Framework compiler, builds both apps in `build\` and runs their offline tests. No dongle is needed. Rerun after changes and test the rebuilt files, since the EXEs in the root stay unchanged.
 
 | Your goal | Where to start |
 |---|---|
-| Understand or change pairing | Follow [the observed sequence](docs/PROTOCOL.md#observed-workflow) through `Protocol.Run` in [Receiver.cs](src/Receiver.cs). Add a simulated reply sequence in [Tests.cs](src/Tests.cs) first. |
+| Understand or change pairing | Start at [Pair.cs](src/Pair.cs) and follow [the observed sequence](docs/PROTOCOL.md#observed-workflow) through `Protocol.Run` in [Receiver.cs](src/Receiver.cs). Add a simulated reply sequence in [Tests.cs](src/Tests.cs) first. |
 | Investigate another receiver | Start with [receiver identification](docs/AGENTS.md#2-identify-the-target-without-sending-device-specific-commands). Compare the device with the [tested receiver](docs/COMPATIBILITY.md). A PID change alone cannot establish compatible slot layouts or commands. |
 | Customize Joro Monitor | Edit [Monitor.xaml](src/Monitor.xaml) for layout and [Monitor.cs](src/Monitor.cs) for refresh behavior. Use the [build instructions](docs/MONITOR.md#verification-and-single-file-build) to produce your own EXE. |
 | Build a battery or tray app | Read [the tray guide](docs/BATTERY.md#building-a-tray-indicator) and follow `Protocol.Battery` in [Receiver.cs](src/Receiver.cs). Only the full-charge reading was verified. |
@@ -138,7 +143,7 @@ Keep the `test` argument. Running `Joro.cmd` alone starts the pairing workflow.
 | [Recovery](docs/RECOVERY.md) | Restore typing while preserving an existing pairing. |
 | [Monitor](docs/MONITOR.md) | Dashboard fields, shortcuts, troubleshooting, file verification and build instructions. |
 | [Battery](docs/BATTERY.md) | Battery readings, discharge tests and notes for tray app developers. |
-| [Device information](docs/INFO.md) | How to interpret `Joro.cmd info`, including firmware, layout and mode codes. |
+| [Device information](docs/INFO.md) | How to interpret `JoroPair.exe info`, including firmware, layout and mode codes. |
 
 ### Research and development
 

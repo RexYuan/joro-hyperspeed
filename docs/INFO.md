@@ -4,7 +4,7 @@
 
 > **One-time release.** The author does not maintain this repository, provide support or accept contributions. **Forks are welcome.** You can build on this work under [The Unlicense](../LICENSE).
 
-With one generic `1532:00FD` connected, wake the paired keyboard on 2.4 GHz and leave its cable detached. From the extracted directory run `Joro.cmd info` in Command Prompt or `.\Joro.cmd info` in PowerShell. This Windows command takes a single snapshot. It sends feature queries through the receiver without changing settings, firmware or pairing. For battery alone use [Joro.cmd battery](BATTERY.md).
+With one generic `1532:00FD` connected, wake the paired keyboard on 2.4 GHz and leave its cable detached. From the folder containing JoroPair.exe run `JoroPair.exe info` in Command Prompt or `.\JoroPair.exe info` in PowerShell. This Windows command takes a single snapshot. It sends feature queries through the receiver without changing settings, firmware or pairing. For battery alone use [JoroPair.exe battery](BATTERY.md).
 
 ## What we found on one pair
 
@@ -60,7 +60,7 @@ The command first requires [a successful battery read](PROTOCOL.md#battery-queri
 
 - OpenRazer documents the [firmware getter](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L60-L63), [polling encodings](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L998-L1053) and [idle and threshold fields](https://github.com/openrazer/openrazer/blob/master/driver/razerchromacommon.c#L1227-L1273).
 - Its keyboard driver provides context for [layout](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L485-L503), [profile](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L665-L695), [game LED](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L1000-L1095) and [brightness](https://github.com/openrazer/openrazer/blob/master/driver/razerkbd_driver.c#L4166-L4186). The generic receiver route and payloads above come from our hardware tests.
-- Run `Joro.cmd test` for synthetic checks including command order, mismatched rate codes, response lengths, selectors, checksums and disconnects. No other receiver PID is verified.
+- Run `JoroPair.exe test` for synthetic checks including command order, mismatched rate codes, response lengths, selectors, checksums and disconnects. No other receiver PID is verified.
 
 ## Lighting effect readout
 
