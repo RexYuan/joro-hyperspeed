@@ -7,8 +7,8 @@ With one generic `1532:00FD` connected, wake the paired keyboard on 2.4 GHz and 
 | Field | Reading | Interpretation |
 |---|---|---|
 | Polling setting | 1,000 Hz | Two distinct getters agree in normal mode. See the [power-saving exception](MONITOR.md#power-saving-test). The [USB interval](REPORT.md#input-timing) is also 1 ms. Neither measures RF traffic or end-to-end latency. |
-| Idle timer | 900 seconds | Changing the Bluetooth Synapse timer from 15 minutes to 1 changed the HyperSpeed reply from 03 84 to 00 3C. [Timed slot checks](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling) were consistent with one minute in normal mode. |
-| Profile 1 brightness | 0 → 12 → 0 | Initially matched the owner's Bluetooth setting. The [dashboard test](MONITOR.md) confirmed a change and return using physical backlight keys. |
+| Idle timer | 60, 300 and 900 seconds | Changing the Bluetooth Synapse timer from 15 minutes to 1 changed the HyperSpeed reply from 03 84 to 00 3C. [Timed slot checks](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling) were consistent with one minute in normal mode. |
+| Brightness by profile | White 0 → 12 → 0, green 179 and later 12, red 102 | Initially matched the owner's Bluetooth setting. The [dashboard test](MONITOR.md) confirmed a change and return using physical backlight keys. |
 | Firmware | 1.03 | The two bytes agree with the major and minor version of [Razer's Joro 1.03.00_r1 updater](https://mysupport.razer.com/app/answers/detail/a_id/19909/). They do not identify the full build or receiver firmware. |
 | Low battery threshold | 22/255 | Approximately 8.6% on a linear scale. The actual warning point and rounding are unverified. |
 | Battery | 255/255, charging flag 0 | Only this level has been verified on hardware. |
@@ -38,8 +38,8 @@ Use [Receiver.cs](Receiver.cs) and the [91-byte frame layout](PROTOCOL.md#featur
 |---|---|---|---|
 | Firmware | 00 / 81 | 00 00 | 01 03 |
 | Polling | 00 / 85 | 00 | 01 |
-| Extended polling | 00 / C0 | 00 | 00 08 |
-| Idle seconds, big endian | 07 / 83 | 00 00 | 03 84 |
+| Extended polling | 00 / C0 | 00 | 00 08 normal, 00 20 in power saving |
+| Idle seconds, big endian | 07 / 83 | 00 00 | 00 3C, 01 2C or 03 84 |
 | Low battery threshold | 07 / 81 | 00 | 16 |
 | Profile | 05 / 84 | 00 | One byte, 01 through 05 observed |
 | Effect (profile 1 example) | 0F / 82 | 01 05 00 | 01 05 01 00 00 01 00 FF 00 (static) |
@@ -50,7 +50,7 @@ Use [Receiver.cs](Receiver.cs) and the [91-byte frame layout](PROTOCOL.md#featur
 
 The first attempt rejected the extended polling and mode replies because their lengths differed from the requests. Both replies had valid checksums. Repeated reads confirmed the two specific lengths. `ReadInfo` checks each expected response length and both LED selectors. Pairing and battery commands retain their original header checks. Transaction `1F` returned status `04` for firmware and both polling getters. No serial number query or arbitrary command scan was needed.
 
-The command first requires [a successful battery read](PROTOCOL.md#battery-queries) with the Joro active in slot two and the first slot inactive. It checks the slots again at the end. A failed exchange or invalid frame stops the snapshot. Disagreement or an unfamiliar polling code displays **unverified**. If the keyboard is asleep, wake it and retry. Avoid using this multi-query snapshot for periodic battery checks.
+The command first requires [a successful battery read](PROTOCOL.md#battery-queries) with the Joro active in slot two and the first slot inactive. It checks the slots again at the end. Failed required queries stop the CLI snapshot. An invalid effect reply makes the effect unavailable. Monitor can fall back to a partial snapshot. The observed pairing of 01 and 00 20 is displayed as reduced polling, consistent with power saving. Other unrecognized combinations remain unverified. If the keyboard is asleep, wake it and retry. Avoid using this multi-query snapshot for periodic battery checks.
 
 ## Evidence for developers
 

@@ -2,6 +2,12 @@
 
 Use this guide when someone asks whether a Razer Joro (RZ03-0236) can pair with a mouse-specific, previously provisioned or otherwise non-00FD dongle. It also applies to changes to the pairing utility. Keep the owner's existing devices usable.
 
+## Start with the current task
+
+- For an existing pair that stopped typing, follow [RECOVERY.md](RECOVERY.md). Use `Joro.cmd status` first. An inactive or unfamiliar slot is not proof of a lost pairing.
+- For results and evidence limits, see [EXPERIMENTS.md](EXPERIMENTS.md). Historical snapshots in the [journal](JOURNAL.md) describe the build at the time. Follow the [current monitor guide](MONITOR.md) for shipped behavior.
+- For parsing, use the [frame layout](PROTOCOL.md#feature-buffer-used-by-receivercs), [query table](INFO.md#query-reference), [observed values](protocol.json) and [offline tests](Tests.cs) together. JSON contains examples, not executable commands. Verify the expected reply length per operation.
+
 ## Synapse 4 cannot see a working Joro
 
 Start with the [controlled restart test](SYNAPSE.md) and [machine-readable observations](protocol.json). Treat typing, dashboard visibility, Windows driver binding and device mode as separate observations.

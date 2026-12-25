@@ -30,7 +30,7 @@ Offsets are zero-based and include the Windows report ID. Values and payloads ar
 | 89 | XOR of bytes 3 through 88 inclusive |
 | 90 | Zero in generated requests |
 
-The utility waits 80 ms between SetFeature and GetFeature. Even status queries send a request to the device. Status mode does not start discovery or enrollment. Validate length, report ID, status, echoed bytes 2–8 and checksum before interpreting a payload.
+The utility waits 80 ms between SetFeature and GetFeature. Even status queries send a request to the device. Status mode does not start discovery or enrollment. Validate length, report ID, status and checksum before interpreting a payload. For pairing and battery, require echoed bytes 2–8. For information queries, byte 6 is the expected reply length, which can differ from the request length. Validate bytes 2–5, class, command and any echoed selectors against the [operation-specific rules](INFO.md#query-reference).
 
 ## Additional information queries
 

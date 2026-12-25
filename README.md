@@ -41,6 +41,8 @@ Already paired? [Check the battery without switching to Bluetooth](#check-the-jo
 
 The [receiver in use](generic-receiver.jpg) was still running generic firmware when we paired the Joro. A model-specific receiver with no mouse connected is a different starting point. Run `Joro.cmd status` from Command Prompt to check for an empty second slot. The USB ID stays the same after pairing.
 
+If a previously paired keyboard stops typing, start with [connection recovery](RECOVERY.md) before running the pairing workflow.
+
 ## Quick start
 
 1. Choose **Code → Download ZIP** on GitHub. Extract the entire ZIP to a local folder.
@@ -100,6 +102,8 @@ Joro battery estimate: 100% (raw 255/255), not charging.
 | Unconfirmed or invalid reply | Close other utilities and check status before retrying. Do not flash firmware to troubleshoot. |
 
 ## Investigation
+
+[Experiment index](EXPERIMENTS.md) · [Complete journal](JOURNAL.md) · [Connection recovery](RECOVERY.md) · [Agent instructions](AGENTS.md) · [Protocol examples](protocol.json)
 
 **14 min 20 s estimated effective AI time** to validate the hardware pairing with **GPT-6.3 Astra (medium)** in Codex. Estimated token cost at standard API rates was **US$6.91** through the 09:20 hardware completion message. Actual billing may differ. The utility itself runs offline without AI.
 

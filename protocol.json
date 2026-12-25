@@ -129,7 +129,16 @@
       "power_saving_replies_hex": {"00/85":"01","00/C0":"00 20"},
       "radio_cadence_measured": false
     },
-    "sleep": {"class_hex":"07","command_hex":"83","request_hex":"00 00","seconds_by_reply_hex":{"00 3C":60,"03 84":900}},
+    "sleep": {"class_hex":"07","command_hex":"83","request_hex":"00 00","seconds_by_reply_hex":{"00 3C":60,"01 2C":300,"03 84":900}},
+    "profile_comparison": {
+      "scope": "One receiver. The same timer was observed on red and green in three comparisons. Internal storage is unknown.",
+      "timer_seconds_in_order": {"02":[900,300,60],"03":[900,300,60]},
+      "brightness": {"class_hex":"0F","command_hex":"84","reply_length_bytes":3},
+      "last_observation": [
+        {"profile_hex":"02","brightness_request_hex":"02 05 00","brightness_reply_hex":"02 05 66","effect":"Off","sleep_seconds":60},
+        {"profile_hex":"03","brightness_request_hex":"03 05 00","brightness_reply_hex":"03 05 0C","effect":"Static","sleep_seconds":60}
+      ]
+    },
     "dim_timer_getter_verified": false,
     "reference": "INFO.md"
   },
