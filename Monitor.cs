@@ -83,7 +83,7 @@ static class MonitorApp
     static void Light(int value)
     {
         Text("Brightness",value<0?"--":Percent(value));
-        Text("Raw",value<0?"Brightness unavailable":(snapshot!=null && snapshot.Profile==-1?"Profile 1 fallback    /    ":"")+value+" of 255    /    "+DateTime.Now.ToString("T"));
+        Text("Raw",value<0?"Brightness unavailable":(snapshot!=null && snapshot.Profile==-1?"Profile 1 fallback    /    ":"")+value+" of 255");
         Get<Border>("Fill").RenderTransform=new ScaleTransform(Math.Max(0,value)/255.0,1);
     }
     static bool CanReadLight()
@@ -111,12 +111,18 @@ static class MonitorApp
         Light(CanReadLight()?info.Light:-1);
         Text("Effect",CanReadLight() && info.Effect!=null?"Effect: "+info.Effect:"");
         if(info!=null && !CanReadLight())Text("Raw","Lighting unavailable for this profile code.");
+        if(info!=null){
+            bool partial=snapshot!=null && snapshot.Details!=null && snapshot.Details.StartsWith("Partial");
+            Text("State","Last updated "+DateTime.Now.ToString("T")+"    /    1532:00FD    /    Joro 02DA"+
+                (partial?"    /    Partial snapshot":""));
+        }
     }
     static void Display(Protocol.Snapshot info)
     {
         snapshot=info;
         Text("Power",info==null || info.BatteryPercent<0?"--":info.BatteryPercent+"%"+(info.Charging?" +":""));
-        Get<TextBox>("Details").Text=info==null?"No current reading.":info.Details;
+        Get<TextBox>("Details").Text=info==null?"No current reading.":
+            "Snapshot at "+DateTime.Now.ToString("T")+Environment.NewLine+info.Details;
         Live(info);
     }
     static void Link(string state,Brush color)
@@ -153,8 +159,6 @@ static class MonitorApp
                 Display(info);
                 profileDue=false;
                 nextSnapshot=DateTime.UtcNow.AddMinutes(1);
-                Text("State",(info.Details.StartsWith("Partial")?"Partial snapshot at ":"Snapshot at ")+
-                    DateTime.Now.ToString("T")+"    /    1532:00FD    /    Joro 02DA");
             } else {
                 int previous=snapshot.Profile;
                 int idle=snapshot.IdleSeconds;
@@ -205,7 +209,11 @@ static class MonitorApp
         var sample=new Protocol.Snapshot { BatteryPercent=100, OneK=true, IdleSeconds=900, Light=12, Profile=1, Effect="Static" };
         Display(sample);
         if(!CanReadLight() || Get<TextBlock>("Brightness").Text!="5%")throw new Exception("Preview failed");
-        Text("State","Offline sample    /    1532:00FD    /    Joro 02DA");
+        if(Get<TextBlock>("Raw").Text!="12 of 255" || !Get<TextBlock>("State").Text.StartsWith("Last updated "))
+            throw new Exception("Update timestamp placement failed");
+        string details=Get<TextBox>("Details").Text;
+        if(!details.StartsWith("Snapshot at "))throw new Exception("Missing snapshot time");
+        Text("State","Offline sample    /    "+Get<TextBlock>("State").Text);
         Link("JORO CONNECTED",Brushes.LightGreen);
         if(Get<TextBlock>("Link").Text!="JORO CONNECTED")throw new Exception("Connection heading failed");
         if(output!=null){
@@ -228,6 +236,8 @@ static class MonitorApp
         if(Get<TextBlock>("Brightness").Text!="0%")throw new Exception("Brightness update failed");
         var live=new Protocol.Snapshot { Light=12, Profile=1, Effect="Spectrum cycling" };
         live.DecodePolling(new byte[]{1},new byte[]{0,0x20});Live(live);
+        if(!Get<TextBlock>("State").Text.StartsWith("Last updated ") || Get<TextBox>("Details").Text!=details)
+            throw new Exception("Live refresh changed snapshot details or missed the footer");
         if(Get<TextBlock>("Effect").Text!="Effect: Spectrum cycling")throw new Exception("Effect update failed");
         if(Get<TextBlock>("Rate").Text!="Reduced" || Get<TextBlock>("Saving").Text!="Power saving ON")throw new Exception("Power saving display failed");
         Live(sample);
