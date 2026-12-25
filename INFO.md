@@ -18,7 +18,7 @@ With one generic `1532:00FD` connected, wake the paired keyboard on 2.4 GHz and 
 | Physical keyboard layout | 01 | US English (en_US), confirmed against the owner's key legends and Enter key. |
 | Edition | 00 | Possibly black. The case is black, but a default zero would look the same on this sample. |
 
-The first readings matched the settings configured over Bluetooth. Later, the owner changed the sleep timer in Synapse and used physical shortcuts to switch profiles and lighting. The receiver queries remained read-only. The separate [dim timer test](MONITOR.md#dimming-and-sleep-are-separate) produced a different outcome from sleep.
+The first readings matched the settings configured over Bluetooth. Later, the owner changed the sleep timer in Synapse and used physical shortcuts to switch profiles and lighting. The receiver queries remained read-only. The [disabled-switch experiment](MONITOR.md#automatic-sleep-switch) showed that a duration can still be returned with the switch off. No enable flag was verified. The separate [dim timer test](MONITOR.md#dimming-and-sleep-are-separate) produced a different outcome from sleep.
 
 ## Device mode and physical layout
 

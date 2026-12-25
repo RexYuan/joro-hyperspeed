@@ -41,7 +41,7 @@
      <TextBlock Name="Saving" FontWeight="SemiBold" Text="Power saving —"/>
     </Border>
     <StackPanel>
-     <TextBlock Name="Link" Foreground="#70E5BC" FontSize="13" FontWeight="Bold" Text="2.4 GHz    /    CHECKING"/>
+     <TextBlock Name="Link" Foreground="#70E5BC" FontSize="13" FontWeight="Bold" TextWrapping="Wrap" Text="HyperSpeed 2.4 GHz  /  CHECKING"/>
      <TextBlock FontWeight="SemiBold" FontSize="30" Text="Joro Monitor"/>
     </StackPanel>
    </DockPanel>
@@ -63,7 +63,7 @@
      <TextBlock Style="{StaticResource Small}" Text="Polling setting"/><TextBlock Name="Rate" Style="{StaticResource Metric}" Text="--"/>
     </StackPanel></Border>
     <Border Style="{StaticResource Tile}" Margin="8,0,0,0"><StackPanel>
-     <TextBlock Style="{StaticResource Small}" Text="Sleep timer"/><TextBlock Name="Idle" Style="{StaticResource Metric}" Text="--"/>
+     <TextBlock Style="{StaticResource Small}" Text="Sleep interval" ToolTip="Reported duration. The receiver query does not confirm whether automatic sleep is enabled."/><TextBlock Name="Idle" Style="{StaticResource Metric}" Text="--" ToolTip="The interval can remain set even with automatic sleep disabled in Synapse."/>
     </StackPanel></Border>
    </UniformGrid>
    <Border Style="{StaticResource Tile}" Margin="0,14,0,14" Padding="21,17">

@@ -86,7 +86,7 @@ static class MonitorApp
     }
     static void Link(string state,Brush color)
     {
-        Text("Link","2.4 GHz    /    "+state);
+        Text("Link","HyperSpeed 2.4 GHz  /  "+state);
         Get<TextBlock>("Link").Foreground=color;
     }
     static void LinkError(Exception error)
@@ -165,12 +165,22 @@ static class MonitorApp
         Display(sample);
         if(!CanReadLight() || Get<TextBlock>("Brightness").Text!="5%")throw new Exception("Preview failed");
         Text("State","Offline sample    /    1532:00FD    /    Joro 02DA");
+        Link("JORO CONNECTED",Brushes.Aquamarine);
+        if(Get<TextBlock>("Link").Text!="HyperSpeed 2.4 GHz  /  JORO CONNECTED")throw new Exception("Connection heading failed");
         if(output!=null){
             win.Show();win.UpdateLayout();
             var image=new RenderTargetBitmap((int)win.ActualWidth,(int)win.ActualHeight,96,96,PixelFormats.Pbgra32);
             image.Render(win);
             var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(image));
             using(var f=File.Create(output))png.Save(f);
+        }
+        win.Width=win.MinWidth;
+        Link("JORO DISCONNECTED",Brushes.Salmon);
+        if(win.IsVisible){
+            win.UpdateLayout();
+            var heading=Get<TextBlock>("Link");
+            if(heading.DesiredSize.Width>heading.ActualWidth+1 || heading.ActualHeight>24)
+                throw new Exception("Connection heading does not fit");
         }
         Light(0);
         if(Get<TextBlock>("Brightness").Text!="0%")throw new Exception("Brightness update failed");

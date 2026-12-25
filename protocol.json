@@ -139,6 +139,7 @@
         {"profile_hex":"03","brightness_request_hex":"03 05 00","brightness_reply_hex":"03 05 0C","effect":"Static","sleep_seconds":60}
       ]
     },
+    "automatic_sleep_enable_flag_verified": false,
     "dim_timer_getter_verified": false,
     "reference": "INFO.md"
   },

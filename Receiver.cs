@@ -337,7 +337,7 @@ static class Protocol
             "Reported polling setting: "+(snapshot.OneK?"1000 Hz":snapshot.Reduced?
                 "reduced, consistent with power saving":"unverified")+" (codes "+
                 BitConverter.ToString(rate)+" / "+BitConverter.ToString(rate2)+")",
-            "Idle timer: "+seconds+" seconds"+(seconds%60==0?" ("+seconds/60+" min)":""),
+            "Sleep interval: "+seconds+" seconds"+(seconds%60==0?" ("+seconds/60+" min)":"")+" (enable state unknown)",
             "Low battery threshold: raw "+threshold[0]+"/255",
             "Profile query: "+BitConverter.ToString(profile)+" ("+ProfileColor(profile[0])+")",
             "Backlight setting: "+light[2]+"/255",

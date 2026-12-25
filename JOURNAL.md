@@ -359,3 +359,10 @@ The old dashboard hid lighting outside profile 1. We compared the existing 0F/84
 During offline test development a simulated reply queue ran out because a fallback test had been given a green fixture instead of white. This generated an unhandled Joro.exe error. The owner saw the same executable name. The fixture was corrected and a failing offline test now prints its error and exits with a failure code. All 74 protocol checks and dashboard tests passed.
 
 The owner then set 1 minute once in wired Synapse and confirmed the value survived switching profiles within Synapse. Monitor correctly refused to query while Windows still reported the wired Joro. After cable removal the updated Monitor check read 60 seconds on red with Off at 102/255 (40%), and 60 seconds on green with Static at 12/255 (5%). Both checks included a full snapshot and a follow-up live read. This supports a shared timer on this unit. No manual save step was required. No receiver or keyboard writes were made by Monitor.
+
+### Wireless Power Saving disabled in Synapse
+
+The owner disabled Wireless Power Saving in wired Synapse. A screenshot showed the toggle off with 1 minute still selected and Dim Lighting off. Monitor was closed. After the owner reported dark keys, a receiver check at 23:01:08 Taipei time found the remembered Joro inactive. We lacked a timestamp for the last input.
+
+After a Shift wake the owner reported lit keys. At 23:01:19.9 the receiver reported an active Joro, 07/83 = 00 3C (60 seconds) and extended polling 00 08. Slot-only samples every three seconds from 23:01:50.7 to 23:02:29.7 remained active. At 23:02:32.7 Windows reported the wired Joro and the reader refused further device access. This interrupted the planned 90-second comparison. No dedicated enable flag was identified. The UI now names the duration Sleep interval and distinguishes it from the Fn + Esc badge.
+The owner was unsure whether the lights went dark again or input occurred before USB reconnection. The second run cannot be treated as confirmed continuous inactivity.

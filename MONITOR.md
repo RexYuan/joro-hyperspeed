@@ -14,7 +14,7 @@ For monitoring, leave `Joro.cmd` alone. Running it without arguments starts the 
 
 ## Connection indicator
 
-The header above the title shows the last validated 2.4 GHz connection. The original screenshot predates this indicator.
+The **HyperSpeed 2.4 GHz** header above the title shows the connection status. The original screenshot predates this indicator.
 
 - **JORO CONNECTED** means the receiver reports the Joro active.
 - **JORO DISCONNECTED** means the receiver is present but its secondary slot is empty or the remembered Joro is inactive. Bluetooth, sleep and power-off can look the same.
@@ -30,7 +30,7 @@ The header above the title shows the last validated 2.4 GHz connection. The orig
 | Receiver and Joro IDs | `1532:00FD` identifies the USB receiver. `02DA` identifies the wireless Joro in its second slot. |
 | Battery estimate | 100% represents a raw 255/255. The [battery test](BATTERY.md) has yet to verify a lower charge level. |
 | Polling setting | 1,000 Hz in normal operation. Reduced matches the observed power-saving pattern. The badge beside Refresh switches automatically between **Power saving ON** and **Power saving OFF**. A dash means the mode is unknown. The badge is inferred from polling codes. Actual radio cadence and keypress latency remain [unmeasured](REPORT.md#input-timing). |
-| Sleep timer | 15 minutes is the keyboard's idle setting. The monitor has its own one-minute pause. A change to 1 minute in Synapse over Bluetooth carried over to HyperSpeed. [One-minute experiment](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling). |
+| Sleep interval | In the screenshot the receiver reported 15 minutes. A duration alone cannot confirm whether automatic sleep is enabled. The monitor has its own one-minute pause. A change to 1 minute in Synapse over Bluetooth carried over to HyperSpeed. [One-minute experiment](JOURNAL.md#one-minute-timer-and-two-second-receiver-sampling). |
 | Backlight setting | Profile 1 reports 76/255, rounded to 30%. The bar is a meter, with its own timestamp. Effects and idle dimming can affect the visible light. |
 | Snapshot details | Expand this section for [firmware, mode, layout and raw values](INFO.md). These belong to the last full snapshot, so the profile, polling and lighting details can lag behind the live readings. |
 
@@ -80,7 +80,13 @@ On Bluetooth, Synapse displayed different profile names even while the On-Board 
 
 Green reported Static at 179/255 (70%) after a physical brightness change. White and red still reported Off at 255/255. The receiver accepted separate brightness and effect queries for all five profiles.
 
-The sleep tile reports the timer returned over HyperSpeed. On this unit, red and green both returned 15 minutes after Bluetooth configuration and both returned 5 minutes after a wired session, even though the owner had selected different times in Synapse. The query has no verified profile selector. In a follow-up, the owner set 1 minute once in wired Synapse. Switching profiles in Synapse kept that value. On HyperSpeed, Monitor then read 60 seconds on both red and green, while the lighting readings differed (red Off at 40%, green Static at 5%). Treat sleep as a shared setting on this setup. Internal storage and other firmware versions remain unverified.
+The **Sleep interval** tile reports the duration returned over HyperSpeed. It cannot read the Synapse Wireless Power Saving switch. The separate **Power saving** badge tracks the Fn + Esc polling pattern. On this unit, red and green both returned 15 minutes after Bluetooth configuration and both returned 5 minutes after a wired session, even though the owner had selected different times in Synapse. The query has no verified profile selector. In a follow-up, the owner set 1 minute once in wired Synapse. Switching profiles in Synapse kept that value. On HyperSpeed, Monitor then read 60 seconds on both red and green, while the lighting readings differed (red Off at 40%, green Static at 5%). Treat sleep as a shared setting on this setup. Internal storage and other firmware versions remain unverified.
+
+## Automatic sleep switch
+
+The wired Synapse screen showed Wireless Power Saving off with the 1-minute choice still highlighted. The receiver later returned 60 seconds on HyperSpeed. That number alone does not establish whether sleep is enabled. The [Joro guide](https://dl.razerzone.com/master-guides/RazerSynapse4/JORO-00000717-en.pdf#page=23) describes a switch for automatic sleep. Whether that switch takes effect on this generic receiver remains unresolved.
+
+The owner saw dark keys and we observed an inactive slot once. A second run showed an active slot roughly 70 seconds after wake before a USB connection interrupted the test. Neither observation establishes a mandatory wireless timeout. See the [test log](JOURNAL.md#wireless-power-saving-disabled-in-synapse).
 
 ## Lighting effects
 
